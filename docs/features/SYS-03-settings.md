@@ -20,6 +20,8 @@ Other briefs referencing this feature include [UX-01 Languages](UX-01-languages.
 
 ## Questions for the implementation discussion
 
+Phase 1 starts in Arabic on every fresh launch. Do not save language selection in that phase. Revisit preference lifetime when adding accounts.
+
 Which preferences follow an employee across devices? Which organization defaults can a branch override?
 
 ## Example to validate with the owner

@@ -13,20 +13,21 @@ Both platforms are in scope for every planned workflow unless a device capabilit
 | ACC-01 | [Authentication](../features/ACC-01-authentication.md) | Individual sign-in, sign-out, password recovery, session handling and active employee context. |
 | ACC-02 | [Employees and permissions](../features/ACC-02-employees-and-permissions.md) | Create, edit, activate and deactivate staff. Four starting roles, employee overrides, branch access, screen and action permissions, discount controls and activity history. |
 | UX-01 | [Languages](../features/UX-01-languages.md) | Arabic-first RTL, English LTR, language switching, Western digits in both, localized dates, times, EGP, measurements, identifiers and PDFs. |
-| UX-02 | [Interface](../features/UX-02-interface.md) | Configurable branding, light theme, collapsible desktop sidebar, mobile bottom navigation and more menu, reusable controls, component playground, keyboard and touch access, resizable windows, saved display density. |
+| UX-02 | [Interface](../features/UX-02-interface.md) | Configurable branding, light theme, collapsible desktop sidebar with a top tab bar for related screens, mobile bottom navigation and more menu, reusable controls, component playground, keyboard and touch access, resizable windows, saved display density. |
 | SYS-03 | [Settings](../features/SYS-03-settings.md) | Personal preferences, restore hidden warnings, organization and branch configuration, permission-aware settings. |
 
 ## Daily work and booking
 
 | ID | Scope | Planned capabilities |
 | --- | --- | --- |
-| DAY-01 | [Today](../features/DAY-01-today.md) | Fittings, deliveries to customers and returns from customers grouped by date. Overdue and Needs Attention views, completed visibility, direct booking access and next actions. |
+| HOME-01 | [Product grid](../features/HOME-01-product-grid.md) | The landing page displays a searchable, filterable product grid with a dedicated product details screen. Keep browsing separate from inventory administration and checkout. |
+| DAY-01 | [Appointments](../features/DAY-01-today.md) | Dedicated المواعيد sidebar entry. Stack five groups on one scrollable page for fittings, deliveries to customers, returns from customers, laundry and tailoring. Include a booking calendar option and send and receive subsections for laundry and tailoring. Show overdue work, Needs Attention, completed visibility and links to the source records. |
 | DAY-02 | [Alerts](../features/DAY-02-alerts.md) | Upcoming and missed appointments, preparation delays, late returns, unfinished laundry and tailoring. In-app alerts and Android push including when closed. |
 | CRM-01 | [Customers](../features/CRM-01-customers.md) | Phone lookup, name, primary and secondary numbers, notes, documents, photos, measurements, consent, appointments and purchase, rental and payment histories. |
 | CRM-02 | [Customer accounts](../features/CRM-02-customer-accounts.md) | Balances, outstanding amounts, partial collections and detailed account statements. |
 | BKG-01 | [Booking entry](../features/BKG-01-booking-entry.md) | Sale or rental, customer, branch, staff, booking date, multiple products and accessories, sizes, notes, optional fitting, delivery and applicable return dates, optional times, price, discount, advance, balance, payment method and invoice attachment. |
 | BKG-02 | [Booking profile](../features/BKG-02-booking-profile.md) | Scheduled and actual times, stage history, staff, notes, photos and stage-specific inputs. Record collections at handover. Track readiness separately from payment. |
-| BKG-03 | [Appointments](../features/BKG-03-appointments.md) | Schedule, view and reschedule fittings, handovers and returns. Date-only and timed records. Track misses, completion and cancellation. |
+| BKG-03 | [Booking schedules](../features/BKG-03-appointments.md) | Schedule, view and reschedule fittings, handovers and returns. Date-only and timed records. Track misses, completion and cancellation. |
 | RNT-01 | [Availability](../features/RNT-01-availability.md) | Individual rental calendar, date search, reservations, overlap prevention using known records, offline warnings and conflict review. |
 | RNT-02 | [Preparation](../features/RNT-02-preparation.md) | Piece and accessory checklists, workshop and laundry progress, readiness and staff responsibility. |
 | RNT-03 | [Handover and return](../features/RNT-03-handover-and-return.md) | Handover checklist, responsible employees, due dates, overdue items, return inspection, missing pieces, damage, security deposits, deposit refunds, closure and cancellation. |
@@ -41,7 +42,7 @@ Both platforms are in scope for every planned workflow unless a device capabilit
 | INV-02 | [Stock](../features/INV-02-stock.md) | Branch-level sale quantities, receipts, movements, adjustments, low-stock alerts and separation from individually tracked rental pieces. |
 | INV-03 | [Rental assets](../features/INV-03-rental-assets.md) | Unique code, location, holder, condition, due date, next availability, cleaning, alterations, rental count, history and revenue per piece. |
 | INV-04 | [Selection and scanning](../features/INV-04-selection-and-scanning.md) | Search and select products and pieces. Android camera barcode and QR lookup with code, photo and prices. |
-| POS-01 | [Checkout](../features/POS-01-checkout.md) | Sale and rental cart, quantities, authorized discounts, partial payments, amounts outstanding and stock movement. |
+| POS-01 | [كاشير · Checkout](../features/POS-01-checkout.md) | Dedicated search and selection screen from كاشير, sale and rental cart, quantities, authorized discounts, partial payments, amounts outstanding and stock movement. |
 | POS-02 | [Invoices](../features/POS-02-invoices.md) | Automatic numbering, search by number or customer, PDF generation, Arabic rendering and sharing. Retain photographed invoices and original references. |
 | PAY-01 | [Payments](../features/PAY-01-payments.md) | Record cash, Vodafone Cash, InstaPay and bank payments, advances, allocations, partial collections and remaining balances. Recording a method does not imply processing transfers through its provider. |
 | SUP-01 | [Suppliers](../features/SUP-01-suppliers.md) | Supplier profiles, purchase invoices, receiving, quantities, costs, payments, statements and balances. |

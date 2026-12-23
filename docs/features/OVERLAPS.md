@@ -12,6 +12,9 @@ Use this guide with the [feature briefs](README.md). These are proposed boundari
 
 ## Common intersections
 
+- [HOME-01](HOME-01-product-grid.md) owns the product grid. [INV-04](INV-04-selection-and-scanning.md) shares lookup behavior. [POS-01](POS-01-checkout.md) owns the cart and opens a separate picker. Product details from Home form a browsing route.
+- [DAY-01](DAY-01-today.md) displays a combined schedule and the booking calendar. [BKG-03](BKG-03-appointments.md) owns customer visits, [OPS-01](OPS-01-laundry.md) owns laundry dates and [OPS-02](OPS-02-tailoring.md) owns tailoring dates. Changing a job updates the schedule without creating a second record.
+
 | User action | Which feature owns each part | What must not happen |
 | --- | --- | --- |
 | Switch branch | [SYS-01](SYS-01-organizations.md) isolates organizations. [SYS-02](SYS-02-branches.md) selects the branch. [ACC-01](ACC-01-authentication.md) supplies identity. [ACC-02](ACC-02-employees-and-permissions.md) authorizes the branch. | A context change must not reassign historical entries or expose another employee’s pending work. |

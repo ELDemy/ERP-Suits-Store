@@ -20,6 +20,8 @@ Other briefs referencing this feature include [SYS-03 Settings](SYS-03-settings.
 
 ## Questions for the implementation discussion
 
+For [Phase 1](../plans/phase-1-foundation.md), start every fresh launch in Arabic. Allow session-only English switching. Revisit persistence when employee settings are designed.
+
 How should currency labels, dates, times and codes appear on screen and on paper? Which language does a shared invoice use?
 
 ## Example to validate with the owner

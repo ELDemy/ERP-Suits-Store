@@ -14,6 +14,8 @@ Select the piece, record dispatch, employee and expected return, then record act
 
 ## Responsibility and overlap
 
+Supply scheduled work to [DAY-01 Appointments](DAY-01-today.md). Changes remain on the original laundry order. Include all scheduled work in the إرسال and استلام subsections. Preserve any separate deadline and actual completion time on the source record.
+
 Own laundry jobs and cleaning history. [INV-03 Rental assets](INV-03-rental-assets.md) shows location. [RNT-02 Preparation](RNT-02-preparation.md) consumes completion for preparation. [DAY-02 Alerts](DAY-02-alerts.md) sends delay alerts.
 
 Other briefs referencing this feature include [RNT-02 Preparation](RNT-02-preparation.md), [INV-03 Rental assets](INV-03-rental-assets.md).

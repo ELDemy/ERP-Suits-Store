@@ -1,6 +1,6 @@
 # Feature briefs
 
-These 37 briefs summarize the current understanding of the [feature matrix](../product/FEATURE_MATRIX.md). They are discussion starters. None is an approved plan. The matrix distinguishes planned work from options and longer-term ideas.
+These 38 briefs summarize the current understanding of the [feature matrix](../product/FEATURE_MATRIX.md). They are discussion starters. None is an approved plan. The matrix distinguishes planned work from options and longer-term ideas.
 
 1. Open the requested brief. Read its responsibility boundaries and [overlapping tasks](OVERLAPS.md). A reference to another feature does not authorize editing it.
 2. Revisit the feature with the owner. Record confirmed answers immediately in the existing brief using the [feature template](../templates/FEATURE.md) as needed. Keep unresolved questions separate. Do not create a second brief for the same ID.
@@ -20,13 +20,14 @@ For every feature include access by organization and branch, offline behavior, A
 
 ## Daily work and booking
 
-- [DAY-01 · Today](DAY-01-today.md) — An employee can answer “What do I need to prepare, hand out or receive today?” from one screen.
+- [HOME-01 · Product grid](HOME-01-product-grid.md) — Search and filter products from الرئيسية.
+- [DAY-01 · Appointments](DAY-01-today.md) — View five stacked appointment groups under المواعيد, including laundry and tailoring.
 - [DAY-02 · Alerts](DAY-02-alerts.md) — Staff learn about a delay early enough to act on it.
 - [CRM-01 · Customers](CRM-01-customers.md) — A cashier can identify a returning customer without retyping contact details.
 - [CRM-02 · Customer accounts](CRM-02-customer-accounts.md) — Staff can explain what a customer owes and which receipts reduced the balance.
 - [BKG-01 · Booking entry](BKG-01-booking-entry.md) — An employee records a complete customer visit in one form, preserving the speed of the old AppSheet flow.
 - [BKG-02 · Booking profile](BKG-02-booking-profile.md) — Staff can advance one stage without editing every field in the booking.
-- [BKG-03 · Appointments](BKG-03-appointments.md) — An employee can reschedule a visit without losing its connection to the booking.
+- [BKG-03 · Booking schedules](BKG-03-appointments.md) — An employee can reschedule a visit without losing its connection to the booking.
 - [RNT-01 · Availability](RNT-01-availability.md) — Staff can decide whether a specific physical suit is free for the requested period.
 - [RNT-02 · Preparation](RNT-02-preparation.md) — Staff can see exactly what remains before a rental can leave the store.
 - [RNT-03 · Handover and return](RNT-03-handover-and-return.md) — Staff can account for every item handed out and returned, including damaged or missing pieces.
@@ -39,7 +40,7 @@ For every feature include access by organization and branch, offline behavior, A
 - [INV-02 · Stock](INV-02-stock.md) — Staff can explain the on-hand sale quantity of each variant at a branch.
 - [INV-03 · Rental assets](INV-03-rental-assets.md) — A manager can trace the life of one physical rental item.
 - [INV-04 · Selection and scanning](INV-04-selection-and-scanning.md) — The cashier can choose the correct product or individual suit quickly.
-- [POS-01 · Checkout](POS-01-checkout.md) — The cashier can finalize a sale or rental without re-entering a customer's booking or advance.
+- [POS-01 · كاشير · Checkout](POS-01-checkout.md) — The cashier can finalize a sale or rental without re-entering a customer's booking or advance.
 - [POS-02 · Invoices](POS-02-invoices.md) — Staff can find and share an accurate invoice while retaining the original paper reference.
 - [PAY-01 · Payments](PAY-01-payments.md) — An employee can record money received or refunded once and explain how it was allocated.
 - [SUP-01 · Suppliers](SUP-01-suppliers.md) — A purchasing employee can follow a supplier order through receiving and settlement.

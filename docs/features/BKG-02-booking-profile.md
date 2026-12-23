@@ -10,13 +10,13 @@ Scheduled and actual times, stage history, staff, notes, photos and stage-specif
 
 ## Employee workflow
 
-Open the booking from Today or a customer profile. Show scheduled and actual times, products, payment summary and allowed next actions. Collect only the stage’s inputs and show the updated history.
+Open the booking from Appointments or a customer profile. Show scheduled and actual times, products, payment summary and allowed next actions. Collect only the stage’s inputs and show the updated history.
 
 ## Responsibility and overlap
 
 Own the detail view and coordination. [BKG-03 Appointments](BKG-03-appointments.md) owns appointment status, [RNT-02 Preparation](RNT-02-preparation.md) readiness, [RNT-03 Handover and return](RNT-03-handover-and-return.md) rental custody and inspection, and [PAY-01 Payments](PAY-01-payments.md) monetary entries. Completing a fitting must not mark an invoice paid.
 
-Other briefs referencing this feature include [DAY-01 Today](DAY-01-today.md).
+Other briefs referencing this feature include [DAY-01 Appointments](DAY-01-today.md).
 
 ## Questions for the implementation discussion
 

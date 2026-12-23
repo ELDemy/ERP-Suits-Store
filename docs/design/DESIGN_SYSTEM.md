@@ -46,6 +46,7 @@ Density adjusts table row minimums, gaps and form padding consistently. Preserve
 
 ## Desktop and mobile
 
+- Use the sidebar for top-level destinations. Within grouped destinations, switch between related screens with a horizontal tab bar below the global top bar. Keep product search and filters on Home. Appointments uses five vertically stacked sections on a single page.
 - Windows first. Use a collapsible sidebar on the leading edge, persistent branch, user, notifications and sync controls, searchable lists and details alongside each other where space permits. Support keyboard traversal, Enter when safe, Escape, hover, mouse scrolling, copy and paste and visible shortcuts. Confirm exact bindings and conflict handling.
 - Android follows for the same feature. Use touch-first controls, bottom navigation with a more menu, full-screen forms, detail routes, appropriate bottom sheets and predictable back navigation. Support camera and sharing where relevant.
 - A narrow desktop window must remain usable with a keyboard. A wide tablet still needs touch targets. Keep the same actions, validations and state across presentations.

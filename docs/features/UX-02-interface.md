@@ -6,7 +6,7 @@ Employees can use the same controls predictably on a resizable Windows PC and a 
 
 ## Scope from the feature matrix
 
-Configurable branding, light theme, collapsible desktop sidebar, mobile bottom navigation and more menu, reusable controls, component playground, keyboard and touch access, resizable windows, saved display density.
+Configurable branding, light theme, collapsible desktop sidebar with a top tab bar for related screens, mobile bottom navigation and more menu, reusable controls, component playground, keyboard and touch access, resizable windows, saved display density.
 
 ## Employee workflow
 
@@ -14,11 +14,13 @@ Review typography, controls and master-detail layouts in the playground. Compare
 
 ## Responsibility and overlap
 
-Own shared theme tokens, density effects, navigation shell and reusable presentation. [SYS-01 Organizations](SYS-01-organizations.md) supplies brand values. [SYS-03 Settings](SYS-03-settings.md) saves choices. [DAY-01 Today](DAY-01-today.md) owns appointment-specific actions.
+Own shared theme tokens, density effects, navigation shell and reusable presentation. [SYS-01 Organizations](SYS-01-organizations.md) supplies brand values. [SYS-03 Settings](SYS-03-settings.md) saves choices. [DAY-01 Appointments](DAY-01-today.md) owns appointment-specific actions.
 
 Other briefs referencing this feature include [SYS-01 Organizations](SYS-01-organizations.md), [UX-01 Languages](UX-01-languages.md), [SYS-03 Settings](SYS-03-settings.md).
 
 ## Questions for the implementation discussion
+
+The first [Phase 1 review](../plans/phase-1-foundation.md) uses fictional data in a Windows shell with sidebar, top bar and Home. Home uses a [product grid](HOME-01-product-grid.md) with a dedicated details screen. Use the sidebar for destinations including المواعيد and كاشير. Group related screens in a horizontal tab bar within their parent destination. Place تقويم الحجوزات inside المواعيد and keep the five groups stacked in its daily view. The component playground follows in Phase 2.
 
 Which controls belong in the first playground review? What minimum widths, compact and spacious row heights and keyboard bindings should we test?
 

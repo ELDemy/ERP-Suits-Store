@@ -14,9 +14,9 @@ Evaluate appointment and preparation deadlines, show the reason for attention an
 
 ## Responsibility and overlap
 
-Own staff alert timing, recipients and delivery. [BKG-03 Appointments](BKG-03-appointments.md) supplies dates, [RNT-02 Preparation](RNT-02-preparation.md) supplies readiness and [DAY-01 Today](DAY-01-today.md) displays attention items. [MSG-01 WhatsApp](MSG-01-whatsapp.md) handles customer messages.
+Own staff alert timing, recipients and delivery. [BKG-03 Appointments](BKG-03-appointments.md) supplies dates, [RNT-02 Preparation](RNT-02-preparation.md) supplies readiness and [DAY-01 Appointments](DAY-01-today.md) displays attention items. [MSG-01 WhatsApp](MSG-01-whatsapp.md) handles customer messages.
 
-Other briefs referencing this feature include [DAY-01 Today](DAY-01-today.md), [BKG-03 Appointments](BKG-03-appointments.md), [RNT-02 Preparation](RNT-02-preparation.md), [OPS-01 Laundry](OPS-01-laundry.md), [MSG-01 WhatsApp](MSG-01-whatsapp.md).
+Other briefs referencing this feature include [DAY-01 Appointments](DAY-01-today.md), [BKG-03 Appointments](BKG-03-appointments.md), [RNT-02 Preparation](RNT-02-preparation.md), [OPS-01 Laundry](OPS-01-laundry.md), [MSG-01 WhatsApp](MSG-01-whatsapp.md).
 
 ## Questions for the implementation discussion
 

@@ -14,9 +14,9 @@ Choose an authorized scope and daily or monthly period. Review revenue, counts, 
 
 ## Responsibility and overlap
 
-Own the management summary. [DAY-01 Today](DAY-01-today.md) remains the employee work queue. [REP-02 Reports](REP-02-reports.md) defines shared metrics, filters and detailed results. [SYS-02 Branches](SYS-02-branches.md) supplies branch context.
+Own the management summary. [DAY-01 Appointments](DAY-01-today.md) remains the employee work queue. [REP-02 Reports](REP-02-reports.md) defines shared metrics, filters and detailed results. [SYS-02 Branches](SYS-02-branches.md) supplies branch context.
 
-Other briefs referencing this feature include [DAY-01 Today](DAY-01-today.md), [REP-02 Reports](REP-02-reports.md).
+Other briefs referencing this feature include [DAY-01 Appointments](DAY-01-today.md), [REP-02 Reports](REP-02-reports.md).
 
 ## Questions for the implementation discussion
 

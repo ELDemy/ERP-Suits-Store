@@ -1,8 +1,8 @@
-# POS-01 · Checkout
+# POS-01 · كاشير · Checkout
 
 **Discussion draft.** Revisit this feature with the owner before coding. Implementation requires an approved [plan](../templates/PLAN.md).
 
-The cashier can finalize a sale or rental without re-entering a customer's booking or advance.
+Use كاشير as the Arabic sidebar label. The cashier can finalize a sale or rental without re-entering a customer's booking or advance.
 
 ## Scope from the feature matrix
 
@@ -10,7 +10,7 @@ Sale and rental cart, quantities, authorized discounts, partial payments, amount
 
 ## Employee workflow
 
-Open the cart directly or from a booking, verify lines, quantities, agreed prices and discount authority, review previous payments and confirm checkout.
+From كاشير, open a dedicated picker, search and select products, and return the selection to the cart. The cart can also open from a booking. Then verify lines, quantities, agreed prices and discount authority, review previous payments and confirm checkout.
 
 ## Responsibility and overlap
 

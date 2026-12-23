@@ -1,4 +1,4 @@
-# DAY-01 · Today
+# DAY-01 · Appointments
 
 **Discussion draft.** Revisit this feature with the owner before coding. Implementation requires an approved [plan](../templates/PLAN.md).
 
@@ -6,24 +6,26 @@ An employee can answer “What do I need to prepare, hand out or receive today?�
 
 ## Scope from the feature matrix
 
-Fittings, deliveries to customers and returns from customers grouped by date. Overdue and Needs Attention views, completed visibility, direct booking access and next actions.
+Dedicated المواعيد sidebar entry. Stack five groups on one scrollable page for fittings, deliveries to customers, returns from customers, laundry and tailoring. Include a booking calendar option under المواعيد. Subdivide laundry and tailoring into إرسال and استلام, and include all scheduled work. Show overdue work, Needs Attention, completed visibility and links to the source records.
 
 ## Employee workflow
 
-Group fitting, delivery and return appointments by the branch’s current date. Show overdue and at-risk work, toggle completed entries and open a selected booking at the relevant step.
+Open المواعيد from the sidebar. Show one continuous page with stacked sections for البروفات, التسليم للعملاء, الاستلام من العملاء, المغسلة and الخياط. Keep all five visible in the same scroll flow without a tab per appointment type. Use تقويم الحجوزات for the calendar view within this destination. Under المغسلة and الخياط use separate إرسال and استلام subsections. Open a booking for customer visits or the relevant work order for laundry and tailoring.
 
 ## Responsibility and overlap
 
-Own grouping, filtering and navigation. [BKG-03 Appointments](BKG-03-appointments.md) supplies appointments. [BKG-02 Booking profile](BKG-02-booking-profile.md) displays actions. [DAY-02 Alerts](DAY-02-alerts.md) supplies alert reasons. [REP-01 Dashboard](REP-01-dashboard.md) owns management metrics.
+Own grouping, filtering and navigation. [BKG-03 Booking schedules](BKG-03-appointments.md) supplies customer appointments, [OPS-01 Laundry](OPS-01-laundry.md) and [OPS-02 Tailoring](OPS-02-tailoring.md) supply their own scheduled work. [BKG-02](BKG-02-booking-profile.md) presents booking actions, [DAY-02](DAY-02-alerts.md) supplies alert reasons and [REP-01](REP-01-dashboard.md) owns management metrics.
 
 Other briefs referencing this feature include [UX-02 Interface](UX-02-interface.md), [DAY-02 Alerts](DAY-02-alerts.md), [BKG-03 Appointments](BKG-03-appointments.md), [REP-01 Dashboard](REP-01-dashboard.md).
 
 ## Questions for the implementation discussion
 
+All scheduled laundry and tailoring work appears. How should deadlines distinct from scheduled collection and repeated events be labeled within the two subsections?
+
 Where do untimed and overdue entries appear? Does each group hide completed work by default?
 
 ## Example to validate with the owner
 
-A fitting and handover on one day appear in their own groups. Completing only the fitting leaves delivery outstanding.
+A fitting and handover on one day appear in their own groups. Completing only the fitting leaves delivery outstanding. A laundry return and tailoring deadline on that day appear under their relevant استلام subsections, and dispatches appear under إرسال without adding extra customer visits.
 
 [All features](README.md) · [Overlapping tasks](OVERLAPS.md) · [Booking workflow and field map](../product/BOOKING_WORKFLOW.md)

@@ -1,4 +1,4 @@
-# BKG-03 · Appointments
+# BKG-03 · Booking schedules
 
 **Discussion draft.** Revisit this feature with the owner before coding. Implementation requires an approved [plan](../templates/PLAN.md).
 
@@ -14,9 +14,9 @@ Create or move a fitting, delivery or rental return. Keep date-only values disti
 
 ## Responsibility and overlap
 
-Own appointment dates and outcomes. [DAY-01 Today](DAY-01-today.md) reads them, [DAY-02 Alerts](DAY-02-alerts.md) schedules alerts and [RNT-01 Availability](RNT-01-availability.md) validates changes affecting a reserved interval. Cancelling a visit alone must not silently cancel a rental.
+Own customer appointment dates and outcomes. Surface the booking calendar under المواعيد. The booking model and booking details remain in their owning features. Laundry and tailoring jobs keep their own schedules. [DAY-01 Appointments](DAY-01-today.md) reads them, [DAY-02 Alerts](DAY-02-alerts.md) schedules alerts and [RNT-01 Availability](RNT-01-availability.md) validates changes affecting a reserved interval. Cancelling a visit alone must not silently cancel a rental.
 
-Other briefs referencing this feature include [DAY-01 Today](DAY-01-today.md), [DAY-02 Alerts](DAY-02-alerts.md), [BKG-01 Booking entry](BKG-01-booking-entry.md), [BKG-02 Booking profile](BKG-02-booking-profile.md), [RNT-01 Availability](RNT-01-availability.md), [MSG-01 WhatsApp](MSG-01-whatsapp.md), [MIG-01 AppSheet](MIG-01-appsheet.md).
+Other briefs referencing this feature include [DAY-01 Appointments](DAY-01-today.md), [DAY-02 Alerts](DAY-02-alerts.md), [BKG-01 Booking entry](BKG-01-booking-entry.md), [BKG-02 Booking profile](BKG-02-booking-profile.md), [RNT-01 Availability](RNT-01-availability.md), [MSG-01 WhatsApp](MSG-01-whatsapp.md), [MIG-01 AppSheet](MIG-01-appsheet.md).
 
 ## Questions for the implementation discussion
 
