@@ -1,0 +1,29 @@
+# OPS-01 · Laundry
+
+**Discussion draft.** Revisit this feature with the owner before coding. Implementation requires an approved [plan](../templates/PLAN.md).
+
+Staff can find a piece sent for cleaning and see when it is expected back.
+
+## Scope from the feature matrix
+
+Send, receive, staff, dates, expected return, delays and item cleaning history.
+
+## Employee workflow
+
+Select the piece, record dispatch, employee and expected return, then record actual receipt. Retain earlier cleaning cycles and report outstanding work.
+
+## Responsibility and overlap
+
+Own laundry jobs and cleaning history. [INV-03 Rental assets](INV-03-rental-assets.md) shows location. [RNT-02 Preparation](RNT-02-preparation.md) consumes completion for preparation. [DAY-02 Alerts](DAY-02-alerts.md) sends delay alerts.
+
+Other briefs referencing this feature include [RNT-02 Preparation](RNT-02-preparation.md), [INV-03 Rental assets](INV-03-rental-assets.md).
+
+## Questions for the implementation discussion
+
+Are there multiple laundries, batch dispatches or partial receipts? What indicates a failed cleaning?
+
+## Example to validate with the owner
+
+Receiving one piece from a batch updates only that piece. The others still show outstanding cleaning.
+
+[All features](README.md) · [Overlapping tasks](OVERLAPS.md) · [Business rules](../product/BUSINESS_RULES.md)

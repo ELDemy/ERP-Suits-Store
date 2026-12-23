@@ -1,0 +1,29 @@
+# INV-03 · Rental assets
+
+**Discussion draft.** Revisit this feature with the owner before coding. Implementation requires an approved [plan](../templates/PLAN.md).
+
+A manager can trace the life of one physical rental item.
+
+## Scope from the feature matrix
+
+Unique code, location, holder, condition, due date, next availability, cleaning, alterations, rental count, history and revenue per piece.
+
+## Employee workflow
+
+Open the piece by unique code. Show variant, branch, holder, condition, due date, cleaning and alteration history, next availability, rental count and earnings.
+
+## Responsibility and overlap
+
+Own piece identity and the consolidated record. [RNT-01 Availability](RNT-01-availability.md) supplies availability, [RNT-03 Handover and return](RNT-03-handover-and-return.md) supplies custody, [OPS-01 Laundry](OPS-01-laundry.md) and [OPS-02 Tailoring](OPS-02-tailoring.md) supply service history. [REP-02 Reports](REP-02-reports.md) defines earnings aggregation.
+
+Other briefs referencing this feature include [RNT-01 Availability](RNT-01-availability.md), [RNT-03 Handover and return](RNT-03-handover-and-return.md), [OPS-01 Laundry](OPS-01-laundry.md), [INV-01 Catalog](INV-01-catalog.md), [INV-02 Stock](INV-02-stock.md), [INV-04 Selection and scanning](INV-04-selection-and-scanning.md), [REP-02 Reports](REP-02-reports.md).
+
+## Questions for the implementation discussion
+
+How are codes assigned, lost pieces retired and bundled revenue allocated? Can a rental piece become sale stock?
+
+## Example to validate with the owner
+
+Two identical suits have different histories. Returning one changes its holder without changing the other.
+
+[All features](README.md) · [Overlapping tasks](OVERLAPS.md) · [Business rules](../product/BUSINESS_RULES.md)

@@ -1,0 +1,29 @@
+# INV-04 · Selection and scanning
+
+**Discussion draft.** Revisit this feature with the owner before coding. Implementation requires an approved [plan](../templates/PLAN.md).
+
+The cashier can choose the correct product or individual suit quickly.
+
+## Scope from the feature matrix
+
+Search and select products and pieces. Android camera barcode and QR lookup with code, photo and prices.
+
+## Employee workflow
+
+Search by text or code, or scan a barcode or QR code on Android. Inspect photo, size, prices and availability. Return the exact selection to the calling screen.
+
+## Responsibility and overlap
+
+Own the picker and scan experience. [INV-01 Catalog](INV-01-catalog.md) supplies variants, [INV-02 Stock](INV-02-stock.md) quantities, [INV-03 Rental assets](INV-03-rental-assets.md) physical codes and [RNT-01 Availability](RNT-01-availability.md) date availability. [BKG-01 Booking entry](BKG-01-booking-entry.md) and [POS-01 Checkout](POS-01-checkout.md) decide how to add the selection.
+
+Other briefs referencing this feature include [BKG-01 Booking entry](BKG-01-booking-entry.md), [INV-01 Catalog](INV-01-catalog.md).
+
+## Questions for the implementation discussion
+
+Should the picker be a search field or dedicated page? Which Windows scanner hardware is used? What happens on repeat scans?
+
+## Example to validate with the owner
+
+An unknown scan gives a recoverable message. A valid rental code returns one specific piece without reserving it merely by viewing it.
+
+[All features](README.md) · [Overlapping tasks](OVERLAPS.md) · [Business rules](../product/BUSINESS_RULES.md)
