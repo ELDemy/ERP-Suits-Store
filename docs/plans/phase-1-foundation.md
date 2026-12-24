@@ -1,6 +1,6 @@
 # Phase 1 · App foundation and Home shell
 
-**Discussion draft.** The owner selected the first review and startup behavior. The owner confirmed the main navigation and workflow boundaries. Remaining layout details and the Flutter implementation plan are open. No code changes are approved.
+**Implementation approved.** The owner asked to commit the current changes and proceed with Phase 1. The first Flutter review uses the approved fictional workflows, category and size filters and a compact navigation bar with the same three working destinations as the Windows sidebar.
 
 ## Confirmed for the first review
 
@@ -28,7 +28,7 @@ Home, Appointments, the Arabic Cashier label and the grouping pattern are confir
 
 The global top bar stays above page content. A separate horizontal tab bar within a grouped destination switches related screens, for example المخزون → المنتجات، قطع الإيجار، حركة المخزون، التصنيفات. Single screens do not need a tab bar. Keep route identity and icons common across layouts. Preview Home, Appointments and the Cashier picker using fictional data. تقويم الحجوزات belongs inside Appointments.
 
-Proposed top bar — sidebar toggle, context for the active branch, language switch, sync, alerts and profile. For the shell, only enable working controls. Avoid fictitious account names, alerts or connection claims. Decide whether to reserve or omit unconnected slots.
+The [preview review](phase-1-interface-review.md) moves the session language switch into Settings. Keep the branch, sidebar toggle and fictional-data flag in the shell. Sync, alerts and profile remain future proposals.
 
 Home supports browsing, search and filters. Open a dedicated product details screen from each card. For the first review, use fictional products. See the [Home brief](../features/HOME-01-product-grid.md). Cashier opens its own searchable product selection screen and owns the cart.
 
@@ -87,16 +87,16 @@ Create only files that serve the agreed scope. App-specific composition belongs 
 | [UX-01 Languages](../features/UX-01-languages.md) | Arabic startup, English toggle, Western digits, direction | Invoice and business formatting policies |
 | [HOME-01 Product grid](../features/HOME-01-product-grid.md) | Home search, filter and grid layout | Real catalog, inventory writes, reservations and cart operations |
 | [DAY-01 Appointments](../features/DAY-01-today.md) | Dedicated sidebar entry, fictional daily schedule and booking calendar preview | Appointment queries, actions, real counts and stage changes |
-| [SYS-03 Settings](../features/SYS-03-settings.md) | No persistence work | Future employee or device preferences |
+| [SYS-03 Settings](../features/SYS-03-settings.md) | [Review change](phase-1-interface-review.md) moves session language selection into Settings | Future employee or device preferences |
 | [SYS-01 Organizations](../features/SYS-01-organizations.md) | Configurable client identity boundary | Organization provisioning, tenancy and branch selection |
 | [REP-01 Dashboard](../features/REP-01-dashboard.md) | Discuss future placement only | Metrics and management queries |
 
 ## Sequence and verification after approval
 
 1. Capture baseline checks. Set up app composition, routing, localization, theme and unit tests. Replace the counter test when replacing the demo. Check for unrelated native changes.
-2. Build Windows first and review the running sidebar, top bar, product grid and related fictional workflows with the owner. Test collapse, narrow and wide widths, keyboard focus and large text.
-3. Adapt Android using the same routes, localization, theme and Home. Check touch targets, narrow windows, back behavior and text scaling.
-4. Format changed sources, run `flutter analyze` and `flutter test`, and record device evidence and any unverified checks in the [report](../templates/REPORT.md).
+2. Implement for Windows first. The owner builds and reviews the running sidebar, top bar, product grid and related fictional workflows, including collapse, resizing, keyboard focus and large text.
+3. Adapt Android using the same routes, localization, theme and Home. The owner builds and checks touch targets, narrow windows, back behavior and text scaling on their device or emulator.
+4. Format changed sources and run static analysis. Record the owner's runtime results and remaining checks in the [report](../reports/phase-1-foundation.md).
 
 | ID | Expected behavior |
 | --- | --- |
@@ -106,10 +106,8 @@ Create only files that serve the agreed scope. App-specific composition belongs 
 | AC4 | The fictional product grid, product details, grouped appointments and Cashier picker are usable with large text and narrow windows. |
 | AC5 | The approved Android navigation reaches the same Home. Unknown routes recover safely. |
 
-## Questions before implementation
+## Choices for the first review
 
-- Confirm remaining module labels and groupings. Booking calendar placement inside Appointments is settled.
-- Confirm grid granularity, initial filter values, product detail fields and top bar slots. Resolve how to display completion deadlines distinct from scheduled receipt without adding a third subsection.
-- Confirm which future destinations to show during review, the Android navigation priorities and the proposed folder and package boundaries.
-
-Discuss these items before requesting approval. No commit is authorized.
+- Use one fictional variant per product card. Review production grid granularity, additional filters and product fields with Inventory.
+- Show a separately labeled tailoring completion deadline in the receipt subsection for the demo.
+- The first shell enabled Home, Appointments and Cashier. The owner selected Settings as the fourth destination for language selection during review. Keep other future destinations as sidebar labels.

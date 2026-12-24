@@ -10,6 +10,20 @@ The landing page displays a searchable, filterable product grid. Keep browsing s
 
 Open الرئيسية at launch. Search for a product and narrow the results using filters. Open a matching card on its dedicated product details screen. Keep the search specific to products, independent of any future global search.
 
+## Phase 1 review decisions
+
+Keep search and a single filter button for category and size. Show the code on the photo, the product name beneath it, the sale price in dark gold and the optional rental price below.
+
+Category and size each allow multiple selections. The same dialog serves Home and the Cashier picker. Each screen keeps its own filter choices.
+
+Match any selected category and any selected size. An empty field accepts every value. Apply commits both sets together. Cancel discards edits, and Reset clears the draft choices while keeping the search query. Keep the restrained lift on pointer hover, visible focus border and pressed feedback from the [interface review](../plans/phase-1-interface-review.md).
+
+## Proposal preview · category chips
+
+**Confirmed** — Keep the إيجار chip. Add visible category chips for بدل, قمصان, أحذية and إكسسوارات in the same style. The Windows catalog will appear in the client proposal. The owner likes the current photo-led browser with the code on the photo and the sale price in dark gold.
+
+**Preview implementation** — Home and Cashier use the same quick controls. Category chips update immediately and use the dialog's applied categories. Clearing the last category includes all categories. إيجار independently requires a rental price. Keep search and size choices when toggling chips. The [catalog preview](../plans/phase-1-catalog-preview.md) uses twelve fictional items including the new brown suit, two shirts, brown Oxfords and two belts under accessories.
+
 ## Responsibility and overlap
 
 Home owns grid presentation and current search and filter selections. Reuse inventory search with [INV-04](INV-04-selection-and-scanning.md). Read product information from [INV-01](INV-01-catalog.md), branch quantities from [INV-02](INV-02-stock.md) and physical pieces from [INV-03](INV-03-rental-assets.md). Only [RNT-01](RNT-01-availability.md) can determine availability for a requested rental interval. Browsing never writes a sale, reservation or stock adjustment.
@@ -20,11 +34,11 @@ Home and product details are for browsing. [POS-01 Cashier](POS-01-checkout.md) 
 
 - Should each card represent a product, size and color variant, or individual rental piece?
 - Which fields belong on the card and dedicated details screen?
-- Proposed search fields are name and code. Proposed filters are category, brand, size, color, sale or rental and availability. Which belong in the first review?
+- The preview searches names and codes and filters by category and size. Which additional filters belong in the production catalog?
 - Should filters and scroll position survive navigation? Use fictional products in the Windows proposal preview.
 
 ## Example to validate with the owner
 
-Search for a suit, select size 52 and narrow the color. Clear the color and retain the size and query. Show a clear way to reset filters when nothing matches. Stock, bookings and payments remain unchanged.
+Search for `FS-`, select suits and shirts, then select sizes 52 and 42. The result includes the size 52 tuxedo and the size 42 white shirt. Deselect size 42 to keep only the tuxedo. Clear the sizes to see all matching suits and shirts. Keep the query throughout.
 
 [All features](README.md) · [Overlapping tasks](OVERLAPS.md) · [Phase 1 draft](../plans/phase-1-foundation.md)

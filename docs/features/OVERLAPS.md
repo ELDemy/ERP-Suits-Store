@@ -12,6 +12,8 @@ Use this guide with the [feature briefs](README.md). These are proposed boundari
 
 ## Common intersections
 
+- [UX-02](UX-02-interface.md) owns shared shell and content presentation. [SYS-03](SYS-03-settings.md) presents language selection. [UX-01](UX-01-languages.md) applies it through the existing session Cubit. Both the sidebar and compact navigation must reach the same settings page.
+- [HOME-01](HOME-01-product-grid.md) and the [product picker](INV-04-selection-and-scanning.md) share the catalog browser. A shared change to the filter dialog or cards affects both screens. Keep filter inputs per browser instance. Selecting text must preserve the existing [Cashier](POS-01-checkout.md) selection.
 - [HOME-01](HOME-01-product-grid.md) owns the product grid. [INV-04](INV-04-selection-and-scanning.md) shares lookup behavior. [POS-01](POS-01-checkout.md) owns the cart and opens a separate picker. Product details from Home form a browsing route.
 - [DAY-01](DAY-01-today.md) displays a combined schedule and the booking calendar. [BKG-03](BKG-03-appointments.md) owns customer visits, [OPS-01](OPS-01-laundry.md) owns laundry dates and [OPS-02](OPS-02-tailoring.md) owns tailoring dates. Changing a job updates the schedule without creating a second record.
 

@@ -12,6 +12,12 @@ Dedicated المواعيد sidebar entry. Stack five groups on one scrollable pa
 
 Open المواعيد from the sidebar. Show one continuous page with stacked sections for البروفات, التسليم للعملاء, الاستلام من العملاء, المغسلة and الخياط. Keep all five visible in the same scroll flow without a tab per appointment type. Use تقويم الحجوزات for the calendar view within this destination. Under المغسلة and الخياط use separate إرسال and استلام subsections. Open a booking for customer visits or the relevant work order for laundry and tailoring.
 
+## Phase 1 review decisions
+
+Each of the five daily groups collapses independently. Keep its header accessible while collapsed. Under both المغسلة and الخياط, each إرسال and استلام subsection also collapses independently. This gives staff five group controls and four subsection controls. Use a subtle neutral row treatment close to the workspace background, including the status chips.
+
+Start with all groups and subsections expanded. Remember each choice for the session by group and direction. Reopening a parent restores its previous subsection choices. See the [approved review plan](../plans/phase-1-interface-review.md).
+
 ## Responsibility and overlap
 
 Own grouping, filtering and navigation. [BKG-03 Booking schedules](BKG-03-appointments.md) supplies customer appointments, [OPS-01 Laundry](OPS-01-laundry.md) and [OPS-02 Tailoring](OPS-02-tailoring.md) supply their own scheduled work. [BKG-02](BKG-02-booking-profile.md) presents booking actions, [DAY-02](DAY-02-alerts.md) supplies alert reasons and [REP-01](REP-01-dashboard.md) owns management metrics.

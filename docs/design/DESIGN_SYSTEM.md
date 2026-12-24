@@ -46,6 +46,10 @@ Density adjusts table row minimums, gaps and form padding consistently. Preserve
 
 ## Desktop and mobile
 
+- Keep the reviewed Phase 1 palette and sidebar styling. Keep the fictional-data flag visible on both layouts. Place the language control in الإعدادات.
+- Make displayed information selectable and copyable. Preserve normal keyboard, mouse and touch activation of controls. Selecting a product code must leave the employee on the current screen.
+- Try a single elevated content surface inside the workspace with a narrow margin and subtle shadow, inspired by Kash Fawrey. Keep the existing panel radius. Review the trial on Windows before adopting it more widely.
+- Use a subtle neutral shade close to the workspace color for appointment rows, section backgrounds and status chips. Keep status words readable. Product titles use the theme’s darker gold for contrast on white.
 - Use the sidebar for top-level destinations. Within grouped destinations, switch between related screens with a horizontal tab bar below the global top bar. Keep product search and filters on Home. Appointments uses five vertically stacked sections on a single page.
 - Windows first. Use a collapsible sidebar on the leading edge, persistent branch, user, notifications and sync controls, searchable lists and details alongside each other where space permits. Support keyboard traversal, Enter when safe, Escape, hover, mouse scrolling, copy and paste and visible shortcuts. Confirm exact bindings and conflict handling.
 - Android follows for the same feature. Use touch-first controls, bottom navigation with a more menu, full-screen forms, detail routes, appropriate bottom sheets and predictable back navigation. Support camera and sharing where relevant.

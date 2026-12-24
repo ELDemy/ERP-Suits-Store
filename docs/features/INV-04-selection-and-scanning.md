@@ -18,6 +18,10 @@ Own the picker and scan experience. Share catalog lookup with [HOME-01](HOME-01-
 
 Other briefs referencing this feature include [BKG-01 Booking entry](BKG-01-booking-entry.md), [INV-01 Catalog](INV-01-catalog.md).
 
+## Shared preview controls
+
+The dedicated picker shares Home's [product cards, quick category and rental chips and filter dialog](HOME-01-product-grid.md). Allow multiple categories and sizes. The chips reflect applied dialog categories. Each screen keeps its own search and filters. The picker toggles products and returns the confirmed choices to Cashier. Changing filters or copying a code preserves the current product selection.
+
 ## Questions for the implementation discussion
 
 Cashier uses a dedicated search and product selection screen. How should selectable variants and individual rental pieces appear? Which Windows scanner hardware is used? What happens on repeat scans?

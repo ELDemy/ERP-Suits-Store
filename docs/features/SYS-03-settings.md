@@ -18,6 +18,10 @@ Own the settings UI and preference persistence. [UX-01 Languages](UX-01-language
 
 Other briefs referencing this feature include [UX-01 Languages](UX-01-languages.md), [UX-02 Interface](UX-02-interface.md), [SYN-01 Offline work](SYN-01-offline-work.md).
 
+## Phase 1 review decision
+
+Open الإعدادات to change the session language. Reuse the app-scoped locale state and keep the preview flag in the shell. The first settings page contains Arabic and English choices. See the [approved review plan](../plans/phase-1-interface-review.md).
+
 ## Questions for the implementation discussion
 
 Phase 1 starts in Arabic on every fresh launch. Do not save language selection in that phase. Revisit preference lifetime when adding accounts.

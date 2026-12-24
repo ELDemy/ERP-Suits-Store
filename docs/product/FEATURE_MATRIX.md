@@ -20,8 +20,8 @@ Both platforms are in scope for every planned workflow unless a device capabilit
 
 | ID | Scope | Planned capabilities |
 | --- | --- | --- |
-| HOME-01 | [Product grid](../features/HOME-01-product-grid.md) | The landing page displays a searchable, filterable product grid with a dedicated product details screen. Keep browsing separate from inventory administration and checkout. |
-| DAY-01 | [Appointments](../features/DAY-01-today.md) | Dedicated المواعيد sidebar entry. Stack five groups on one scrollable page for fittings, deliveries to customers, returns from customers, laundry and tailoring. Include a booking calendar option and send and receive subsections for laundry and tailoring. Show overdue work, Needs Attention, completed visibility and links to the source records. |
+| HOME-01 | [Product grid](../features/HOME-01-product-grid.md) | Browse products with search, quick category and rental chips, a multi-select category and size dialog, and dedicated product details. |
+| DAY-01 | [Appointments](../features/DAY-01-today.md) | Dedicated المواعيد sidebar entry. Stack five independently collapsible groups on one scrollable page for fittings, deliveries to customers, returns from customers, laundry and tailoring. Include a booking calendar option. Laundry and tailoring each have independently collapsible send and receive subsections. Show overdue work, Needs Attention, completed visibility and links to the source records. |
 | DAY-02 | [Alerts](../features/DAY-02-alerts.md) | Upcoming and missed appointments, preparation delays, late returns, unfinished laundry and tailoring. In-app alerts and Android push including when closed. |
 | CRM-01 | [Customers](../features/CRM-01-customers.md) | Phone lookup, name, primary and secondary numbers, notes, documents, photos, measurements, consent, appointments and purchase, rental and payment histories. |
 | CRM-02 | [Customer accounts](../features/CRM-02-customer-accounts.md) | Balances, outstanding amounts, partial collections and detailed account statements. |
@@ -41,7 +41,7 @@ Both platforms are in scope for every planned workflow unless a device capabilit
 | INV-01 | [Catalog](../features/INV-01-catalog.md) | Categories, brands, colors, sizes, variants, codes, photos, purchase, wholesale, sale and rental prices. Suits, shoes, shirts, ties, belts and other accessories. |
 | INV-02 | [Stock](../features/INV-02-stock.md) | Branch-level sale quantities, receipts, movements, adjustments, low-stock alerts and separation from individually tracked rental pieces. |
 | INV-03 | [Rental assets](../features/INV-03-rental-assets.md) | Unique code, location, holder, condition, due date, next availability, cleaning, alterations, rental count, history and revenue per piece. |
-| INV-04 | [Selection and scanning](../features/INV-04-selection-and-scanning.md) | Search and select products and pieces. Android camera barcode and QR lookup with code, photo and prices. |
+| INV-04 | [Selection and scanning](../features/INV-04-selection-and-scanning.md) | Search and select products and pieces. The Cashier picker supports multiple categories and sizes. Android camera barcode and QR lookup with code, photo and prices. |
 | POS-01 | [كاشير · Checkout](../features/POS-01-checkout.md) | Dedicated search and selection screen from كاشير, sale and rental cart, quantities, authorized discounts, partial payments, amounts outstanding and stock movement. |
 | POS-02 | [Invoices](../features/POS-02-invoices.md) | Automatic numbering, search by number or customer, PDF generation, Arabic rendering and sharing. Retain photographed invoices and original references. |
 | PAY-01 | [Payments](../features/PAY-01-payments.md) | Record cash, Vodafone Cash, InstaPay and bank payments, advances, allocations, partial collections and remaining balances. Recording a method does not imply processing transfers through its provider. |
