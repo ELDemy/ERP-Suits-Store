@@ -6,13 +6,17 @@ An employee can answer “What do I need to prepare, hand out or receive today?�
 
 ## Scope from the feature matrix
 
-Dedicated المواعيد sidebar entry. Stack five groups on one scrollable page for fittings, deliveries to customers, returns from customers, laundry and tailoring. Include a booking calendar option under المواعيد. Subdivide laundry and tailoring into إرسال and استلام, and include all scheduled work. Show overdue work, Needs Attention, completed visibility and links to the source records.
+Dedicated المواعيد sidebar entry. Stack five groups on one scrollable page for fittings, deliveries to customers, returns from customers, laundry and tailoring. Open the date picker from the date above the list. Subdivide laundry and tailoring into إرسال and استلام, and include all scheduled work. Show overdue work, Needs Attention, completed visibility and links to the source records.
 
 ## Employee workflow
 
-Open المواعيد from the sidebar. Show one continuous page with stacked sections for البروفات, التسليم للعملاء, الاستلام من العملاء, المغسلة and الخياط. Keep all five visible in the same scroll flow without a tab per appointment type. Use تقويم الحجوزات for the calendar view within this destination. Under المغسلة and الخياط use separate إرسال and استلام subsections. Open a booking for customer visits or the relevant work order for laundry and tailoring.
+Open المواعيد from the sidebar. Show one continuous page with stacked sections for البروفات, التسليم للعملاء, الاستلام من العملاء, المغسلة and الخياط. Keep all five visible in the same scroll flow without a tab per appointment type. Tap the displayed date to choose a day and update the list. Under المغسلة and الخياط use separate إرسال and استلام subsections. Open a booking for customer visits or the relevant work order for laundry and tailoring.
 
 ## Phase 1 review decisions
+
+**Owner decision** — The daily list is the only main view. Remove both tab labels. Keep the date at the top between previous and next day buttons. Pressing the date opens the calendar. Selecting a day returns to the five groups for that date. Preserve independent collapse choices.
+
+**Proposed** — Reuse the calendar with its booking counts in a scrollable dialog. Mirror the day arrows for reading direction. Cancel preserves the current date.
 
 Each of the five daily groups collapses independently. Keep its header accessible while collapsed. Under both المغسلة and الخياط, each إرسال and استلام subsection also collapses independently. This gives staff five group controls and four subsection controls. Use a subtle neutral row treatment close to the workspace background, including the status chips.
 

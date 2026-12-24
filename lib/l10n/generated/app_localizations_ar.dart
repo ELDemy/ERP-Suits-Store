@@ -13,6 +13,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'Five Star ERP';
 
   @override
+  String get loading => 'جارٍ التحميل';
+
+  @override
   String get home => 'الرئيسية';
 
   @override
@@ -20,6 +23,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cashier => 'كاشير';
+
+  @override
+  String get more => 'المزيد';
 
   @override
   String get products => 'المنتجات';
@@ -145,9 +151,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backToProducts => 'العودة للمنتجات';
-
-  @override
-  String get dailyAppointments => 'المواعيد اليومية';
 
   @override
   String get bookingCalendar => 'تقويم الحجوزات';

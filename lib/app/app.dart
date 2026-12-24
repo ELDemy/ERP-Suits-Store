@@ -33,7 +33,7 @@ class _FiveStarAppState extends State<FiveStarApp> {
     create: (_) => widget.container<LocaleCubit>(),
     child: BlocBuilder<LocaleCubit, Locale>(
       builder: (context, locale) => ScreenUtilInit(
-        designSize: const Size(1100, 760),
+        designSize: const Size(1920, 1080),
         rebuildFactor: RebuildFactors.size,
         builder: (_, _) => MaterialApp.router(
           title: widget.config.brandName,

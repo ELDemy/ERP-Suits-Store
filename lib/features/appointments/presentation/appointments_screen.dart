@@ -1,10 +1,12 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/shell/section_tabs.dart';
 import '../../../l10n/formatters.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/design_system/app_theme.dart';
+
+import '../../../shared/design_system/content_motion.dart';
+import '../../../shared/design_system/loading_skeleton.dart';
 import '../../../shared/design_system/page_content.dart';
 import '../demo_appointments.dart';
 
@@ -19,7 +21,6 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
   static final _firstDate = DateTime(2026, 12);
   static final _lastDate = DateTime(2026, 12, 31);
   DateTime _selectedDate = DateTime(2026, 12, 23);
-  int _tab = 0;
   final _collapsedGroups = <_DailyGroup>{};
   final _collapsedSections = <AppointmentKind>{};
 
@@ -35,67 +36,82 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     () => _selectedDate = DateUtils.addDaysToDate(_selectedDate, by),
   );
 
+  Future<void> _chooseDate() async {
+    final l10n = AppLocalizations.of(context)!;
+    final picked = await showDialog<DateTime>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+        scrollable: true,
+        title: Text(l10n.bookingCalendar),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+        content: SizedBox(
+          width: 420,
+          child: _BookingCalendar(
+            date: _selectedDate,
+            firstDate: _firstDate,
+            lastDate: _lastDate,
+            count: (date) => _onDate(date).where((event) => event.kind.isBooking).length,
+            onSelect: (day) => Navigator.of(dialog).pop(day),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(dialog).pop(), child: Text(l10n.cancel)),
+        ],
+      ),
+    );
+    if (mounted && picked != null && picked != _selectedDate) {
+      setState(() => _selectedDate = picked);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final day = _onDate(_selectedDate);
     return PageContent(
       title: l10n.appointments,
+      loadingLayout: LoadingLayout.schedule,
+      compactAction: IconButton(
+        tooltip: l10n.bookingCalendar,
+        icon: const Icon(LucideIcons.calendarDays),
+        onPressed: _chooseDate,
+      ),
       actions: [
-        Wrap(
-          crossAxisAlignment: WrapCrossAlignment.center,
+        Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             IconButton(
+              key: const ValueKey('previous-day'),
               tooltip: l10n.previousDay,
-              onPressed: _selectedDate.isAfter(_firstDate)
-                  ? () => _move(-1)
-                  : null,
-              icon: const Icon(LucideIcons.minus),
+              onPressed: _selectedDate.isAfter(_firstDate) ? () => _move(-1) : null,
+              icon: const Icon(LucideIcons.chevronLeftDir),
             ),
-            Text(formatDate(_selectedDate, l10n.localeName)),
+            Flexible(
+              child: TextButton(
+                key: const ValueKey('appointment-date'),
+                onPressed: _chooseDate,
+                child: Text(formatDate(_selectedDate, l10n.localeName), textAlign: TextAlign.center),
+              ),
+            ),
             IconButton(
+              key: const ValueKey('next-day'),
               tooltip: l10n.nextDay,
-              onPressed: _selectedDate.isBefore(_lastDate)
-                  ? () => _move(1)
-                  : null,
-              icon: const Icon(LucideIcons.plus),
+              onPressed: _selectedDate.isBefore(_lastDate) ? () => _move(1) : null,
+              icon: const Icon(LucideIcons.chevronRightDir),
             ),
           ],
         ),
       ],
       children: [
-        SectionTabs(
-          labels: [l10n.dailyAppointments, l10n.bookingCalendar],
-          selectedIndex: _tab,
-          onChanged: (index) => setState(() => _tab = index),
-        ),
-        const SizedBox(height: 12),
-        if (_tab == 0)
-          for (final group in _DailyGroup.values)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
+        for (final group in _DailyGroup.values)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: ContentFade(
+              revision: _selectedDate,
               child: _dailyGroup(group, day, l10n),
-            )
-        else ...[
-          _BookingCalendar(
-            date: _selectedDate,
-            firstDate: _firstDate,
-            lastDate: _lastDate,
-            count: (date) =>
-                _onDate(date).where((event) => event.kind.isBooking).length,
-            onSelect: (date) => setState(() => _selectedDate = date),
+            ),
           ),
-          const SizedBox(height: 12),
-          _SchedulePanel(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Text(formatDate(_selectedDate, l10n.localeName)),
-              ),
-              ..._rows(day.where((event) => event.kind.isBooking), l10n),
-            ],
-          ),
-        ],
       ],
     );
   }

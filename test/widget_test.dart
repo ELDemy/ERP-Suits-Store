@@ -8,6 +8,7 @@ import 'package:suits_store/app/app.dart';
 import 'package:suits_store/app/config/app_config.dart';
 import 'package:suits_store/core/di/injection.dart';
 import 'package:suits_store/l10n/formatters.dart';
+import 'package:suits_store/shared/design_system/app_theme.dart';
 
 const config = AppConfig(
   brandName: 'Five Star',
@@ -54,6 +55,34 @@ void main() {
     },
   );
 
+  testWidgets(
+    'More keeps Settings selected across resize and Back returns to the list',
+    (tester) async {
+      await openApp(tester, const Size(380, 760));
+      for (final label in ['الرئيسية', 'المواعيد', 'كاشير', 'المزيد']) {
+        expect(find.text(label), findsOneWidget);
+      }
+      expect(find.text('الإعدادات'), findsNothing);
+      await tester.tap(find.text('المزيد'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('الإعدادات'));
+      await tester.pumpAndSettle();
+      expect(find.text('اللغة'), findsOneWidget);
+
+      await tester.binding.setSurfaceSize(const Size(1160, 840));
+      await tester.pumpAndSettle();
+      final more = find.widgetWithText(TextButton, 'المزيد');
+      final button = tester.widget<TextButton>(more);
+      expect(button.style!.backgroundColor!.resolve({}), AppColors.accent);
+      expect(find.text('اللغة'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('اللغة'), findsNothing);
+      expect(find.widgetWithText(ListTile, 'الإعدادات'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('Home preserves the search through details, locale and resize', (
     tester,
   ) async {
@@ -74,12 +103,19 @@ void main() {
     expect(find.text('اختيار المنتجات'), findsNothing);
 
     expect(find.text('English'), findsNothing);
+    await tester.tap(find.text('المزيد'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('الإعدادات'));
     await tester.pumpAndSettle();
     expect(find.text('اللغة'), findsOneWidget);
     expect(find.text('معاينة · بيانات تجريبية'), findsOneWidget);
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
+    await tester.binding.setSurfaceSize(const Size(320, 760));
+    await tester.pumpAndSettle();
+    expect(find.text('Appointments'), findsOneWidget);
+    expect(find.text('More'), findsOneWidget);
+    expect(tester.takeException(), isNull);
     expect(find.text('Preview · fictional data'), findsOneWidget);
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
@@ -236,6 +272,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('إضافة للكاشير'));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('المزيد'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('كاشير'));
+      await tester.pumpAndSettle();
       expect(find.text('سموكن أسود'), findsOneWidget);
       expect(find.text('قميص رسمي أبيض'), findsOneWidget);
       await tester.tap(find.text('الرئيسية'));
@@ -313,7 +353,7 @@ void main() {
     tester,
   ) async {
     await openApp(tester, const Size(400, 820));
-    await tester.tap(find.byType(NavigationDestination).at(2));
+    await tester.tap(find.text('كاشير'));
     await tester.pumpAndSettle();
     expect(find.text('السلة فارغة'), findsOneWidget);
     await tester.tap(find.text('اختيار المنتجات'));

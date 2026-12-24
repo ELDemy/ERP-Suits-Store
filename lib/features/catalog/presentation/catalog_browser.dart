@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +7,8 @@ import '../../../l10n/formatters.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/design_system/app_theme.dart';
 import '../../../shared/design_system/page_content.dart';
+import '../../../shared/design_system/content_motion.dart';
+import '../../../shared/design_system/loading_skeleton.dart';
 import '../catalog_product.dart';
 import 'catalog_filter_dialog.dart';
 
@@ -16,6 +19,7 @@ class CatalogBrowser extends StatefulWidget {
     required this.products,
     required this.onProduct,
     this.selectedCodes,
+    this.onBack,
     this.actions = const [],
   });
 
@@ -24,6 +28,7 @@ class CatalogBrowser extends StatefulWidget {
   final ValueChanged<CatalogProduct> onProduct;
   final Set<String>? selectedCodes;
   final List<Widget> actions;
+  final VoidCallback? onBack;
 
   @override
   State<CatalogBrowser> createState() => _CatalogBrowserState();
@@ -32,6 +37,7 @@ class CatalogBrowser extends StatefulWidget {
 class _CatalogBrowserState extends State<CatalogBrowser> {
   final _search = TextEditingController();
   final _searchFocus = FocusNode();
+  final _chips = ScrollController();
   CatalogFilters _filters = const CatalogFilters();
   bool _rentOnly = false;
 
@@ -61,6 +67,7 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
   void dispose() {
     _search.dispose();
     _searchFocus.dispose();
+    _chips.dispose();
     super.dispose();
   }
 
@@ -88,6 +95,19 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
         autofocus: true,
         child: PageContent(
           title: widget.title,
+          loadingLayout: LoadingLayout.catalog,
+          compactSubtitle: widget.onBack == null ? l10n.branch : null,
+          compactAction: widget.onBack == null
+              ? IconButton(
+                  tooltip: l10n.searchProducts,
+                  icon: const Icon(LucideIcons.search),
+                  onPressed: () {
+                    _searchFocus.requestFocus();
+                    final field = _searchFocus.context;
+                    if (field != null) Scrollable.ensureVisible(field);
+                  },
+                )
+              : BackButton(onPressed: widget.onBack),
           actions: [
             Text(
               l10n.productCount(matches.length.toString()),
@@ -99,11 +119,20 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
             SelectionContainer.disabled(child: _buildToolbar(context, l10n)),
             const SizedBox(height: 12),
             SelectionContainer.disabled(
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
+              child: ScrollConfiguration(
+                behavior: ScrollConfiguration.of(context).copyWith(
+                  dragDevices: {
+                    ...ScrollConfiguration.of(context).dragDevices,
+                    PointerDeviceKind.mouse,
+                  },
+                ),
+                child: SingleChildScrollView(
+                  key: const ValueKey('catalog-chip-row'),
+                  controller: _chips,
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    spacing: 8,
+                    children: [
                   _CatalogChip(
                     label: l10n.rent,
                     icon: LucideIcons.keyRound,
@@ -131,18 +160,22 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
                       icon: const Icon(LucideIcons.rotateCcw, size: 16),
                       label: Text(l10n.clearFilters),
                     ),
-                ],
+                    ],
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 16),
-            if (matches.isEmpty)
+            ContentFade(
+              revision: Object.hashAll(matches.map((product) => product.code)),
+              child: matches.isEmpty ?
               _EmptyState(
                 message: l10n.noProducts,
                 actionLabel: l10n.clearFilters,
                 onReset: _isNarrowed ? _reset : null,
               )
-            else
-              _buildGrid(matches),
+            : _buildGrid(matches),
+            ),
           ],
         ),
       ),
@@ -150,11 +183,6 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
   }
 
   Widget _buildToolbar(BuildContext context, AppLocalizations l10n) {
-    OutlineInputBorder border(Color color, [double width = 1]) =>
-        OutlineInputBorder(
-          borderRadius: panelRadius,
-          borderSide: BorderSide(color: color, width: width),
-        );
     final filtered = _filters.count > 0;
 
     return Row(
@@ -168,11 +196,7 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
               hintText: l10n.searchProducts,
-              filled: true,
-              fillColor: Colors.white,
               contentPadding: const EdgeInsets.symmetric(vertical: 16),
-              enabledBorder: border(AppColors.border),
-              focusedBorder: border(AppColors.accent, 2),
               prefixIcon: const Icon(LucideIcons.search, size: 19),
               suffixIcon: _search.text.isEmpty
                   ? null
@@ -197,7 +221,7 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
                 ? AppColors.alertBackground
                 : Colors.white,
             side: BorderSide(
-              color: filtered ? AppColors.accent : AppColors.border,
+              color: filtered ? AppColors.gold : AppColors.border,
             ),
           ),
           icon: Badge(
@@ -221,7 +245,8 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
         const gap = 16.0;
         final maxWidth = constraints.maxWidth;
         // Keep desktop cards at least 230 logical pixels wide.
-        final columns = switch (maxWidth) {
+        final textScale = MediaQuery.textScalerOf(context).scale(16) / 16;
+        final columns = switch (maxWidth / textScale.clamp(1.0, 2.0)) {
           < 285 => 1,
           < 722 => 2,
           < 968 => 3,
@@ -284,10 +309,6 @@ class _CatalogChip extends StatelessWidget {
       ),
       selected: selected,
       onSelected: onSelected,
-      selectedColor: AppColors.alertBackground,
-      backgroundColor: theme.colorScheme.surface,
-      side: BorderSide(color: selected ? AppColors.accent : AppColors.border),
-      shape: const StadiumBorder(),
     );
   }
 }
@@ -453,18 +474,14 @@ class _ProductCardState extends State<_ProductCard> {
                         children: [
                           Text(
                             product.name(l10n),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall?.copyWith(
+                            style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             '${l10n.size} ${product.sizeLabel(l10n)} · ${product.color(l10n)}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.bodySmall?.copyWith(
+                            style: theme.textTheme.bodyMedium?.copyWith(
                               color: AppColors.subdued,
                             ),
                           ),
@@ -477,8 +494,7 @@ class _ProductCardState extends State<_ProductCard> {
                             ),
                           ),
                           const SizedBox(height: 2),
-                          // Space is kept without a rental price, so cards
-                          // line up at the same height.
+                          // Reserve the rental line on sale-only cards.
                           Visibility(
                             visible: rental != null,
                             maintainSize: true,
@@ -488,9 +504,7 @@ class _ProductCardState extends State<_ProductCard> {
                               rental == null
                                   ? ''
                                   : '${l10n.rent} ${formatAmount(rental)} ${l10n.currency}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall?.copyWith(
+                              style: theme.textTheme.bodyMedium?.copyWith(
                                 color: AppColors.subdued,
                               ),
                             ),

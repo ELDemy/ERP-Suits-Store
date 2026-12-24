@@ -18,7 +18,7 @@ The owner has authorized ongoing Markdown maintenance. Before replying, save new
 | Design, architecture or offline decision | Update the corresponding design or architecture document. Use a [decision record](../templates/DECISION.md) for a lasting tradeoff that affects later features. |
 | Priority, plan approval or delivery change | Update the relevant plan, roadmap, progress or handoff only where the actual status changed. |
 
-If a new rule or feature is still under discussion, record any durable unresolved question as **Proposed** or **Open** in the relevant brief or planning document. Keep it out of binding rules and planned scope until confirmed. Ask if the user’s intent is unclear. For example, agreeing to add a feature records a requirement. It still needs a fresh discussion and an approved implementation plan before coding.
+If a new rule or feature is still under discussion, record any durable unresolved question as **Proposed** or **Open** in the relevant brief or planning document. Keep it out of binding rules and planned scope until confirmed. Ask if the user’s intent is unclear. For example, agreeing to add a feature records a requirement. Get explicit approval for the proposed scope in chat before coding a substantial change.
 
 When a decision changes, replace conflicting guidance and mark older decision records superseded where applicable. Check links, references and affected feature IDs. Mention the updated files and any remaining uncertainties in the reply.
 
@@ -26,7 +26,7 @@ When a decision changes, replace conflicting guidance and mark older decision re
 
 Open the [existing brief](../features/README.md) and review [overlapping tasks](../features/OVERLAPS.md). Confirm the boundaries with the owner. Reuse the brief rather than creating a duplicate. Split work by responsibility when several features are involved. Identify prerequisites and the order of changes to shared code. A reference to another feature is not permission to implement it.
 
-Use the [feature brief](../templates/FEATURE.md) and [plan](../templates/PLAN.md) in chat or approved documentation. Present the scope, exclusions, touched files, dependencies, cross-feature effects, data changes, tests and order of work. Agree examples that can be verified. Wait for explicit approval of the plan before implementation. A recommendation, old approval for another feature or time without a reply cannot authorize work.
+Present a concise plan in the conversation. Include scope, exclusions, affected files, dependencies, cross-feature effects, data changes, risks, tests and the Windows-to-Android sequence. Wait for explicit approval before implementation. For exceptionally large efforts, ask whether a [detailed implementation document](../templates/PLAN.md) would help. Create it only when requested or explicitly approved. Keep durable decisions in the existing briefs and handoff under section 1.
 
 Small, clear UI adjustments, focused fixes and fictional demo content can proceed directly under [agent rules 2–4](../../AGENTS.md). For larger changes, reuse an existing approval within its scope.
 

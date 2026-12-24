@@ -23,13 +23,13 @@ Start at [AGENTS.md](../AGENTS.md) for contributor rules and [current task](plan
 
 ## Working documents
 
-Use the same feature ID from the matrix throughout a change. The examples below illustrate naming only. Record decisions and new features automatically under the [documentation workflow](development/WORKFLOW.md). Implementation still requires explicit plan approval.
+Use the same feature ID from the matrix throughout a change. The examples below illustrate naming only. Record decisions and new features automatically under the [documentation workflow](development/WORKFLOW.md). Present plans for new features and substantial changes in chat for approval. Implement small, clear requests directly.
 
 | Step | Copy from | Destination example |
 | --- | --- | --- |
 | Expand the existing brief after discussion | [Feature template](templates/FEATURE.md) | [BKG-01 booking entry](features/BKG-01-booking-entry.md) |
-| Agree on implementation | [Plan](templates/PLAN.md) | `docs/plans/BKG-01-booking.md` |
-| Implement a bounded change | [Coding task](templates/WORK_ITEM.md) | A section of that plan |
+| Agree on implementation | Chat message | A [detailed plan](templates/PLAN.md) file only by owner request or agreement |
+| Implement a bounded change | [Coding task](templates/WORK_ITEM.md) | An agreed step in chat or an existing handoff |
 | Record a lasting choice | [Decision](templates/DECISION.md) | `docs/decisions/001-booking-stages.md` |
 | Reproduce a defect | [Bug](templates/BUG.md) | A work item or issue |
 | Report results or a handoff | [Report](templates/REPORT.md) | `docs/reports/BKG-01-booking.md` |

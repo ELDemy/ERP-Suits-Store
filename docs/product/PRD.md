@@ -26,7 +26,7 @@ These starting roles describe typical duties. Confirm each action in the feature
 | Branch manager · مدير الفرع | Assigned branch | Inventory, staff, daily operations and cash closing |
 | Cashier · الكاشير | Authorized branch and actions | Customers, bookings, sales, payments, preparation, handovers and returns |
 
-The employee landing page is the [product grid](../features/HOME-01-product-grid.md) with search and filters. [Appointments](../features/DAY-01-today.md) have a dedicated sidebar entry with a booking calendar option and five stacked groups. Laundry and tailoring each have send and receive subsections. Financial analytics are separately permissioned. Customer records describe people being served. Customer login is outside the current scope.
+The employee landing page is the [product grid](../features/HOME-01-product-grid.md) with search and filters. [Appointments](../features/DAY-01-today.md) have a dedicated sidebar entry with a calendar opened from the date above five stacked groups. Laundry and tailoring each have send and receive subsections. Financial analytics are separately permissioned. Customer records describe people being served. Customer login is outside the current scope.
 
 ## Release acceptance
 

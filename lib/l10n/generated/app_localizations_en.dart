@@ -13,6 +13,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Five Star ERP';
 
   @override
+  String get loading => 'Loading';
+
+  @override
   String get home => 'Home';
 
   @override
@@ -20,6 +23,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cashier => 'Cashier';
+
+  @override
+  String get more => 'More';
 
   @override
   String get products => 'Products';
@@ -145,9 +151,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToProducts => 'Back to products';
-
-  @override
-  String get dailyAppointments => 'Daily appointments';
 
   @override
   String get bookingCalendar => 'Booking calendar';

@@ -1,8 +1,10 @@
 {
   "appTitle": "Five Star ERP",
+  "loading": "Loading",
   "home": "Home",
   "appointments": "Appointments",
   "cashier": "Cashier",
+  "more": "More",
   "products": "Products",
   "storeManagement": "Store management",
   "customers": "Customers",
@@ -51,7 +53,6 @@
   "clearFilters": "Clear filters",
   "productDetails": "Product details",
   "backToProducts": "Back to products",
-  "dailyAppointments": "Daily appointments",
   "bookingCalendar": "Booking calendar",
   "fittings": "Fittings",
   "deliveries": "Deliveries to customers",

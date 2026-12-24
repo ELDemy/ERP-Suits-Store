@@ -1,5 +1,7 @@
 # [ID] [Feature] implementation plan
 
+Use this template only when the owner requests or approves a detailed plan file. Present ordinary plans in chat. See the [workflow](../development/WORKFLOW.md).
+
 - **State** — Awaiting owner approval
 - **Brief** — [link]
 - **Approval evidence** — [date and actual owner instruction, once received]

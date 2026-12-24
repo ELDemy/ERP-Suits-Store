@@ -4,7 +4,7 @@ These 38 briefs summarize the current understanding of the [feature matrix](../p
 
 1. Open the requested brief. Read its responsibility boundaries and [overlapping tasks](OVERLAPS.md). A reference to another feature does not authorize editing it.
 2. Revisit new or substantial feature work with the owner. Record confirmed answers in the existing brief using the [feature template](../templates/FEATURE.md) as needed. Keep unresolved questions separate. Do not create a second brief for the same ID.
-3. Implement small, clear requests within existing features directly. For new features and substantial changes, use the [plan template](../templates/PLAN.md) and obtain explicit approval under [agent rules 2–4](../../AGENTS.md).
+3. Implement small, clear requests directly. For new features and substantial changes, present the plan in chat and obtain explicit approval under [agent rules 2–4](../../AGENTS.md). A plan link in a brief points to the optional template. Only create a separate file with owner agreement.
 
 For every feature include access by organization and branch, offline behavior, Arabic and English with Western digits, and Windows review before Android. See the [workflow](../development/WORKFLOW.md) and [testing checklist](../development/TESTING.md).
 

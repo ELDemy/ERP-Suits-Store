@@ -1,8 +1,10 @@
 {
   "appTitle": "Five Star ERP",
+  "loading": "جارٍ التحميل",
   "home": "الرئيسية",
   "appointments": "المواعيد",
   "cashier": "كاشير",
+  "more": "المزيد",
   "products": "المنتجات",
   "storeManagement": "إدارة المتجر",
   "customers": "العملاء",
@@ -44,7 +46,6 @@
   "clearFilters": "إعادة ضبط الفلاتر",
   "productDetails": "تفاصيل المنتج",
   "backToProducts": "العودة للمنتجات",
-  "dailyAppointments": "المواعيد اليومية",
   "bookingCalendar": "تقويم الحجوزات",
   "fittings": "البروفات",
   "deliveries": "التسليم للعملاء",

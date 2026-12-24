@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../../shared/design_system/app_theme.dart';
+import '../../shared/design_system/content_motion.dart';
+import '../../shared/design_system/loading_skeleton.dart';
+import '../../shared/design_system/page_content.dart';
 import '../config/app_config.dart';
 import '../navigation/app_destinations.dart';
 
@@ -29,26 +32,14 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final active = widget.navigation.currentIndex;
-    final destinations = AppDestination.values;
     return LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= compactWidth;
         return Scaffold(
-          bottomNavigationBar: wide
+          bottomNavigationBar:
+              wide || MediaQuery.viewInsetsOf(context).bottom > 0
               ? null
-              : NavigationBar(
-                  labelBehavior:
-                      NavigationDestinationLabelBehavior.onlyShowSelected,
-                  selectedIndex: active,
-                  onDestinationSelected: _go,
-                  destinations: [
-                    for (final destination in destinations)
-                      NavigationDestination(
-                        icon: Icon(destination.icon),
-                        label: destination.label(l10n),
-                      ),
-                  ],
-                ),
+              : _CompactBar(active: active, onSelect: _go),
           body: SafeArea(
             child: Row(
               children: [
@@ -66,6 +57,7 @@ class _AppShellState extends State<AppShell> {
                 Expanded(
                   child: Column(
                     children: [
+                      if (wide) ...[
                       Material(
                         color: Colors.white,
                         child: Padding(
@@ -77,7 +69,7 @@ class _AppShellState extends State<AppShell> {
                           ),
                           child: Row(
                             children: [
-                              if (wide)
+                              
                                 IconButton(
                                   tooltip: l10n.toggleSidebar,
                                   onPressed: () =>
@@ -96,7 +88,7 @@ class _AppShellState extends State<AppShell> {
                                   ),
                                 ),
                               ),
-                              if (wide)
+                              
                                 Container(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 8,
@@ -120,25 +112,22 @@ class _AppShellState extends State<AppShell> {
                         ),
                       ),
                       const Divider(height: 1),
-                      if (!wide)
-                        Container(
-                          width: double.infinity,
-                          alignment: AlignmentDirectional.centerStart,
-                          color: AppColors.alertBackground,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 4,
-                          ),
-                          child: SelectionArea(
-                            child: Text(
-                              l10n.demo,
-                              style: const TextStyle(
-                                color: AppColors.alertText,
-                              ),
-                            ),
-                          ),
-                        ),
-                      Expanded(child: widget.navigation),
+                      ],
+                      Expanded(
+  child: PageBrand(
+    logo: Image.asset(
+      widget.config.logoAsset,
+                    frameBuilder: shimmerFrame,
+      semanticLabel: widget.config.brandName,
+      fit: BoxFit.contain,
+    ),
+    child: ContentFade(
+      revision: active,
+      duration: const Duration(milliseconds: 180),
+      child: widget.navigation,
+    ),
+  ),
+),
                     ],
                   ),
                 ),
@@ -147,6 +136,132 @@ class _AppShellState extends State<AppShell> {
           ),
         );
       },
+    );
+  }
+}
+
+class _DestinationButton extends StatelessWidget {
+  const _DestinationButton({
+    required this.destination,
+    required this.selected,
+    required this.onSelect,
+    this.collapsed = false,
+    this.vertical = false,
+  });
+
+  final AppDestination destination;
+  final bool selected;
+  final ValueChanged<int> onSelect;
+  final bool collapsed;
+  final bool vertical;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = destination.label(AppLocalizations.of(context)!);
+    final icon = Icon(destination.icon, size: vertical ? 22 : 19);
+    final text = Text(
+      label,
+      textAlign: vertical ? TextAlign.center : TextAlign.start,
+    );
+    return Semantics(
+      selected: selected,
+      label: collapsed ? label : null,
+      child: Tooltip(
+        message: label,
+        excludeFromSemantics: true,
+        child: TextButton(
+          onPressed: () => onSelect(destination.index),
+          style: TextButton.styleFrom(
+            animationDuration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 180),
+            minimumSize: Size(48, vertical ? 56 : 48),
+            foregroundColor: selected ? AppColors.navigation : AppColors.canvas,
+            backgroundColor: selected ? AppColors.accent : Colors.transparent,
+            shape: RoundedRectangleBorder(
+              borderRadius: vertical ? BorderRadius.circular(22) : panelRadius,
+            ),
+            padding: vertical
+                ? const EdgeInsets.symmetric(horizontal: 2, vertical: 4)
+                : const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            textStyle: TextStyle(
+              fontSize: vertical ? 12 : 15,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            ),
+          ),
+          child: vertical
+              ? Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [icon, const SizedBox(height: 2), text],
+                )
+              : Row(
+                  mainAxisAlignment: collapsed
+                      ? MainAxisAlignment.center
+                      : MainAxisAlignment.start,
+                  children: [
+                    icon,
+                    if (!collapsed) ...[
+                      const SizedBox(width: 10),
+                      Expanded(child: text),
+                    ],
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CompactBar extends StatelessWidget {
+  const _CompactBar({required this.active, required this.onSelect});
+
+  final int active;
+  final ValueChanged<int> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+      child: Material(
+        color: AppColors.navigation,
+        borderRadius: BorderRadius.circular(28),
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
+              final perRow = constraints.maxWidth < 240 * scale ? 2 : 4;
+              // Give longer labels such as Appointments room before sharing
+              // the spare width evenly. The gold fill spans the whole cell.
+              return Table(
+                defaultColumnWidth: const IntrinsicColumnWidth(flex: 1),
+                defaultVerticalAlignment:
+                    TableCellVerticalAlignment.intrinsicHeight,
+                children: [
+                  for (
+                    var start = 0;
+                    start < AppDestination.values.length;
+                    start += perRow
+                  )
+                    TableRow(
+                      children: [
+                        for (final destination
+                            in AppDestination.values.skip(start).take(perRow))
+                          _DestinationButton(
+                            destination: destination,
+                            selected: active == destination.index,
+                            onSelect: onSelect,
+                            vertical: true,
+                          ),
+                      ],
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
     );
   }
 }
@@ -178,45 +293,18 @@ class _Sidebar extends StatelessWidget {
                 ? const Icon(LucideIcons.store, color: AppColors.accent)
                 : Image.asset(
                     config.logoAsset,
+                    frameBuilder: shimmerFrame,
                     semanticLabel: config.brandName,
                   ),
           ),
-          for (final (index, destination) in AppDestination.values.indexed)
-            Tooltip(
-              message: destination.label(l10n),
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: TextButton(
-                  onPressed: () => onSelect(index),
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(0, 48),
-                    foregroundColor: Colors.white,
-                    backgroundColor: active == index
-                        ? const Color(0xff2e2a24)
-                        : null,
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: panelRadius,
-                    ),
-                    padding: const EdgeInsets.symmetric(horizontal: 11),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: collapsed
-                        ? MainAxisAlignment.center
-                        : MainAxisAlignment.start,
-                    children: [
-                      Icon(destination.icon, color: AppColors.accent, size: 19),
-                      if (!collapsed) ...[
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            destination.label(l10n),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
+          for (final destination in AppDestination.values)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: _DestinationButton(
+                destination: destination,
+                selected: active == destination.index,
+                onSelect: onSelect,
+                collapsed: collapsed,
               ),
             ),
           if (!collapsed) ...[

@@ -20,11 +20,15 @@ Other briefs referencing this feature include [SYS-01 Organizations](SYS-01-orga
 
 ## Phase 1 review decisions
 
-Preserve the theme palette and sidebar styling. Keep the demo flag visible. Use selectable display text and try the lightly elevated page surface described in the [design system](../design/DESIGN_SYSTEM.md). [Settings](SYS-03-settings.md) is the entry point for the existing language control.
+Use the approved gold selection treatment for the sidebar and compact bar. Keep the demo flag in the wide header. In compact windows show the configured store logo, branch name or page title and the current action or Back. Apply the [motion and loading guidance](../design/DESIGN_SYSTEM.md#motion-and-loading). Use selectable display text and try the lightly elevated page surface described in the [design system](../design/DESIGN_SYSTEM.md). [Settings](SYS-03-settings.md) is the entry point for the existing language control.
+
+**Proposed compact actions** — Focus search on Home, open date selection in Appointments and start product selection in Cashier. Show Back on nested screens. Keep picker confirmation beside the selection count. More opens its list directly.
 
 ## Questions for the implementation discussion
 
-The first [Phase 1 review](../plans/phase-1-foundation.md) uses fictional data in a Windows shell with sidebar, top bar and Home. Home uses a [product grid](HOME-01-product-grid.md) with a dedicated details screen. Use the sidebar for destinations including المواعيد and كاشير. Group related screens in a horizontal tab bar within their parent destination. Place تقويم الحجوزات inside المواعيد and keep the five groups stacked in its daily view. The component playground follows in Phase 2.
+**Approved navigation.** Both layouts share الرئيسية, المواعيد, كاشير and المزيد. More lists the available secondary screens, starting with الإعدادات. Details and pickers stay inside their parent workflows. The selected destination has a full gold background with a dark Lucide icon and bold label. See the [navigation and readability plan](../plans/phase-1-navigation-readability.md).
+
+The first [Phase 1 review](../plans/phase-1-foundation.md) uses fictional data in a Windows shell with sidebar, top bar and Home. Home uses a [product grid](HOME-01-product-grid.md) with a dedicated details screen. Use the sidebar for destinations including المواعيد and كاشير. Group related screens in a horizontal tab bar within their parent destination. Open the appointment calendar from the date above the five daily groups. The component playground follows in Phase 2.
 
 Which controls belong in the first playground review? What minimum widths, compact and spacious row heights and keyboard bindings should we test?
 

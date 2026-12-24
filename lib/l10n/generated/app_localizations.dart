@@ -101,6 +101,12 @@ abstract class AppLocalizations {
   /// **'Five Star ERP'**
   String get appTitle;
 
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loading;
+
   /// No description provided for @home.
   ///
   /// In en, this message translates to:
@@ -118,6 +124,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cashier'**
   String get cashier;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
 
   /// No description provided for @products.
   ///
@@ -364,12 +376,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to products'**
   String get backToProducts;
-
-  /// No description provided for @dailyAppointments.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily appointments'**
-  String get dailyAppointments;
 
   /// No description provided for @bookingCalendar.
   ///

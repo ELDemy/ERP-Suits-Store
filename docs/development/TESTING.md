@@ -12,6 +12,8 @@ Select applicable checks in the approved plan. Track results as passed, failed, 
 
 ## Owner runtime acceptance checklist
 
+- [ ] For every screen, check a delayed load with a matching shimmer and a reduced-motion static fallback. Verify immediate content appears straight away, cached content remains usable, and empty, ready and error states stop the animation.
+
 - [ ] Each agreed acceptance example has evidence, including prohibited actions and failure paths.
 - [ ] Windows reviewed first. Test resizing, keyboard traversal, focus, mouse, table density and preservation of drafts.
 - [ ] Android verified next. Test touch, soft keyboard, back navigation, rotation and relevant device capabilities.

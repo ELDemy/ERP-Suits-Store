@@ -13,15 +13,15 @@ Both platforms are in scope for every planned workflow unless a device capabilit
 | ACC-01 | [Authentication](../features/ACC-01-authentication.md) | Individual sign-in, sign-out, password recovery, session handling and active employee context. |
 | ACC-02 | [Employees and permissions](../features/ACC-02-employees-and-permissions.md) | Create, edit, activate and deactivate staff. Four starting roles, employee overrides, branch access, screen and action permissions, discount controls and activity history. |
 | UX-01 | [Languages](../features/UX-01-languages.md) | Arabic-first RTL, English LTR, language switching, Western digits in both, localized dates, times, EGP, measurements, identifiers and PDFs. |
-| UX-02 | [Interface](../features/UX-02-interface.md) | Configurable branding, light theme, collapsible desktop sidebar with a top tab bar for related screens, mobile bottom navigation and more menu, reusable controls, component playground, keyboard and touch access, resizable windows, saved display density. |
+| UX-02 | [Interface](../features/UX-02-interface.md) | Configurable branding, light theme, collapsible desktop sidebar with a top tab bar for related screens, compact branded app bar, bottom navigation and More menu, accessible transitions and screen-specific loading shimmers, reusable controls, component playground, keyboard and touch access, resizable windows, saved display density. |
 | SYS-03 | [Settings](../features/SYS-03-settings.md) | Personal preferences, restore hidden warnings, organization and branch configuration, permission-aware settings. |
 
 ## Daily work and booking
 
 | ID | Scope | Planned capabilities |
 | --- | --- | --- |
-| HOME-01 | [Product grid](../features/HOME-01-product-grid.md) | Browse products with search, quick category and rental chips, a multi-select category and size dialog, and dedicated product details. |
-| DAY-01 | [Appointments](../features/DAY-01-today.md) | Dedicated المواعيد sidebar entry. Stack five independently collapsible groups on one scrollable page for fittings, deliveries to customers, returns from customers, laundry and tailoring. Include a booking calendar option. Laundry and tailoring each have independently collapsible send and receive subsections. Show overdue work, Needs Attention, completed visibility and links to the source records. |
+| HOME-01 | [Product grid](../features/HOME-01-product-grid.md) | Browse products with search, one horizontally scrolling row of category and rental chips, a multi-select category and size dialog, and dedicated product details. |
+| DAY-01 | [Appointments](../features/DAY-01-today.md) | Dedicated المواعيد sidebar entry. Stack five independently collapsible groups on one scrollable page for fittings, deliveries to customers, returns from customers, laundry and tailoring. Select a day from the date above the list or move one day backward or forward. Laundry and tailoring each have independently collapsible send and receive subsections. Show overdue work, Needs Attention, completed visibility and links to the source records. |
 | DAY-02 | [Alerts](../features/DAY-02-alerts.md) | Upcoming and missed appointments, preparation delays, late returns, unfinished laundry and tailoring. In-app alerts and Android push including when closed. |
 | CRM-01 | [Customers](../features/CRM-01-customers.md) | Phone lookup, name, primary and secondary numbers, notes, documents, photos, measurements, consent, appointments and purchase, rental and payment histories. |
 | CRM-02 | [Customer accounts](../features/CRM-02-customer-accounts.md) | Balances, outstanding amounts, partial collections and detailed account statements. |

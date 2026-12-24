@@ -7,7 +7,7 @@ enum AppDestination {
   home(LucideIcons.house),
   appointments(LucideIcons.calendarDays),
   cashier(LucideIcons.shoppingCart),
-  settings(LucideIcons.settings);
+  more(LucideIcons.layoutGrid);
 
   const AppDestination(this.icon);
   final IconData icon;
@@ -16,6 +16,6 @@ enum AppDestination {
     home => l10n.home,
     appointments => l10n.appointments,
     cashier => l10n.cashier,
-    settings => l10n.settings,
+    more => l10n.more,
   };
 }

@@ -14,12 +14,14 @@ import '../../features/settings/presentation/settings_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../config/app_config.dart';
 import '../shell/app_shell.dart';
+import '../shell/more_screen.dart';
 
 GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
   initialLocation: '/',
   errorBuilder: (_, _) => const _UnavailablePage(),
   routes: config.showDemo
       ? [
+          GoRoute(path: '/settings', redirect: (_, _) => '/more/settings'),
           StatefulShellRoute.indexedStack(
             builder: (context, state, shell) =>
                 AppShell(navigation: shell, config: config),
@@ -81,8 +83,15 @@ GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
               StatefulShellBranch(
                 routes: [
                   GoRoute(
-                    path: '/settings',
-                    builder: (_, _) => const SettingsScreen(),
+                    path: '/more',
+                    builder: (_, _) => const MoreScreen(),
+                    routes: [
+                      GoRoute(
+                        name: 'settings',
+                        path: 'settings',
+                        builder: (_, _) => const SettingsScreen(),
+                      ),
+                    ],
                   ),
                 ],
               ),

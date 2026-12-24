@@ -20,6 +20,10 @@ Match any selected category and any selected size. An empty field accepts every 
 
 ## Proposal preview · category chips
 
+**Owner decision** — Home keeps rental and category chips on one horizontally scrollable line in Arabic and English. Animate visible result changes when filters apply or clear. Preserve query, size choices and selection.
+
+**Proposed** — Use the same one-row layout in the Cashier picker. Keep the last chip and reset action reachable with touch, mouse and keyboard.
+
 **Confirmed** — Keep the إيجار chip. Add visible category chips for بدل, قمصان, أحذية and إكسسوارات in the same style. The Windows catalog will appear in the client proposal. The owner likes the current photo-led browser with the code on the photo and the sale price in dark gold.
 
 **Preview implementation** — Home and Cashier use the same quick controls. Category chips update immediately and use the dialog's applied categories. Clearing the last category includes all categories. إيجار independently requires a rental price. Keep search and size choices when toggling chips. The [catalog preview](../plans/phase-1-catalog-preview.md) uses twelve fictional items including the new brown suit, two shirts, brown Oxfords and two belts under accessories.

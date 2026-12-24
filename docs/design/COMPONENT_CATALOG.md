@@ -11,7 +11,7 @@ All entries are planned candidates. Check the source before creating a widget. A
 | Selection | Dropdown, searchable picker, multiselect, date, time, date range | Keyboard, no results, optional time, long Arabic labels |
 | Tables | AppDataTable, toolbar, pagination, filters, selection actions | Sorting, keyboard, density, loading more, empty and retry |
 | Display | Cards, badges, info tiles, amount and date formatting | Long labels, status icon and text, mixed-direction references |
-| Feedback | Snackbar, loading, empty, error and retry | Cached content, failure, accessible announcements |
+| Feedback | Snackbar, screen-specific shimmer, empty, error and retry | Reduced motion, cached content, failure, accessible announcements |
 | Overlays | Confirmation dialog, side panel, bottom sheet | Dismissal, return focus, unsaved changes |
 | Attachments | Image capture, file picker, preview | Missing file, offline copy, upload progress, retry |
 | Connectivity | Offline banner, sync indicator and details | Last sync, unsent operations, photos, failures and conflicts |

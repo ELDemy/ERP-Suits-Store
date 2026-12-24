@@ -15,7 +15,7 @@ const demoCatalog = <CatalogProduct>[
   ),
   CatalogProduct(
     code: 'FS-2056',
-    nameAr: 'قميص سماوي مخطط',
+    nameAr: 'قميص سماوي',
     nameEn: 'Sky blue striped shirt',
     colorAr: 'سماوي',
     colorEn: 'Sky blue',

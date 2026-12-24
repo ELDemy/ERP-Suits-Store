@@ -110,4 +110,4 @@ Create only files that serve the agreed scope. App-specific composition belongs 
 
 - Use one fictional variant per product card. Review production grid granularity, additional filters and product fields with Inventory.
 - Show a separately labeled tailoring completion deadline in the receipt subsection for the demo.
-- The first shell enabled Home, Appointments and Cashier. The owner selected Settings as the fourth destination for language selection during review. Keep other future destinations as sidebar labels.
+- The sidebar and compact layouts now share Home, Appointments, Cashier and More. Settings is accessed through [More](phase-1-navigation-readability.md). Future inactive management labels remain in the preview sidebar.

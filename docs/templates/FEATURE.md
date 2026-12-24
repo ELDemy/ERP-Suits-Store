@@ -30,6 +30,8 @@ List fields, required inputs, validation, defaults, money or date rules, attachm
 
 ## Platform and offline behavior
 
+- Describe each screen's content-shaped shimmer, reduced-motion fallback and transition to ready, empty and error states. Identify any content that remains usable during refresh.
+
 - Windows layout, keyboard path and resize behavior
 - Android layout, touch and back behavior
 - Shared controls, Arabic and English labels, digits, density and accessibility

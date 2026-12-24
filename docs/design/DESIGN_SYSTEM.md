@@ -18,7 +18,11 @@ Define the theme once through Flutter theme data, component themes and extension
 
 Use thin borders, restrained shadows, short transitions and one Lucide-style icon family. Pair every status with a label or icon. Keep destructive actions visually distinct and keyboard focus visible. Check foreground contrast with each actual background and configured brand. Use gold sparingly. Prioritize one main action per form.
 
+Use the light card border for idle text fields, unselected chips and the inactive catalog filter button. Keep the darker gold focus and selection outlines.
+
 ## Typography and responsiveness
+
+The owner and agent are designing the interface together through working previews. We have no fixed design canvas. The owner set the ScreenUtil reference to 1920 × 1080 logical pixels. Review Arabic typography at different window sizes in the playground.
 
 Use IBM Plex Sans Arabic with compatible Latin glyphs. Verify font files, weights, offline availability and distribution rights before shipping. Use logical pixels. Initial reference bounds below apply to design sizing before user accessibility scaling.
 
@@ -32,7 +36,7 @@ Use IBM Plex Sans Arabic with compatible Latin glyphs. Verify font files, weight
 | Table content | 13 | 14 | 16 |
 | Caption | 12 | 13 | 14 |
 
-- Centralize bounded ScreenUtil typography in the theme. Choose design references in the playground. No scattered `.sp` in screens. Use dimension scaling selectively for illustrations and spacing.
+- Use theme sizes of 28, 20 and 16 logical pixels for page headings, section headings and body text in the approved preview. Reserve the 1920 × 1080 ScreenUtil reference for dimensional work. Keep accessibility scaling enabled.
 - Flutter applies system text scaling once. Do not manually apply accessibility scaling to a font size and then scale it again in a Text widget. Allow content to grow.
 - Use `MediaQuery.sizeOf` for the window and `LayoutBuilder` for local constraints. Choose composition by available width. Preserve drafts, selection, scroll position and focus where appropriate during resize.
 - Initial width bands are compact below 600, medium 600–839, expanded 840–1199 and large from 1200. Validate these against actual Arabic content. Collapse panels before squeezing columns.
@@ -44,15 +48,22 @@ Provide Compact (مدمج), Comfortable (عادي) and Spacious (واسع). Comf
 
 Density adjusts table row minimums, gaps and form padding consistently. Preserve readable typography, touch targets, visible focus and all actions. Keep density independent of language, text scaling and permissions. Persist the choice across restarts. Agree whether the preference follows an employee across devices before coding.
 
+## Motion and loading
+
+Every screen needs a shimmer suited to its layout. Reserve the space of expected cards, rows or form controls while their data loads. Render ready content immediately. Keep usable cached content on screen during refresh. Stop shimmer on success, empty results, error or disposal. Provide an accessible loading announcement and exclude placeholder shapes from navigation. Honor reduced motion with static placeholders and immediate transitions.
+
+Use subtle transitions for screen changes, filters and changing lists. Preserve focus, scroll position, selection and drafts. Keep navigation controls stable.
+
 ## Desktop and mobile
 
-- Keep the reviewed Phase 1 palette and sidebar styling. Keep the fictional-data flag visible on both layouts. Place the language control in الإعدادات.
+Use the gold selected destination treatment on the existing dark sidebar. Keep the demo badge on wide screens. Use the compact header for the configured logo, branch or page title and a contextual action or Back. Place the language control in الإعدادات.
 - Make displayed information selectable and copyable. Preserve normal keyboard, mouse and touch activation of controls. Selecting a product code must leave the employee on the current screen.
 - Try a single elevated content surface inside the workspace with a narrow margin and subtle shadow, inspired by Kash Fawrey. Keep the existing panel radius. Review the trial on Windows before adopting it more widely.
 - Use a subtle neutral shade close to the workspace color for appointment rows, section backgrounds and status chips. Keep status words readable. Product titles use the theme’s darker gold for contrast on white.
 - Use the sidebar for top-level destinations. Within grouped destinations, switch between related screens with a horizontal tab bar below the global top bar. Keep product search and filters on Home. Appointments uses five vertically stacked sections on a single page.
 - Windows first. Use a collapsible sidebar on the leading edge, persistent branch, user, notifications and sync controls, searchable lists and details alongside each other where space permits. Support keyboard traversal, Enter when safe, Escape, hover, mouse scrolling, copy and paste and visible shortcuts. Confirm exact bindings and conflict handling.
-- Android follows for the same feature. Use touch-first controls, bottom navigation with a more menu, full-screen forms, detail routes, appropriate bottom sheets and predictable back navigation. Support camera and sharing where relevant.
+- At 720 logical pixels and up use the leading sidebar. Below 720 use the floating bar. Both show الرئيسية, المواعيد, كاشير and المزيد in reading order. More lists available secondary destinations, starting with Settings. Fill the entire selected item with champagne gold and use a dark Lucide icon and bold dark label. Use light icons and labels on black for the other destinations. Allow labels to grow and reflow. See the [navigation plan](../plans/phase-1-navigation-readability.md).
+- Android follows for the same feature. Use touch-first controls, full-screen forms, detail routes, appropriate bottom sheets and predictable back navigation. Support camera and sharing where relevant.
 - A narrow desktop window must remain usable with a keyboard. A wide tablet still needs touch targets. Keep the same actions, validations and state across presentations.
 
 Verify the [component catalog](COMPONENT_CATALOG.md) in a development-only playground before expanding new patterns across features.

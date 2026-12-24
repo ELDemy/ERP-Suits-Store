@@ -15,6 +15,7 @@ class SettingsScreen extends StatelessWidget {
     final selected = Localizations.localeOf(context);
     return PageContent(
       title: l10n.settings,
+      actions: [SelectionContainer.disabled(child: const BackButton())],
       children: [
         Row(
           children: [
