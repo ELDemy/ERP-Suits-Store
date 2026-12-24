@@ -1,0 +1,99 @@
+{
+  "appTitle": "Five Star ERP",
+  "home": "Home",
+  "appointments": "Appointments",
+  "cashier": "Cashier",
+  "products": "Products",
+  "storeManagement": "Store management",
+  "customers": "Customers",
+  "inventory": "Inventory",
+  "preparation": "Preparation",
+  "purchasing": "Purchasing",
+  "finance": "Finance",
+  "administration": "Administration",
+  "reports": "Reports",
+  "settings": "Settings",
+  "branch": "Main branch",
+  "demo": "Preview · fictional data",
+  "language": "Language",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "toggleSidebar": "Toggle sidebar",
+  "searchProducts": "Search by name or code",
+  "productFilters": "Filter products",
+  "categories": "Categories",
+  "sizes": "Sizes",
+  "applyFilters": "Apply",
+  "cancel": "Cancel",
+  "reset": "Reset",
+  "filterCount": "{count} filters selected",
+  "@filterCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "category": "Category",
+  "size": "Size",
+  "color": "Color",
+  "code": "Code",
+  "suits": "Suits",
+  "shirts": "Shirts",
+  "shoes": "Shoes",
+  "accessories": "Accessories",
+  "oneSize": "One size",
+  "salePrice": "Sale price",
+  "rentalPrice": "Rental price",
+  "rent": "Rental",
+  "currency": "EGP",
+  "noProducts": "No products match your search",
+  "clearFilters": "Clear filters",
+  "productDetails": "Product details",
+  "backToProducts": "Back to products",
+  "dailyAppointments": "Daily appointments",
+  "bookingCalendar": "Booking calendar",
+  "fittings": "Fittings",
+  "deliveries": "Deliveries to customers",
+  "returns": "Returns from customers",
+  "laundry": "Laundry",
+  "tailoring": "Tailoring",
+  "send": "Send",
+  "receive": "Receive",
+  "noAppointments": "No appointments",
+  "scheduled": "Scheduled",
+  "confirmed": "Confirmed",
+  "readyDelivery": "Ready for delivery",
+  "awaitingReceipt": "Waiting for receipt",
+  "readyReceipt": "Ready for pickup",
+  "inProgress": "In progress",
+  "previousDay": "Previous day",
+  "nextDay": "Next day",
+  "pickProducts": "Choose products",
+  "backToCashier": "Back to Cashier",
+  "addToCashier": "Add to Cashier",
+  "emptyCart": "The cart is empty",
+  "remove": "Remove",
+  "total": "Total",
+  "missingPage": "This page is unavailable",
+  "backHome": "Back to Home",
+  "selectProduct": "Select product",
+  "selected": "Selected",
+  "appointmentTime": "Time",
+  "productCount": "{count} products",
+  "selectedCount": "{count} selected",
+  "@productCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}
