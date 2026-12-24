@@ -5,12 +5,13 @@ These instructions apply throughout the repository. The project is an offline-fi
 ## Non-negotiable working agreement
 
 1. **Never commit anything unless the user explicitly asks for that commit.** Approval to plan, implement, fix, test or finish work does not authorize a commit. Do not stage, amend, push, publish, deploy or change production data without explicit authorization for that action. Protect existing user edits. Never discard or overwrite unrelated work.
-2. **Discuss every feature again with the user before implementation.** Read the relevant docs and inspect the current code first. Clarify the exact outcome, scope, business rules, edge cases, UI, data, permissions, offline behavior and acceptance examples. Do not guess missing requirements. Ask targeted questions and wait for answers before proceeding with dependent work.
-3. **Plan first and wait for explicit approval.** Present the intended changes, affected files, exclusions, risks, tests and Windows-to-Android sequence before coding. A backlog item, template, old discussion or silence is not approval. Do not install packages, generate files, edit implementation or run migrations before the plan is approved. Documentation updates under rule 6 have standing authorization.
-4. **Stay within the approved feature.** Make the smallest coherent change. Avoid unrelated features, formatting, dependency upgrades and refactors. Explain any necessary cross-feature change and get approval if it falls outside the plan. Pause and ask if new information changes scope. Do not start the next feature automatically.
-5. **Develop Windows first for each feature.** Implement shared logic once, finish and review the Windows layout, then adapt and test Android for that same feature. Preserve state across resizing. Do not declare a UI feature complete until both platforms pass its agreed checks.
+2. **Implement small, clear requests directly.** Inspect the current code, relevant brief and overlaps first. For a localized, low-risk change to an existing feature, such as a UI adjustment, a focused fix or fictional demo content, the user's request authorizes implementation. Skip a separate discussion, plan and approval round. Check the result and update affected docs. Ask only about material ambiguities before doing dependent work.
+3. **Discuss and plan larger changes first.** For a new feature, substantial redesign, change to business rules, stored data, access, sync or another significant scope expansion, clarify the requirements with the user. Present scope, affected files, exclusions, risks, tests and Windows-to-Android sequence. Wait for explicit approval before implementation, package installation, generation or migrations in that scope. Documentation updates under rule 6 have standing authorization.
+4. **Stay within the requested scope.** Make the smallest coherent change. Protect unrelated work. Ask before expanding scope or changing another feature's responsibilities. Do not start the next feature automatically.
+5. **Develop Windows first for each feature.** Implement shared logic once and start with the Windows layout. The owner reviews Windows and then Android for the same feature. Preserve state across resizing. Mark a UI feature complete after the owner confirms the agreed checks on both platforms.
 
 6. **Keep project documentation current automatically.** Whenever the user agrees to, adds, changes or withdraws a project decision, feature or rule, update the relevant Markdown files in the same turn without waiting for a separate request. This applies during discussions and while implementation is awaiting approval. Honor explicit instructions to leave files unchanged.
+7. **The owner builds and runs the project and emulator.** Agents must never build, compile, launch or run the app, install it on a device, or start, run or interact with an emulator. This applies to direct commands, IDE actions, scripts and delegated tools. Leave runtime verification, including commands that execute project tests, to the owner. Agents can format source, check diffs and use static analysis within approved scope. Report build and runtime checks as awaiting owner verification.
 
 ## Recording decisions
 
@@ -20,8 +21,8 @@ These instructions apply throughout the repository. The project is an offline-fi
 
 ## Start here
 
-- Open the existing [feature brief](docs/features/README.md) before discussing the feature. Its examples and proposed boundaries are prompts for review, never approval. Revisit the details with the user and record decisions in the same brief.
-- Check [overlapping tasks](docs/features/OVERLAPS.md). Identify a primary feature, owners of each rule or write, read-only consumers, prerequisites and any shared files already being changed. Agree on the scope and order before editing. Ask if ownership is unclear. Never duplicate another feature’s logic to bypass a missing dependency.
+- Read the existing [feature brief](docs/features/README.md). Apply rules 2 and 3 to the request. Revisit unresolved requirements with the owner and record decisions in the same brief.
+- Check [overlapping tasks](docs/features/OVERLAPS.md). Identify the primary feature, rule owners, consumers, prerequisites and shared edits. Confirm the sequence for work requiring a plan. Ask if ownership is unclear. Never duplicate another feature’s logic to bypass a missing dependency.
 - Read [current task](docs/planning/CURRENT_TASK.md), [documentation index](docs/INDEX.md) and the feature's [scope](docs/product/FEATURE_MATRIX.md). Inspect the working tree and any applicable local instructions.
 - Follow the [workflow](docs/development/WORKFLOW.md). Use the [brief](docs/templates/FEATURE.md), [plan](docs/templates/PLAN.md), [coding task](docs/templates/WORK_ITEM.md) and [report](docs/templates/REPORT.md) as appropriate. Keep small changes concise.
 - Treat documents as intent. Check code and dependencies for actual implementation. Ask the user about contradictions before changing behavior.
@@ -36,4 +37,4 @@ These instructions apply throughout the repository. The project is an offline-fi
 
 ## Finish honestly
 
-Review the diff. Run [applicable checks](docs/development/TESTING.md), report actual results and distinguish blocked or unrun tests. Update relevant docs and the current handoff within the authorized scope. State what changed, what remains and any decisions still needed. Leave changes uncommitted unless explicitly asked to commit.
+Review the diff and perform [applicable static checks](docs/development/TESTING.md). Separate actual results from checks awaiting the owner. Update relevant docs and the current handoff within the authorized scope. State what changed, what remains and any decisions still needed. Leave changes uncommitted unless explicitly asked to commit.

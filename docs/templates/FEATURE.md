@@ -41,4 +41,4 @@ List fields, required inputs, validation, defaults, money or date rules, attachm
 - AC2 — Given [denied or invalid state], when [action], then [safe result].
 - AC3 — Given [offline state], when [reconnect or retry], then [durable outcome].
 
-List remaining questions. Stop before implementation and present the plan.
+List remaining questions. Follow [agent rules 2–4](../../AGENTS.md) to decide whether to implement directly or present a plan for approval.

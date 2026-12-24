@@ -2,15 +2,15 @@
 
 Select applicable checks in the approved plan. Track results as passed, failed, blocked, not run or not applicable with a reason. Never report checks as passed based only on reading code.
 
-## Before reporting a code change
+## Agent checks and test preparation
 
 - Format only changed Dart sources. Use `dart format --output=none --set-exit-if-changed <paths>` to check them.
-- Run `flutter analyze`, focused tests such as `flutter test test/<path>` and the full `flutter test` suite where feasible. Record pre-existing failures separately.
+- Run static analysis with `flutter analyze` as appropriate and record pre-existing failures separately. The owner executes tests, builds and app launches and operates devices or emulators.
 - Use unit tests for Cubit transitions, validation, availability, exact payments and repository behavior. Prefer small fakes. Use bloc_test and mocktail where useful.
-- Use widget tests for forms, navigation, validation, loading, empty results, failures and retry. Test actual supported platforms for integrations. Use `flutter test integration_test/<file> -d <device-id>` when the test target exists.
+- Prepare widget tests for forms, navigation, validation, loading, empty results, failures and retry. Include matching test commands and target platforms in the handoff for the owner.
 - For approved generated code changes, use the repository's configured generator and inspect outputs. Do not manually patch generated code.
 
-## Feature acceptance checklist
+## Owner runtime acceptance checklist
 
 - [ ] Each agreed acceptance example has evidence, including prohibited actions and failure paths.
 - [ ] Windows reviewed first. Test resizing, keyboard traversal, focus, mouse, table density and preservation of drafts.

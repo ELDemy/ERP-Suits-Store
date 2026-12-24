@@ -2,7 +2,7 @@
 
 Five Star is the first client of a commercial Flutter ERP for suit sales, rentals and store operations. The target is an offline-first Windows and Android application with isolated organizations, Arabic-first and English interfaces, and Western digits in both languages.
 
-**Current state** — The application is still the Flutter starter. The product and engineering documents describe the intended system.
+**Current state** — Phase 1 provides an Arabic-first Flutter preview with a fictional product catalog, appointments and Cashier selection. Run it with `flutter run -d windows` or use an Android device listed by `flutter devices`. The [Phase 1 plan](docs/plans/phase-1-foundation.md) describes the preview scope.
 
 ## Start here
 
@@ -15,4 +15,4 @@ Five Star is the first client of a commercial Flutter ERP for suit sales, rental
 
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md) and the [feature workflow](docs/development/WORKFLOW.md). Discuss scope, resolve questions and obtain plan approval before implementation. Build Windows first and finish Android for the same feature. A commit requires a separate explicit request.
+Read [AGENTS.md](AGENTS.md) and the [feature workflow](docs/development/WORKFLOW.md). Implement small, clear requests directly. Discuss and obtain plan approval for new features and substantial changes. Develop Windows first and then adapt Android. The owner handles builds, app launches and emulator use. A commit requires a separate explicit request.

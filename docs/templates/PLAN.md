@@ -33,9 +33,9 @@ Explain any cross-feature edits, dependencies, generated output, data migration 
 
 1. [Contracts, rules, tests, local persistence, synchronization and access checks as applicable]
 2. [Cubit and immutable state]
-3. [Windows implementation, evidence and review checkpoint]
-4. [Android adaptation with the same workflow]
-5. [Regression verification, documents and report]
+3. [Windows implementation and owner build and run checkpoint]
+4. [Android adaptation and owner device or emulator check]
+5. [Agent static checks, owner runtime checks, documents and report]
 
 ## Verification
 

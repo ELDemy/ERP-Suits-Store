@@ -18,6 +18,8 @@
 
 Record Windows review, Android review, locales, density, access, offline, synchronization, migration and regression checks as applicable. Include safe reproduction steps and redact private data.
 
+The owner executes project tests, builds, app launches and emulator checks. Mark those awaiting owner verification until results are available.
+
 ## Remaining work
 
 - Shared changes, integration results and outstanding dependencies by feature ID
