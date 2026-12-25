@@ -20,9 +20,9 @@ Other briefs referencing this feature include [SYS-01 Organizations](SYS-01-orga
 
 ## Phase 1 review decisions
 
-Use the approved gold selection treatment for the sidebar and compact bar. Keep the demo flag in the wide header. In compact windows show the configured store logo, branch name or page title and the current action or Back. Apply the [motion and loading guidance](../design/DESIGN_SYSTEM.md#motion-and-loading). Use selectable display text and try the lightly elevated page surface described in the [design system](../design/DESIGN_SYSTEM.md). [Settings](SYS-03-settings.md) is the entry point for the existing language control.
+Use the approved gold selection treatment for the sidebar and compact bar. Keep the demo flag in the wide header. In compact windows keep the configured compact logo on the left in a raised rounded frame and right-align one heading. Home shows the branch name alone. Other screens use the page title. Nested pages place Back beside the title at the right edge. Keep these positions in Arabic and English. Apply the [motion and loading guidance](../design/DESIGN_SYSTEM.md#motion-and-loading). Use selectable display text and try the lightly elevated page surface described in the [design system](../design/DESIGN_SYSTEM.md). [Settings](SYS-03-settings.md) is the entry point for the existing language control.
 
-**Proposed compact actions** — Focus search on Home, open date selection in Appointments and start product selection in Cashier. Show Back on nested screens. Keep picker confirmation beside the selection count. More opens its list directly.
+**Compact page controls** — Home uses its inline search field. Center the appointment date and its calendar icon between the day arrows above the list. Cashier opens product selection from a labeled button above the cart. Keep picker confirmation beside the selection count. More opens its list directly.
 
 ## Questions for the implementation discussion
 

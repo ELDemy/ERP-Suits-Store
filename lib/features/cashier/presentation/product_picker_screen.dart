@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/design_system/app_theme.dart';
 import '../../catalog/demo_catalog.dart';
 import '../../catalog/presentation/catalog_browser.dart';
 import '../cashier_cubit.dart';
@@ -24,16 +25,18 @@ class _ProductPickerScreenState extends State<ProductPickerScreen> {
     final l10n = AppLocalizations.of(context)!;
     return CatalogBrowser(
       title: l10n.pickProducts,
+      onBack: _close,
       products: demoCatalog,
       selectedCodes: _selection,
       onProduct: (product) => setState(() {
         if (!_selection.remove(product.code)) _selection.add(product.code);
       }),
       actions: [
-        OutlinedButton(
-          onPressed: _close,
-          child: SelectionContainer.disabled(child: Text(l10n.backToCashier)),
-        ),
+        if (MediaQuery.sizeOf(context).width >= compactWidth)
+          OutlinedButton(
+            onPressed: _close,
+            child: SelectionContainer.disabled(child: Text(l10n.backToCashier)),
+          ),
         Text(l10n.selectedCount(_selection.length.toString())),
         FilledButton(
           onPressed: _selection.isEmpty

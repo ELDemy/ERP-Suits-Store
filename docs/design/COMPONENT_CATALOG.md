@@ -16,6 +16,10 @@ All entries are planned candidates. Check the source before creating a widget. A
 | Attachments | Image capture, file picker, preview | Missing file, offline copy, upload progress, retry |
 | Connectivity | Offline banner, sync indicator and details | Last sync, unsent operations, photos, failures and conflicts |
 
+## Shared preview controls
+
+[PageContent](../../lib/shared/design_system/page_content.dart) hosts the compact brand header, optional Back button and [loading placeholders](../../lib/shared/design_system/loading_skeleton.dart). Choose the catalog, schedule, details, preferences or list layout and set loading only during a real initial wait. [ContentFade](../../lib/shared/design_system/content_motion.dart) accepts a revision for changing results while retaining one live widget subtree. Check reduced motion with static content.
+
 ## Boundaries
 
 A product picker composes a shared search control but owns availability and item selection in inventory. A payment summary can reuse a money formatter while settlements stay in payments. A table exposes callbacks for sort, page and selection. The consuming Cubit owns the query. Do not put business repositories in shared visual controls.

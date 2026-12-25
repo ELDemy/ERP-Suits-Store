@@ -52,11 +52,11 @@ Density adjusts table row minimums, gaps and form padding consistently. Preserve
 
 Every screen needs a shimmer suited to its layout. Reserve the space of expected cards, rows or form controls while their data loads. Render ready content immediately. Keep usable cached content on screen during refresh. Stop shimmer on success, empty results, error or disposal. Provide an accessible loading announcement and exclude placeholder shapes from navigation. Honor reduced motion with static placeholders and immediate transitions.
 
-Use subtle transitions for screen changes, filters and changing lists. Preserve focus, scroll position, selection and drafts. Keep navigation controls stable.
+Use a 180 ms fade on destination and detail changes and a 140 ms transition for changed results, cart contents and daily lists. Preserve query, focus, scroll, selection and drafts. Honor reduced motion. Use the shared `PageContent` loading state for initial waits and `shimmerFrame` for local images before the first available frame. The demo data is synchronous.
 
 ## Desktop and mobile
 
-Use the gold selected destination treatment on the existing dark sidebar. Keep the demo badge on wide screens. Use the compact header for the configured logo, branch or page title and a contextual action or Back. Place the language control in الإعدادات.
+Use the gold selected destination treatment on the existing dark sidebar. Keep the demo badge on wide screens. In compact layouts place the compact logo on the left and a single right-aligned heading in both languages. Use the branch name on Home and the page title elsewhere. Frame the compact mark in a rounded black rectangle with a gold bevel, a soft highlight and a shadow below it. Let the logo settle from a slight tilt once over 420 ms. Show the final position immediately for reduced motion. Back is the only header action. Put it at the far right beside the title. Keep screen actions in the content. Five Star uses `assets/branding/five_star_logo.jpg` in compact layouts and the existing banner in the wide sidebar. Place the language control in الإعدادات.
 - Make displayed information selectable and copyable. Preserve normal keyboard, mouse and touch activation of controls. Selecting a product code must leave the employee on the current screen.
 - Try a single elevated content surface inside the workspace with a narrow margin and subtle shadow, inspired by Kash Fawrey. Keep the existing panel radius. Review the trial on Windows before adopting it more widely.
 - Use a subtle neutral shade close to the workspace color for appointment rows, section backgrounds and status chips. Keep status words readable. Product titles use the theme’s darker gold for contrast on white.

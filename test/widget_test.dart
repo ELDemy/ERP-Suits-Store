@@ -8,11 +8,16 @@ import 'package:suits_store/app/app.dart';
 import 'package:suits_store/app/config/app_config.dart';
 import 'package:suits_store/core/di/injection.dart';
 import 'package:suits_store/l10n/formatters.dart';
+import 'package:suits_store/l10n/generated/app_localizations.dart';
 import 'package:suits_store/shared/design_system/app_theme.dart';
+import 'package:suits_store/shared/design_system/content_motion.dart';
+import 'package:suits_store/shared/design_system/loading_skeleton.dart';
+import 'package:suits_store/shared/design_system/page_content.dart';
 
 const config = AppConfig(
   brandName: 'Five Star',
   logoAsset: 'assets/branding/five_star.jpg',
+  compactLogoAsset: 'assets/branding/five_star_logo.jpg',
   showDemo: true,
 );
 
@@ -36,21 +41,123 @@ void main() {
   });
 
   testWidgets(
+    'loading supports reduced motion and ends with the first result',
+    (tester) async {
+      Future<void> show({required bool loading, bool reduced = false}) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Builder(
+              builder: (context) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(disableAnimations: reduced),
+                child: Scaffold(
+                  body: PageContent(
+                    title: 'Catalog',
+                    loading: loading,
+                    loadingLayout: LoadingLayout.catalog,
+                    children: const [Text('Ready')],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      await show(loading: true);
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.byType(ShaderMask), findsOneWidget);
+      expect(find.text('Ready'), findsNothing);
+      await show(loading: true, reduced: true);
+      await tester.pumpAndSettle();
+      expect(find.byType(LoadingSkeleton), findsOneWidget);
+      expect(find.byType(ShaderMask), findsNothing);
+      await show(loading: false);
+      await tester.pumpAndSettle();
+      expect(find.byType(Shimmer), findsNothing);
+      expect(find.text('Ready'), findsOneWidget);
+    },
+  );
+
+  testWidgets('rapid result fades honor reduced motion', (tester) async {
+    Future<void> change(int revision, {bool reduced = false}) =>
+        tester.pumpWidget(
+          MediaQuery(
+            data: MediaQueryData(disableAnimations: reduced),
+            child: ContentFade(revision: revision, child: const SizedBox()),
+          ),
+        );
+    await change(0);
+    await change(1);
+    await tester.pump(const Duration(milliseconds: 45));
+    final opacity = tester
+        .widget<FadeTransition>(find.byType(FadeTransition))
+        .opacity;
+    expect(opacity.value, inExclusiveRange(0.0, 1.0));
+    await change(2);
+    await tester.pumpAndSettle();
+    expect(opacity.value, 1);
+    await change(3, reduced: true);
+    expect(opacity.value, 1);
+  });
+
+  testWidgets(
+    'compact logo stays left, title stays right and search stays in the catalog',
+    (tester) async {
+      await openApp(tester, const Size(320, 760));
+      expect(find.bySemanticsLabel(config.brandName), findsOneWidget);
+      final search = find.byKey(const ValueKey('catalog-search'));
+      final l10n = AppLocalizations.of(tester.element(search))!;
+      final logo = find.bySemanticsLabel(config.brandName);
+      final title = find.text(l10n.branch);
+      expect(find.text(l10n.products), findsNothing);
+      expect(tester.getCenter(logo).dx, lessThan(tester.getCenter(title).dx));
+      expect(
+        tester
+            .widget<Image>(
+              find.byWidgetPredicate(
+                (w) => w is Image && w.semanticLabel == config.brandName,
+              ),
+            )
+            .image,
+        AssetImage(config.compactLogoAsset!),
+      );
+      expect(find.text(l10n.demo), findsNothing);
+      expect(find.byTooltip(l10n.searchProducts), findsNothing);
+      await tester.tap(search);
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(search).focusNode!.hasFocus, isTrue);
+      final row = find.byKey(const ValueKey('catalog-chip-row'));
+      final scrollable = find
+          .descendant(of: row, matching: find.byType(Scrollable))
+          .first;
+      final position = tester.state<ScrollableState>(scrollable).position;
+      expect(position.axisDirection, AxisDirection.left);
+      await tester.drag(row, const Offset(240, 0));
+      await tester.pumpAndSettle();
+      expect(position.pixels, greaterThan(0));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'compact layout supports enlarged text and recovers from an unknown route',
     (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = 1.8;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await openApp(tester, const Size(320, 760));
-      expect(find.text('المنتجات'), findsOneWidget);
+      expect(find.text('الفرع الرئيسي'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      GoRouter.of(tester.element(find.text('المنتجات')))
+      GoRouter.of(tester.element(find.text('الفرع الرئيسي')))
           .go('/unknown-demo-route');
       await tester.pumpAndSettle();
       expect(find.text('هذه الصفحة غير متاحة'), findsOneWidget);
       await tester.tap(find.text('العودة للرئيسية'));
       await tester.pumpAndSettle();
-      expect(find.text('المنتجات'), findsOneWidget);
+      expect(find.text('الفرع الرئيسي'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -114,9 +221,9 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(320, 760));
     await tester.pumpAndSettle();
     expect(find.text('Appointments'), findsOneWidget);
-    expect(find.text('More'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'More'), findsOneWidget);
     expect(tester.takeException(), isNull);
-    expect(find.text('Preview · fictional data'), findsOneWidget);
+    expect(find.text('Preview · fictional data'), findsNothing);
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
     expect(find.text('Product details'), findsOneWidget);
@@ -126,7 +233,11 @@ void main() {
     );
     await tester.binding.setSurfaceSize(const Size(380, 760));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Back to products'));
+    final back = find.byType(BackButton);
+    final logo = find.bySemanticsLabel(config.brandName);
+    expect(tester.getCenter(logo).dx, lessThan(72));
+    expect(tester.getCenter(back).dx, greaterThan(330));
+    await tester.tap(back);
     await tester.pumpAndSettle();
     expect(tester.widget<TextField>(search).controller!.text, 'FS-1042');
     expect(find.text('Black tuxedo'), findsOneWidget);
@@ -136,7 +247,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
     await openApp(tester, const Size(380, 760));
-    expect(find.text('المنتجات'), findsOneWidget);
+    expect(find.text('الفرع الرئيسي'), findsOneWidget);
   });
 
   testWidgets('dragging a code selects text while a click opens details', (
@@ -287,7 +398,7 @@ void main() {
   );
 
   testWidgets(
-    'daily groups preserve independent send and receive choices across dates and tabs',
+    'daily groups preserve independent send and receive choices across date changes',
     (tester) async {
       await openApp(tester, const Size(1160, 1300));
       Future<void> toggle(String id) async {
@@ -313,15 +424,17 @@ void main() {
       expect(find.text('إرسال إلى المغسلة'), findsNothing);
       await toggle('group-fitting');
       expect(find.text('BK-1051'), findsNothing);
-      await tester.tap(find.text('تقويم الحجوزات'));
+      await tester.tap(find.byKey(const ValueKey('appointment-date')));
       await tester.pumpAndSettle();
-      expect(find.text('BK-1051'), findsOneWidget);
+      expect(find.byType(AlertDialog), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('calendar-day-25')));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('appointment-date')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('calendar-day-23')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('section-tab-0')));
-      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('section-tab-0')), findsNothing);
       expect(find.text('BK-1051'), findsNothing);
       expect(find.text('إرسال إلى المغسلة'), findsNothing);
       expect(find.text('موعد انتهاء التعديلات'), findsNothing);
@@ -332,7 +445,59 @@ void main() {
   );
 
   testWidgets(
-    'appointments includes grouped send and receive rows plus the booking calendar',
+    'appointment day controls respect limits and calendar dismissal',
+    (tester) async {
+      await openApp(tester, const Size(320, 760));
+      await tester.tap(find.text('المواعيد').first);
+      await tester.pumpAndSettle();
+      final date = find.byKey(const ValueKey('appointment-date'));
+      final previous = find.byKey(const ValueKey('previous-day'));
+      final next = find.byKey(const ValueKey('next-day'));
+      expect(tester.getCenter(date).dx, closeTo(160, 1));
+      expect(
+        tester.getCenter(previous).dy,
+        closeTo(tester.getCenter(next).dy, 1),
+      );
+      expect(
+        find.descendant(of: date, matching: find.byType(Icon)),
+        findsOneWidget,
+      );
+      String value() => tester
+          .widget<Text>(find.descendant(of: date, matching: find.byType(Text)))
+          .data!;
+      final initial = value();
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+      expect(value(), isNot(initial));
+      await tester.tap(previous);
+      await tester.pumpAndSettle();
+      expect(value(), initial);
+      await tester.tap(date);
+      await tester.pumpAndSettle();
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(value(), initial);
+
+      for (final day in [1, 31]) {
+        await tester.tap(date);
+        await tester.pumpAndSettle();
+        final target = find.byKey(ValueKey('calendar-day-$day'));
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<IconButton>(day == 1 ? previous : next).onPressed,
+          isNull,
+        );
+        expect(find.byType(AlertDialog), findsNothing);
+      }
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'appointments includes grouped send and receive rows with date selection',
     (tester) async {
       await openApp(tester, const Size(1160, 1050));
       await tester.tap(find.text('المواعيد').first);
@@ -340,7 +505,7 @@ void main() {
       expect(find.text('إرسال'), findsNWidgets(2));
       expect(find.text('استلام'), findsNWidgets(2));
       expect(find.text('موعد انتهاء التعديلات'), findsOneWidget);
-      await tester.tap(find.text('تقويم الحجوزات'));
+      await tester.tap(find.byKey(const ValueKey('appointment-date')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('calendar-day-25')));
       await tester.pumpAndSettle();

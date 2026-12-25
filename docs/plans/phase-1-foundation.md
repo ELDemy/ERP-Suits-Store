@@ -15,7 +15,7 @@ Home, Appointments, the Arabic Cashier label and the grouping pattern are confir
 | Sidebar entry in Arabic | English | Content as features become available |
 | --- | --- | --- |
 | الرئيسية | Home | Search, filters and product grid |
-| المواعيد | Appointments | المواعيد اليومية with five stacked groups, and تقويم الحجوزات |
+| المواعيد | Appointments | Five daily groups with a calendar opened from the date |
 | كاشير | Cashier | Product selection, checkout and invoice lookup |
 | العملاء | Customers | Profiles, statements and history |
 | المخزون | Inventory | Products, sale quantities and physical rental pieces |
@@ -32,7 +32,7 @@ The [preview review](phase-1-interface-review.md) moves the session language swi
 
 Home supports browsing, search and filters. Open a dedicated product details screen from each card. For the first review, use fictional products. See the [Home brief](../features/HOME-01-product-grid.md). Cashier opens its own searchable product selection screen and owns the cart.
 
-Appointments has a daily list and a booking calendar option. The daily list uses Option A with five stacked groups. Laundry and Tailoring each have إرسال and استلام subsections. Include all their scheduled work. Show milestones such as the tailoring completion deadline alongside receipt where relevant. The demo uses fictional records.
+Appointments has a single daily list. The date above it opens a booking calendar dialog. The daily list uses Option A with five stacked groups. Laundry and Tailoring each have إرسال and استلام subsections. Include all their scheduled work. Show milestones such as the tailoring completion deadline alongside receipt where relevant. The demo uses fictional records.
 
 ## Proposed first files
 

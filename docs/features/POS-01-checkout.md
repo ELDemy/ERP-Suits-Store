@@ -10,6 +10,8 @@ Sale and rental cart, quantities, authorized discounts, partial payments, amount
 
 ## Employee workflow
 
+In compact windows, open product selection from the labeled plus button above the cart. In the picker, Back sits beside the title and confirmation stays beside the selection count.
+
 From كاشير, open a dedicated picker, search and select products, and return the selection to the cart. The cart can also open from a booking. Then verify lines, quantities, agreed prices and discount authority, review previous payments and confirm checkout.
 
 ## Responsibility and overlap

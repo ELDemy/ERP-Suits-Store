@@ -58,37 +58,36 @@ class _AppShellState extends State<AppShell> {
                   child: Column(
                     children: [
                       if (wide) ...[
-                      Material(
-                        color: Colors.white,
-                        child: Padding(
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                            12,
-                            6,
-                            12,
-                            6,
-                          ),
-                          child: Row(
-                            children: [
-                              
+                        Material(
+                          color: Colors.white,
+                          child: Padding(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
+                              12,
+                              6,
+                              12,
+                              6,
+                            ),
+                            child: Row(
+                              children: [
                                 IconButton(
                                   tooltip: l10n.toggleSidebar,
                                   onPressed: () =>
                                       setState(() => _collapsed = !_collapsed),
                                   icon: const Icon(LucideIcons.panelTop),
                                 ),
-                              Expanded(
-                                child: SelectionArea(
-                                  child: Text(
-                                    l10n.branch,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w600,
+                                Expanded(
+                                  child: SelectionArea(
+                                    child: Text(
+                                      l10n.branch,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              
+
                                 Container(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 8,
@@ -107,27 +106,28 @@ class _AppShellState extends State<AppShell> {
                                     ),
                                   ),
                                 ),
-                            ],
+                              ],
+                            ),
+                          ),
+                        ),
+                        const Divider(height: 1),
+                      ],
+                      Expanded(
+                        child: PageBrand(
+                          logo: Image.asset(
+                            widget.config.compactLogoAsset ??
+                                widget.config.logoAsset,
+                            frameBuilder: shimmerFrame,
+                            semanticLabel: widget.config.brandName,
+                            fit: BoxFit.contain,
+                          ),
+                          child: ContentFade(
+                            revision: active,
+                            duration: const Duration(milliseconds: 180),
+                            child: widget.navigation,
                           ),
                         ),
                       ),
-                      const Divider(height: 1),
-                      ],
-                      Expanded(
-  child: PageBrand(
-    logo: Image.asset(
-      widget.config.logoAsset,
-                    frameBuilder: shimmerFrame,
-      semanticLabel: widget.config.brandName,
-      fit: BoxFit.contain,
-    ),
-    child: ContentFade(
-      revision: active,
-      duration: const Duration(milliseconds: 180),
-      child: widget.navigation,
-    ),
-  ),
-),
                     ],
                   ),
                 ),

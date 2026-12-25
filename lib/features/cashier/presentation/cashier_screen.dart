@@ -1,10 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/formatters.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/design_system/page_content.dart';
+import '../../../shared/design_system/content_motion.dart';
 import '../../catalog/catalog_product.dart';
 import '../cashier_cubit.dart';
 
@@ -20,43 +22,51 @@ class CashierScreen extends StatelessWidget {
           0,
           (sum, product) => sum + product.salePrice,
         );
+        void pickProducts() => context.push('/cashier/products');
         return PageContent(
           title: l10n.cashier,
           actions: [
-            FilledButton(
-              onPressed: () => context.push('/cashier/products'),
-              child: SelectionContainer.disabled(
+            FilledButton.icon(
+              onPressed: pickProducts,
+              icon: const Icon(LucideIcons.plus, size: 18),
+              label: SelectionContainer.disabled(
                 child: Text(l10n.pickProducts),
               ),
             ),
           ],
           children: [
-            Card(
-              elevation: 0,
-              margin: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  if (products.isEmpty) ListTile(title: Text(l10n.emptyCart)),
-                  for (final p in products)
-                    ListTile(
-                      title: Text(p.name(l10n)),
-                      subtitle: Text(
-                        '${formatAmount(p.salePrice)} ${l10n.currency}',
-                      ),
-                      trailing: TextButton(
-                        onPressed: () =>
-                            context.read<CashierCubit>().removeProduct(p.code),
-                        child: SelectionContainer.disabled(
-                          child: Text(l10n.remove),
+            ContentFade(
+              revision: products,
+              child: Card(
+                elevation: 0,
+                margin: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    if (products.isEmpty) ListTile(title: Text(l10n.emptyCart)),
+                    for (final p in products)
+                      ListTile(
+                        title: Text(p.name(l10n)),
+                        subtitle: Text(
+                          '${formatAmount(p.salePrice)} ${l10n.currency}',
+                        ),
+                        trailing: TextButton(
+                          onPressed: () => context
+                              .read<CashierCubit>()
+                              .removeProduct(p.code),
+                          child: SelectionContainer.disabled(
+                            child: Text(l10n.remove),
+                          ),
                         ),
                       ),
-                    ),
-                  if (products.isNotEmpty)
-                    ListTile(
-                      title: Text(l10n.total),
-                      subtitle: Text('${formatAmount(total)} ${l10n.currency}'),
-                    ),
-                ],
+                    if (products.isNotEmpty)
+                      ListTile(
+                        title: Text(l10n.total),
+                        subtitle: Text(
+                          '${formatAmount(total)} ${l10n.currency}',
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ],

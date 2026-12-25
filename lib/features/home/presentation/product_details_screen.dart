@@ -5,6 +5,7 @@ import '../../../l10n/formatters.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/design_system/app_theme.dart';
 import '../../../shared/design_system/page_content.dart';
+import '../../../shared/design_system/loading_skeleton.dart';
 import '../../catalog/catalog_product.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
@@ -29,6 +30,7 @@ class ProductDetailsScreen extends StatelessWidget {
       borderRadius: panelRadius,
       child: Image.asset(
         product.photoAsset,
+        frameBuilder: shimmerFrame,
         fit: BoxFit.contain,
         semanticLabel: product.name(l10n),
       ),
@@ -63,11 +65,18 @@ class ProductDetailsScreen extends StatelessWidget {
     );
     return PageContent(
       title: product.name(l10n),
+      loadingLayout: LoadingLayout.details,
+      compactBack: BackButton(
+        onPressed: () => context.canPop() ? context.pop() : context.go('/'),
+      ),
       actions: [
-        OutlinedButton(
-          onPressed: () => context.canPop() ? context.pop() : context.go('/'),
-          child: SelectionContainer.disabled(child: Text(l10n.backToProducts)),
-        ),
+        if (MediaQuery.sizeOf(context).width >= compactWidth)
+          OutlinedButton(
+            onPressed: () => context.canPop() ? context.pop() : context.go('/'),
+            child: SelectionContainer.disabled(
+              child: Text(l10n.backToProducts),
+            ),
+          ),
       ],
       children: [
         Card(

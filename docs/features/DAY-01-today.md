@@ -14,9 +14,9 @@ Open المواعيد from the sidebar. Show one continuous page with stacked se
 
 ## Phase 1 review decisions
 
-**Owner decision** — The daily list is the only main view. Remove both tab labels. Keep the date at the top between previous and next day buttons. Pressing the date opens the calendar. Selecting a day returns to the five groups for that date. Preserve independent collapse choices.
+**Owner decision** — The daily list is the only main view. Remove both tab labels. Center the previous day button, tappable date with calendar icon and next day button together above the groups. Keep this control inside the schedule. Pressing the date opens the calendar. Selecting a day returns to the five groups for that date. Preserve independent collapse choices.
 
-**Proposed** — Reuse the calendar with its booking counts in a scrollable dialog. Mirror the day arrows for reading direction. Cancel preserves the current date.
+**Approved** — Reuse the calendar with its booking counts in a scrollable dialog. Mirror the day arrows for reading direction. Cancel preserves the current date.
 
 Each of the five daily groups collapses independently. Keep its header accessible while collapsed. Under both المغسلة and الخياط, each إرسال and استلام subsection also collapses independently. This gives staff five group controls and four subsection controls. Use a subtle neutral row treatment close to the workspace background, including the status chips.
 

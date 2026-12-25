@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/locale/locale_cubit.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/design_system/page_content.dart';
+import '../../../shared/design_system/loading_skeleton.dart';
+import '../../../shared/design_system/app_theme.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -15,7 +17,12 @@ class SettingsScreen extends StatelessWidget {
     final selected = Localizations.localeOf(context);
     return PageContent(
       title: l10n.settings,
-      actions: [SelectionContainer.disabled(child: const BackButton())],
+      compactBack: const BackButton(),
+      loadingLayout: LoadingLayout.preferences,
+      actions: [
+        if (MediaQuery.sizeOf(context).width >= compactWidth)
+          const SelectionContainer.disabled(child: BackButton()),
+      ],
       children: [
         Row(
           children: [

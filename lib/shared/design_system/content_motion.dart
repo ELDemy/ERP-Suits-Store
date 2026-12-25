@@ -2,8 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 // Keep a single live child so rapid changes never duplicate keys or focus nodes.
 class ContentFade extends StatefulWidget {
-  const ContentFade({super.key, required this.revision, required this.child,
-    this.duration = const Duration(milliseconds: 140)});
+  const ContentFade({
+    super.key,
+    required this.revision,
+    required this.child,
+    this.duration = const Duration(milliseconds: 140),
+  });
 
   final Object revision;
   final Widget child;
@@ -13,7 +17,8 @@ class ContentFade extends StatefulWidget {
   State<ContentFade> createState() => _ContentFadeState();
 }
 
-class _ContentFadeState extends State<ContentFade> with SingleTickerProviderStateMixin {
+class _ContentFadeState extends State<ContentFade>
+    with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(vsync: this, value: 1);
   late final _opacity = _controller.drive(CurveTween(curve: Curves.easeOut));
   bool _reduced = false;
@@ -41,10 +46,8 @@ class _ContentFadeState extends State<ContentFade> with SingleTickerProviderStat
   }
 
   @override
-  Widget build(BuildContext context) => FadeTransition(
-    opacity: _opacity,
-    child: widget.child,
-  );
+  Widget build(BuildContext context) =>
+      FadeTransition(opacity: _opacity, child: widget.child);
 }
 
 class ScreenFadeTransitions extends PageTransitionsBuilder {

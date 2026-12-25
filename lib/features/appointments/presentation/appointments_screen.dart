@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/formatters.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/design_system/app_theme.dart';
-
 import '../../../shared/design_system/content_motion.dart';
 import '../../../shared/design_system/loading_skeleton.dart';
 import '../../../shared/design_system/page_content.dart';
@@ -38,12 +37,24 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
 
   Future<void> _chooseDate() async {
     final l10n = AppLocalizations.of(context)!;
+    final counts = <int, int>{};
+    for (final event in demoAppointments) {
+      if (event.kind.isBooking &&
+          DateUtils.isSameMonth(event.date, _selectedDate)) {
+        counts.update(event.date.day, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
     final picked = await showDialog<DateTime>(
       context: context,
       builder: (dialog) => AlertDialog(
         insetPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
         scrollable: true,
-        title: Text(l10n.bookingCalendar),
+        title: Text(
+          westernDigits(
+            MaterialLocalizations.of(dialog).formatMonthYear(_selectedDate),
+          ),
+        ),
+        semanticLabel: l10n.bookingCalendar,
         contentPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
         content: SizedBox(
           width: 420,
@@ -51,12 +62,15 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
             date: _selectedDate,
             firstDate: _firstDate,
             lastDate: _lastDate,
-            count: (date) => _onDate(date).where((event) => event.kind.isBooking).length,
+            count: (date) => counts[date.day] ?? 0,
             onSelect: (day) => Navigator.of(dialog).pop(day),
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(dialog).pop(), child: Text(l10n.cancel)),
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(),
+            child: Text(l10n.cancel),
+          ),
         ],
       ),
     );
@@ -72,38 +86,40 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     return PageContent(
       title: l10n.appointments,
       loadingLayout: LoadingLayout.schedule,
-      compactAction: IconButton(
-        tooltip: l10n.bookingCalendar,
-        icon: const Icon(LucideIcons.calendarDays),
-        onPressed: _chooseDate,
-      ),
-      actions: [
+      children: [
         Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconButton(
               key: const ValueKey('previous-day'),
               tooltip: l10n.previousDay,
-              onPressed: _selectedDate.isAfter(_firstDate) ? () => _move(-1) : null,
+              onPressed: _selectedDate.isAfter(_firstDate)
+                  ? () => _move(-1)
+                  : null,
               icon: const Icon(LucideIcons.chevronLeftDir),
             ),
             Flexible(
-              child: TextButton(
+              child: TextButton.icon(
                 key: const ValueKey('appointment-date'),
+                icon: const Icon(LucideIcons.calendarDays, size: 20),
                 onPressed: _chooseDate,
-                child: Text(formatDate(_selectedDate, l10n.localeName), textAlign: TextAlign.center),
+                label: Text(
+                  formatDate(_selectedDate, l10n.localeName),
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
             IconButton(
               key: const ValueKey('next-day'),
               tooltip: l10n.nextDay,
-              onPressed: _selectedDate.isBefore(_lastDate) ? () => _move(1) : null,
+              onPressed: _selectedDate.isBefore(_lastDate)
+                  ? () => _move(1)
+                  : null,
               icon: const Icon(LucideIcons.chevronRightDir),
             ),
           ],
         ),
-      ],
-      children: [
+        const SizedBox(height: 12),
         for (final group in _DailyGroup.values)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -140,15 +156,27 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
             }
           }),
         ),
-        if (expanded && group.kinds.length == 1) ..._rows(events, l10n),
-        if (expanded && group.kinds.length > 1)
-          for (final kind in group.kinds)
-            _subsection(
-              group.label(l10n),
-              kind,
-              events.where((event) => event.kind == kind).toList(),
-              l10n,
-            ),
+        AnimatedSize(
+          alignment: Alignment.topCenter,
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 140),
+          curve: Curves.easeOut,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (expanded && group.kinds.length == 1) ..._rows(events, l10n),
+              if (expanded && group.kinds.length > 1)
+                for (final kind in group.kinds)
+                  _subsection(
+                    group.label(l10n),
+                    kind,
+                    events.where((event) => event.kind == kind).toList(),
+                    l10n,
+                  ),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -448,20 +476,24 @@ class _BookingCalendar extends StatelessWidget {
             onPressed: () => onSelect(day),
             style: TextButton.styleFrom(
               minimumSize: const Size(0, 48),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               padding: const EdgeInsets.symmetric(vertical: 6),
               backgroundColor: selected ? AppColors.scheduleHeader : null,
               shape: const RoundedRectangleBorder(borderRadius: panelRadius),
             ),
             child: Column(
               children: [
-                Text(
-                  '$number',
-                  style: selected
-                      ? const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          decoration: TextDecoration.underline,
-                        )
-                      : null,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '$number',
+                    style: selected
+                        ? const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            decoration: TextDecoration.underline,
+                          )
+                        : null,
+                  ),
                 ),
                 if (bookings > 0)
                   Text(

@@ -6,9 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/formatters.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/design_system/app_theme.dart';
-import '../../../shared/design_system/page_content.dart';
 import '../../../shared/design_system/content_motion.dart';
 import '../../../shared/design_system/loading_skeleton.dart';
+import '../../../shared/design_system/page_content.dart';
 import '../catalog_product.dart';
 import 'catalog_filter_dialog.dart';
 
@@ -37,12 +37,23 @@ class CatalogBrowser extends StatefulWidget {
 class _CatalogBrowserState extends State<CatalogBrowser> {
   final _search = TextEditingController();
   final _searchFocus = FocusNode();
-  final _chips = ScrollController();
+  final _pageScroll = ScrollController();
   CatalogFilters _filters = const CatalogFilters();
   bool _rentOnly = false;
 
   bool get _isNarrowed =>
       _search.text.isNotEmpty || _rentOnly || _filters.count > 0;
+
+  void _focusSearch() {
+    if (_pageScroll.hasClients) _pageScroll.jumpTo(0);
+    // A long catalog may have recycled the search field above the viewport.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && ModalRoute.isCurrentOf(context) == true) {
+        _searchFocus.requestFocus();
+      }
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
 
   Future<void> _editFilters() async {
     final filters = await showDialog<CatalogFilters>(
@@ -67,7 +78,7 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
   void dispose() {
     _search.dispose();
     _searchFocus.dispose();
-    _chips.dispose();
+    _pageScroll.dispose();
     super.dispose();
   }
 
@@ -87,26 +98,22 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.keyF, control: true):
-            _searchFocus.requestFocus,
+            _focusSearch,
         const SingleActivator(LogicalKeyboardKey.escape): () =>
             setState(_search.clear),
       },
       child: Focus(
         autofocus: true,
         child: PageContent(
-          title: widget.title,
+          title:
+              widget.onBack == null &&
+                  MediaQuery.sizeOf(context).width < compactWidth
+              ? l10n.branch
+              : widget.title,
+          scrollController: _pageScroll,
           loadingLayout: LoadingLayout.catalog,
-          compactSubtitle: widget.onBack == null ? l10n.branch : null,
-          compactAction: widget.onBack == null
-              ? IconButton(
-                  tooltip: l10n.searchProducts,
-                  icon: const Icon(LucideIcons.search),
-                  onPressed: () {
-                    _searchFocus.requestFocus();
-                    final field = _searchFocus.context;
-                    if (field != null) Scrollable.ensureVisible(field);
-                  },
-                )
+          compactBack: widget.onBack == null
+              ? null
               : BackButton(onPressed: widget.onBack),
           actions: [
             Text(
@@ -128,38 +135,42 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
                 ),
                 child: SingleChildScrollView(
                   key: const ValueKey('catalog-chip-row'),
-                  controller: _chips,
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     spacing: 8,
                     children: [
-                  _CatalogChip(
-                    label: l10n.rent,
-                    icon: LucideIcons.keyRound,
-                    selected: _rentOnly,
-                    onSelected: (value) => setState(() => _rentOnly = value),
-                  ),
-                  for (final category in ProductCategory.values)
-                    _CatalogChip(
-                      label: category.label(l10n),
-                      icon: switch (category) {
-                        ProductCategory.suit => LucideIcons.briefcaseBusiness,
-                        ProductCategory.shirt => LucideIcons.shirt,
-                        ProductCategory.shoe => LucideIcons.footprints,
-                        ProductCategory.accessory => LucideIcons.watch,
-                      },
-                      selected: _filters.categories.contains(category),
-                      onSelected: (selected) => setState(() {
-                        _filters = _filters.withCategory(category, selected);
-                      }),
-                    ),
+                      _CatalogChip(
+                        label: l10n.rent,
+                        icon: LucideIcons.keyRound,
+                        selected: _rentOnly,
+                        onSelected: (value) =>
+                            setState(() => _rentOnly = value),
+                      ),
+                      for (final category in ProductCategory.values)
+                        _CatalogChip(
+                          label: category.label(l10n),
+                          icon: switch (category) {
+                            ProductCategory.suit =>
+                              LucideIcons.briefcaseBusiness,
+                            ProductCategory.shirt => LucideIcons.shirt,
+                            ProductCategory.shoe => LucideIcons.footprints,
+                            ProductCategory.accessory => LucideIcons.watch,
+                          },
+                          selected: _filters.categories.contains(category),
+                          onSelected: (selected) => setState(() {
+                            _filters = _filters.withCategory(
+                              category,
+                              selected,
+                            );
+                          }),
+                        ),
 
-                  if (_isNarrowed)
-                    TextButton.icon(
-                      onPressed: _reset,
-                      icon: const Icon(LucideIcons.rotateCcw, size: 16),
-                      label: Text(l10n.clearFilters),
-                    ),
+                      if (_isNarrowed)
+                        TextButton.icon(
+                          onPressed: _reset,
+                          icon: const Icon(LucideIcons.rotateCcw, size: 16),
+                          label: Text(l10n.clearFilters),
+                        ),
                     ],
                   ),
                 ),
@@ -168,13 +179,13 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
             const SizedBox(height: 16),
             ContentFade(
               revision: Object.hashAll(matches.map((product) => product.code)),
-              child: matches.isEmpty ?
-              _EmptyState(
-                message: l10n.noProducts,
-                actionLabel: l10n.clearFilters,
-                onReset: _isNarrowed ? _reset : null,
-              )
-            : _buildGrid(matches),
+              child: matches.isEmpty
+                  ? _EmptyState(
+                      message: l10n.noProducts,
+                      actionLabel: l10n.clearFilters,
+                      onReset: _isNarrowed ? _reset : null,
+                    )
+                  : _buildGrid(matches),
             ),
           ],
         ),
@@ -263,13 +274,11 @@ class _CatalogBrowserState extends State<CatalogBrowser> {
               SizedBox(
                 key: ValueKey('slot-${product.code}'),
                 width: width,
-                child: _FadeIn(
-                  child: _ProductCard(
-                    key: ValueKey(product.code),
-                    product: product,
-                    selected: widget.selectedCodes?.contains(product.code),
-                    onPressed: () => widget.onProduct(product),
-                  ),
+                child: _ProductCard(
+                  key: ValueKey(product.code),
+                  product: product,
+                  selected: widget.selectedCodes?.contains(product.code),
+                  onPressed: () => widget.onProduct(product),
                 ),
               ),
           ],
@@ -318,29 +327,6 @@ Duration _motion(BuildContext context, [int milliseconds = 180]) =>
     ? Duration.zero
     : Duration(milliseconds: milliseconds);
 
-class _FadeIn extends StatelessWidget {
-  const _FadeIn({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: _motion(context, 280),
-      curve: Curves.easeOutCubic,
-      child: child,
-      builder: (_, value, child) => Opacity(
-        opacity: value,
-        child: Transform.translate(
-          offset: Offset(0, 12 * (1 - value)),
-          child: child,
-        ),
-      ),
-    );
-  }
-}
-
 class _EmptyState extends StatelessWidget {
   const _EmptyState({
     required this.message,
@@ -354,32 +340,30 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _FadeIn(
-      child: SizedBox(
-        width: double.infinity,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 56),
-          child: Column(
-            children: [
-              const CircleAvatar(
-                radius: 32,
-                backgroundColor: AppColors.alertBackground,
-                child: Icon(LucideIcons.searchX, size: 28),
-              ),
-              const SizedBox(height: 16),
-              Text(message, style: Theme.of(context).textTheme.titleMedium),
-              if (onReset != null) ...[
-                const SizedBox(height: 12),
-                SelectionContainer.disabled(
-                  child: OutlinedButton.icon(
-                    onPressed: onReset,
-                    icon: const Icon(LucideIcons.rotateCcw, size: 16),
-                    label: Text(actionLabel),
-                  ),
+    return SizedBox(
+      width: double.infinity,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 56),
+        child: Column(
+          children: [
+            const CircleAvatar(
+              radius: 32,
+              backgroundColor: AppColors.alertBackground,
+              child: Icon(LucideIcons.searchX, size: 28),
+            ),
+            const SizedBox(height: 16),
+            Text(message, style: Theme.of(context).textTheme.titleMedium),
+            if (onReset != null) ...[
+              const SizedBox(height: 12),
+              SelectionContainer.disabled(
+                child: OutlinedButton.icon(
+                  onPressed: onReset,
+                  icon: const Icon(LucideIcons.rotateCcw, size: 16),
+                  label: Text(actionLabel),
                 ),
-              ],
+              ),
             ],
-          ),
+          ],
         ),
       ),
     );
@@ -542,6 +526,7 @@ class _ProductCardState extends State<_ProductCard> {
                 curve: Curves.easeOutCubic,
                 child: Image.asset(
                   widget.product.photoAsset,
+                  frameBuilder: shimmerFrame,
                   fit: BoxFit.cover,
                 ),
               ),

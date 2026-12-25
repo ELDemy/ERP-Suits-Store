@@ -1,6 +1,8 @@
 # Current task
 
-**Awaiting approval in chat** — [Compact header](../features/UX-02-interface.md), [appointment date selection](../features/DAY-01-today.md), [scrolling chips](../features/HOME-01-product-grid.md) and [motion and loading](../design/DESIGN_SYSTEM.md#motion-and-loading). Preserve the compact demo label removal. Review wide and narrow Windows layouts before Android.
+**Approved in chat · Windows review pending** — The shared [compact header](../features/UX-02-interface.md), [appointment date selection](../features/DAY-01-today.md), [scrolling chips](../features/HOME-01-product-grid.md) and [motion and loading](../design/DESIGN_SYSTEM.md#motion-and-loading) are implemented. The compact preview label stays hidden. Static analysis passed. The owner runs `flutter test test/widget_test.dart` and reviews Windows first.
+
+**Review checks** — Resize through 720 down to 320 and 380 logical pixels. In both languages check the raised compact logo on the left, the branch name alone on Home, page title and nested Back on the right, inline Home search, centered appointment date controls and the Cashier button above the cart. Verify large text, drafts and the wide sidebar banner after resize. Drag to the last chip in Home and Cashier, apply and clear filters, then test rapid changes with reduced motion. Tap the appointment date, cancel, choose a populated and an empty day, move to each date limit and check collapsed groups. Verify real loading with the delayed widget fixture. Ready demo records display immediately. Android touch, keyboard, Back, rotation and safe areas follow owner confirmation on Windows.
 
 **Catalog outline review** — Check the restored light outlines on idle search, chips and the filter button in Home and the Cashier picker. Compare with keyboard focus and selected filters.
 

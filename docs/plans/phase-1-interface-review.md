@@ -26,7 +26,7 @@ The primary feature is [UX-02](../features/UX-02-interface.md). The owner wants 
 - Try one white panel around the scrollable content of each page below the global bar. Start with a 12-pixel outer margin on desktop, 8 on compact layouts, 11-pixel corners, a shadow offset of 2 and blur of 6. Avoid stacking heavy shadows on inner cards.
 - Keep search visible. Show a filter icon with the number of selected options. Group chips by category and size. Match any chosen value within a group and require a match in each populated group as well as the search query. An empty group allows every value. Apply commits draft choices together. Cancel, Escape and outside dismissal discard the draft. Reset clears just the draft filters. Preserve the typed query. Each browser owns its own filter state.
 - Use the darker gold theme color for titles. Align the product name and LTR code to opposite logical edges. Stack the code below the title when the card width, text scale or label length requires it. Use hover elevation, a visible keyboard focus ring and pressed feedback. Keep the existing Home details and picker selection actions.
-- Start expanded. Keep expansion state in memory across dates, tab changes, locale changes and resizing. Reopening a parent restores each child’s previous state. The calendar keeps its own results.
+- Start expanded. Keep expansion state in memory across dates, locale changes and resizing. Reopening a parent restores each child’s previous state. The [updated date control](../features/DAY-01-today.md) opens the calendar and returns to the selected daily list.
 
 ## Limits and sequence
 

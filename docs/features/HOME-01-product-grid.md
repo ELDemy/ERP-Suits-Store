@@ -20,9 +20,11 @@ Match any selected category and any selected size. An empty field accepts every 
 
 ## Proposal preview · category chips
 
+Keep search in the page toolbar. The compact Home header shows the logo and the localized branch name (الفرع الرئيسي). Use the product title on wide Home and retain the picker title in Cashier.
+
 **Owner decision** — Home keeps rental and category chips on one horizontally scrollable line in Arabic and English. Animate visible result changes when filters apply or clear. Preserve query, size choices and selection.
 
-**Proposed** — Use the same one-row layout in the Cashier picker. Keep the last chip and reset action reachable with touch, mouse and keyboard.
+**Approved** — Use the same one-row layout in the Cashier picker. Keep the last chip and reset action reachable with touch, mouse and keyboard.
 
 **Confirmed** — Keep the إيجار chip. Add visible category chips for بدل, قمصان, أحذية and إكسسوارات in the same style. The Windows catalog will appear in the client proposal. The owner likes the current photo-led browser with the code on the photo and the sale price in dark gold.
 
