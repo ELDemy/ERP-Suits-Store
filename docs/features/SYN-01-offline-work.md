@@ -6,7 +6,12 @@ An employee can keep working during a connection outage and see what is saved lo
 
 ## Scope from the feature matrix
 
-Cached records and reports, local entry of customers, bookings, rental confirmations, sales, cash payments, stage changes, checklists and attachments. Persistent offline state and suppressible warning.
+The whole app must work fully offline (online is an advantage, not a requirement). Cached records and reports, local entry of customers, bookings, rental confirmations, sales, cash payments, stage changes, checklists, attachments, and offline editing of roles and prices. Persistent offline state and suppressible warning.
+
+## Confirmed decisions (December 2026)
+
+- Full offline authority: the entire app works offline, including editing roles and prices.
+- Open for discussion: whether initial provisioning of a brand-new device requires one-time internet access, and how offline actions by later-disabled accounts are handled (deferred).
 
 ## Employee workflow
 

@@ -18,9 +18,17 @@ Own the booking draft and coordination. [CRM-01 Customers](CRM-01-customers.md) 
 
 Other briefs referencing this feature include [CRM-01 Customers](CRM-01-customers.md), [INV-04 Selection and scanning](INV-04-selection-and-scanning.md), [POS-01 Checkout](POS-01-checkout.md), [MIG-01 AppSheet](MIG-01-appsheet.md).
 
+## Confirmed decisions (December 2026)
+
+- Bookings and sales are **separate** with **separate invoices** and **no mixed lines** (each order is strictly one type).
+- The **exact physical piece is assigned at booking or purchase time** (not deferred).
+- Stages are **line-level**: each item moves independently with its own dates and status.
+- **Rental booking captures upfront:** selected piece (tried on at booking), optional body measurements + tailor assignment + tailor send/receive dates (if alterations are needed), customer fitting date, optional pre-pickup washing date, occasion date, customer return date/time, and default post-return wash dates (wash send = return date + 1 day; wash return = wash send + 1 day).
+- **Sale orders** support the same optional steps (alterations/tailor, fitting, washing, occasion/delivery) **except the customer return date** (and post-return washing).
+
 ## Questions for the implementation discussion
 
-Which inputs block saving? Can drafts reserve stock? When does a booking become a checkout and when is a paper photo required?
+Which inputs block saving? Do sale accessories/quantity items also require unique piece IDs or only individually tracked items (like suits)? When is a paper photo required?
 
 ## Example to validate with the owner
 

@@ -18,6 +18,10 @@ Own document identity, snapshots, PDF rendering and original references. [POS-01
 
 Other briefs referencing this feature include [UX-01 Languages](UX-01-languages.md), [CRM-02 Customer accounts](CRM-02-customer-accounts.md), [BKG-01 Booking entry](BKG-01-booking-entry.md), [INV-01 Catalog](INV-01-catalog.md), [POS-01 Checkout](POS-01-checkout.md), [MSG-01 WhatsApp](MSG-01-whatsapp.md), [MIG-01 AppSheet](MIG-01-appsheet.md).
 
+## Confirmed decisions (December 2026)
+
+- Bookings and sales have **separate invoices** with **no mixed lines**.
+
 ## Questions for the implementation discussion
 
 How are numbers assigned across offline branches? Which details must appear? Can a provisional copy be shared? Which printer and paper sizes are used?

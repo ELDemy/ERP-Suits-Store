@@ -20,6 +20,10 @@ Own tailoring work and order-specific measurements. [CRM-01 Customers](CRM-01-cu
 
 Other briefs referencing this feature include [CRM-01 Customers](CRM-01-customers.md), [RNT-02 Preparation](RNT-02-preparation.md), [INV-03 Rental assets](INV-03-rental-assets.md).
 
+## Confirmed decisions (December 2026)
+
+- No supplier accounts for tailoring (sent/received workflow with dates).
+
 ## Questions for the implementation discussion
 
 Which measurements and units are needed? Does a change update the customer profile? How are additional charges approved?

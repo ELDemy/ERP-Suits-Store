@@ -18,6 +18,12 @@ Own stock movements and thresholds. [SUP-01 Suppliers](SUP-01-suppliers.md) init
 
 Other briefs referencing this feature include [SYS-02 Branches](SYS-02-branches.md), [INV-01 Catalog](INV-01-catalog.md), [INV-04 Selection and scanning](INV-04-selection-and-scanning.md), [POS-01 Checkout](POS-01-checkout.md), [SUP-01 Suppliers](SUP-01-suppliers.md), [SYN-01 Offline work](SYN-01-offline-work.md).
 
+## Confirmed decisions (December 2026)
+
+- **Every individual sale unit** also gets a unique barcode-format code (same unit-code model as rentals), replacing uncoded quantity-only sale units.
+- When adding multiple identical units (e.g., 5 blue long ties), staff can **scan** existing barcodes, **enter codes manually**, or **auto-generate** barcode-format codes for each unit (ready for future barcode scanner use).
+- The catalog shows one card per variant with the available unit count; selecting the card lists the available unit codes to pick the exact unit(s).
+
 ## Questions for the implementation discussion
 
 Can quantity go negative? Who approves corrections? Are thresholds branch-specific and are transfers needed?

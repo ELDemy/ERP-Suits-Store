@@ -18,9 +18,17 @@ Own calendar availability and reservation conflicts. [INV-03 Rental assets](INV-
 
 Other briefs referencing this feature include [BKG-01 Booking entry](BKG-01-booking-entry.md), [BKG-03 Appointments](BKG-03-appointments.md), [RNT-03 Handover and return](RNT-03-handover-and-return.md), [INV-03 Rental assets](INV-03-rental-assets.md), [INV-04 Selection and scanning](INV-04-selection-and-scanning.md), [POS-01 Checkout](POS-01-checkout.md), [SYN-01 Offline work](SYN-01-offline-work.md), [SYN-02 Synchronization](SYN-02-synchronization.md).
 
+## Confirmed decisions (December 2026)
+
+- A branch will most probably use one device, two at most. Staff are instructed not to book the same item from two devices, but the system must still handle it.
+- The **exact physical piece is assigned at booking/purchase time** (superseding the earlier "assign later" note), so availability and conflict checks run directly at the **piece level (`piece_id`)** from entry.
+- Post-return washing defaults to return date + 1 day (send) and wash date + 1 day (return from wash). **`blocked_to` runs through the return-from-wash date** (so default is return date + 2 days, updating automatically if staff edit the wash dates).
+- If two offline devices book the same physical piece for overlapping dates, **keep both bookings and flag a conflict**. No "last one wins" for bookings and no server database constraint rejecting overlaps.
+- Revisit during implementation: returned-late bookings vs upcoming `booked` lines, and same-day turnaround (`<=` vs `<`).
+
 ## Questions for the implementation discussion
 
-What counts as an overlap on a shared boundary date? How much turnaround time is needed? Who resolves competing reservations?
+What counts as an overlap on a shared boundary date? How much turnaround/cleaning time is needed? Who resolves competing reservations?
 
 ## Example to validate with the owner
 

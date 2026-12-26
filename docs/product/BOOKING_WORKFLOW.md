@@ -11,6 +11,14 @@ Applies to CRM-01, BKG-01 through BKG-03, DAY-01, RNT-01 through RNT-03 and MIG-
 
 Preserve these few steps. Replace the free-text suit description with a product and piece selection workflow. Preserve original text on import where a match is uncertain. The exact picker remains open.
 
+## Confirmed lifecycle (December 2026)
+
+All stages and dates are **line-level** (each item moves independently). Bookings and sales are separate orders with separate invoices and **no mixed lines**.
+
+- **At rental booking entry:** Customer selects and tries on the exact physical piece. If modifications are needed, staff record body measurements, assign a tailor, and set tailor send and receive dates. Staff also set the customer fitting date, optional pre-pickup washing date, occasion date, and customer return date/time. Post-return washing defaults to **return date + 1 day** (send) and **wash date + 1 day** (return from wash). Conflict blocking (`blocked_to`) runs through the **return-from-wash date** (adjusting automatically if edited).
+- **Phase progression:** Mark tailor sent → mark tailor returned (with an optional manual **WhatsApp** action to tell the customer the suit is ready for pickup/fitting) → advance through customer fitting/handover/return/wash. Every phase displays **all upcoming dates** directly editable; **previous details** are editable only after pressing an explicit **Edit** action.
+- **Sale orders:** Support the same optional steps (piece selection, measurements/tailoring, fitting, washing, occasion/delivery) **except the customer return date** and post-return washing.
+
 ## Proposed flow for discussion
 
 | Moment | Employee sees | Record on completion |

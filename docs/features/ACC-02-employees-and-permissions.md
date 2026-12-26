@@ -18,9 +18,15 @@ Own grants and employee access history. [ACC-01 Authentication](ACC-01-authentic
 
 Other briefs referencing this feature include [SYS-01 Organizations](SYS-01-organizations.md), [SYS-02 Branches](SYS-02-branches.md), [ACC-01 Authentication](ACC-01-authentication.md), [HR-01 Payroll](HR-01-payroll.md).
 
+## Confirmed decisions (December 2026)
+
+- A cashier **can** be allowed to give discounts, refund, and cancel orders. The owner controls this access.
+- Roles must be editable while offline.
+- Open/deferred: what happens on sync to actions taken by a disabled account or removed permission while offline.
+
 ## Questions for the implementation discussion
 
-How do per-employee exceptions interact with role defaults? Who can edit their own access or deactivate another manager?
+How do per-employee exceptions interact with role defaults? Who can edit their own access or deactivate another manager? What else must a cashier not do?
 
 ## Example to validate with the owner
 

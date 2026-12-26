@@ -18,6 +18,10 @@ Own piece identity and the consolidated record. [RNT-01 Availability](RNT-01-ava
 
 Other briefs referencing this feature include [RNT-01 Availability](RNT-01-availability.md), [RNT-03 Handover and return](RNT-03-handover-and-return.md), [OPS-01 Laundry](OPS-01-laundry.md), [INV-01 Catalog](INV-01-catalog.md), [INV-02 Stock](INV-02-stock.md), [INV-04 Selection and scanning](INV-04-selection-and-scanning.md), [REP-02 Reports](REP-02-reports.md).
 
+## Confirmed decisions (December 2026)
+
+- Both rental and sale units share the unique barcode-format unit coding model (manual entry, scan, or auto-generate), while rental-specific history, condition, cleaning, and revenue per piece stay tracked on rental pieces.
+
 ## Questions for the implementation discussion
 
 How are codes assigned, lost pieces retired and bundled revenue allocated? Can a rental piece become sale stock?

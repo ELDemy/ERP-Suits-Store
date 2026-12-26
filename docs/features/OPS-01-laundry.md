@@ -20,6 +20,10 @@ Own laundry jobs and cleaning history. [INV-03 Rental assets](INV-03-rental-asse
 
 Other briefs referencing this feature include [RNT-02 Preparation](RNT-02-preparation.md), [INV-03 Rental assets](INV-03-rental-assets.md).
 
+## Confirmed decisions (December 2026)
+
+- No supplier accounts for washing/laundry (sent/received workflow with dates).
+
 ## Questions for the implementation discussion
 
 Are there multiple laundries, batch dispatches or partial receipts? What indicates a failed cleaning?

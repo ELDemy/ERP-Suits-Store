@@ -20,9 +20,15 @@ Own cart totals and checkout coordination. [BKG-01 Booking entry](BKG-01-booking
 
 Other briefs referencing this feature include [ACC-02 Employees and permissions](ACC-02-employees-and-permissions.md), [BKG-01 Booking entry](BKG-01-booking-entry.md), [INV-02 Stock](INV-02-stock.md), [INV-04 Selection and scanning](INV-04-selection-and-scanning.md), [POS-02 Invoices](POS-02-invoices.md), [HR-01 Payroll](HR-01-payroll.md).
 
+## Confirmed decisions (December 2026)
+
+- Bookings and sales are **separate** with **separate invoices** and **no mixed lines** (each order is strictly one type).
+- Sale orders optionally support the same **line-level** steps as rentals (piece selection, measurements/tailoring dates, fitting, optional washing, occasion/delivery) **except the customer return date** (and post-return washing).
+- Physical pieces are assigned at purchase/booking time.
+
 ## Questions for the implementation discussion
 
-Can a cart mix sale and rental lines? When does inventory change? What are the discount, tax, rounding and refund rules?
+When does inventory change? What are the discount, tax, rounding and refund rules?
 
 ## Example to validate with the owner
 
