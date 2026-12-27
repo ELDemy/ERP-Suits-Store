@@ -2,15 +2,15 @@
 
 **Discussion draft.** Revisit this feature with the owner before coding. Implementation requires an approved [plan](../templates/PLAN.md).
 
-Staff can explain the on-hand sale quantity of each variant at a branch.
+Staff can explain the available units and on-hand count of each variant at a branch, with every physical unit (sale, rental and accessories) individually barcoded.
 
 ## Scope from the feature matrix
 
-Branch-level sale quantities, receipts, movements, adjustments, low-stock alerts and separation from individually tracked rental pieces.
+Branch-level physical unit tracking where every unit (sale, rental and accessories) has its own unique barcode-format code, plus receipts, movements, adjustments, derived variant counts and low-stock alerts.
 
 ## Employee workflow
 
-Record receipts, sales and authorized adjustments as traceable movements. Show resulting quantity and flag low stock. Keep rental pieces separate.
+Record receipts, sales and authorized adjustments as traceable movements tied to individual barcoded units. Show derived available counts and flag low stock.
 
 ## Responsibility and overlap
 
@@ -20,9 +20,9 @@ Other briefs referencing this feature include [SYS-02 Branches](SYS-02-branches.
 
 ## Confirmed decisions (December 2026)
 
-- **Every individual sale unit — including accessories —** gets a unique barcode-format code (same unit-code model as rentals), replacing uncoded quantity-only sale units. Barcodes are **unique per organization** (`UNIQUE (org_id, barcode)`); auto-generated codes use `{CATEGORY_PREFIX}-{DD}-{SEQ}` (e.g., `SUIT-02-0042`, `TIE-02-0105`) using the org-wide `device_num`.
+- **Every individual sale unit — including accessories —** gets a unique barcode-format code (same unit-code model as rentals), replacing uncoded quantity-only sale units. Barcodes are **unique per organization** (`UNIQUE (org_id, barcode)`), separate from invoice numbers; auto-generated codes use `{CAT}-{VARIANT}-{BRANCH}{DEVICE}-{SEQ}` with **unpadded** branch number and org-wide `device_num` concatenated without a separator (e.g., branch `1` + device `2` → `12`, branch `11` + device `10` → `1110`).
 - **Interbranch transfers are excluded** (no moving stock between branches workflow needed).
-- **Offline double-sale conflicts:** If two offline devices sell the exact same barcoded unit, keep both sales on sync and flag a conflict for staff review (never reject a completed sale or stall the outbox).
+- **Offline conflicts (double-sale & duplicate barcode):** If two offline devices sell the exact same barcoded unit — or if an ultra-rare offline barcode collision occurs under `{CAT}-{VARIANT}-{BRANCH}{DEVICE}-{SEQ}` — keep both records on sync and flag a conflict for staff review (never reject a completed record or stall the outbox).
 - When adding multiple identical units (e.g., 5 blue long ties), staff can **scan** existing barcodes, **enter codes manually**, or **auto-generate** barcode-format codes for each unit (ready for future barcode scanner use).
 - The catalog shows one card per variant with the available unit count; selecting the card lists the available unit codes to pick the exact unit(s).
 

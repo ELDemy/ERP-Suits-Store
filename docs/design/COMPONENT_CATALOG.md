@@ -24,6 +24,17 @@ All entries are planned candidates. Check the source before creating a widget. A
 
 A product picker composes a shared search control but owns availability and item selection in inventory. A payment summary can reuse a money formatter while settlements stay in payments. A table exposes callbacks for sort, page and selection. The consuming Cubit owns the query. Do not put business repositories in shared visual controls.
 
+## Phase 2 scope (confirmed December 2026)
+
+Lean Phase 2 before Phase 3 covers:
+- Typed `BrandConfig` feeding `AppTheme` (Five Star default + sample second brand toggle in playground only).
+- Display density (Compact 44 / Comfortable 56 / Spacious 68 logical px) persisted locally per device.
+- Core shared controls: `AppButton`, `AppIconButton`, `AppTextField`, `AppPhoneField` (preserves leading zeroes), `AppMoneyField` (emits integer piasters), `AppQuantityField`, `AppConfirmDialog`, `AppBottomSheet` / `AppSidePanel`, status badges, and empty / error / retry views.
+- Baseline keyboard behavior (Tab/Shift+Tab, gold focus ring, Escape on overlays, Enter on safe forms).
+- Dev-only `/playground` route guarded by `kDebugMode` with a link inside Settings (hidden in release builds).
+
+Deferred until their owning phases: `AppDataTable`, attachment capture/preview, offline banner/sync indicator, and global desktop hotkeys.
+
 ## Playground acceptance
 
 Use synthetic data. Compare all three densities, both directions, normal and large text, keyboard-only and touch, narrow and wide windows. Show an appointments list with a selected booking and a long Arabic customer name as the reference composition. Check focus retention, overflow, disabled actions and visual consistency. Keep playground routes out of production.

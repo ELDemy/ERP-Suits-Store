@@ -4,7 +4,7 @@ Use a light, professional workspace with a black navigation area, ivory canvas, 
 
 ## Theme and tokens
 
-Define the theme once through Flutter theme data, component themes and extensions for custom semantic colors, density and spacing. Feature screens consume named styles. Avoid raw colors, ad hoc font sizes and repeated button decoration.
+Define the theme once through Flutter theme data, component themes and extensions for custom semantic colors, density and spacing. Pass brand tokens (name, logo, primary and accent colors) through a typed `BrandConfig` feeding `AppTheme`, defaulting to Five Star, with a sample second brand toggle inside the dev-only playground to verify nothing is hardcoded. Feature screens consume named styles. Avoid raw colors, ad hoc font sizes and repeated button decoration.
 
 | Role | Five Star starting value |
 | --- | --- |
@@ -39,14 +39,14 @@ Use IBM Plex Sans Arabic with compatible Latin glyphs. Verify font files, weight
 - Use theme sizes of 28, 20 and 16 logical pixels for page headings, section headings and body text in the approved preview. Reserve the 1920 × 1080 ScreenUtil reference for dimensional work. Keep accessibility scaling enabled.
 - Flutter applies system text scaling once. Do not manually apply accessibility scaling to a font size and then scale it again in a Text widget. Allow content to grow.
 - Use `MediaQuery.sizeOf` for the window and `LayoutBuilder` for local constraints. Choose composition by available width. Preserve drafts, selection, scroll position and focus where appropriate during resize.
-- Initial width bands are compact below 600, medium 600–839, expanded 840–1199 and large from 1200. Validate these against actual Arabic content. Collapse panels before squeezing columns.
+- Initial width bands are compact below 600, medium 600–839, expanded 840–1199 and large from 1200 for page content and grid columns. The sidebar-to-floating-bar navigation switch remains at **720 logical pixels**. Validate these against actual Arabic content. Collapse panels before squeezing columns.
 - Localize through Arabic and English ARB resources. Use directional alignment and padding, RTL-aware navigation and LTR isolation for identifiers as needed. Both languages display `0123456789`. Accept Arabic digit input and normalize numeric fields without dropping phone leading zeroes. Test amounts, invoice references, dates, times and PDFs in both directions.
 
 ## Display density
 
-Provide Compact (مدمج), Comfortable (عادي) and Spacious (واسع). Comfortable is the starting default with **56 logical pixels** for a standard table row. Let rows grow for large text, wrapping and accessibility. The exact compact and spacious values remain open for the playground.
+Provide Compact (مدمج), Comfortable (عادي) and Spacious (واسع). Starting table-row heights are **Compact 44 / Comfortable 56 / Spacious 68 logical pixels**. Let rows grow for large text, wrapping and accessibility.
 
-Density adjusts table row minimums, gaps and form padding consistently. Preserve readable typography, touch targets, visible focus and all actions. Keep density independent of language, text scaling and permissions. Persist the choice across restarts. Agree whether the preference follows an employee across devices before coding.
+Density adjusts table row minimums, gaps and form padding consistently. Preserve readable typography, touch targets, visible focus and all actions. Keep density independent of language, text scaling and permissions. Persist the choice locally per device in Phase 2 (no sync yet) and scope it per employee on that device once authentication lands in Phase 3.
 
 ## Motion and loading
 
@@ -61,7 +61,7 @@ Use the gold selected destination treatment on the existing dark sidebar. Keep t
 - Try a single elevated content surface inside the workspace with a narrow margin and subtle shadow, inspired by Kash Fawrey. Keep the existing panel radius. Review the trial on Windows before adopting it more widely.
 - Use a subtle neutral shade close to the workspace color for appointment rows, section backgrounds and status chips. Keep status words readable. Product titles use the theme’s darker gold for contrast on white.
 - Use the sidebar for top-level destinations. Within grouped destinations, switch between related screens with a horizontal tab bar below the global top bar. Keep product search and filters on Home. Appointments uses five vertically stacked sections on a single page.
-- Windows first. Use a collapsible sidebar on the leading edge, persistent branch, user, notifications and sync controls, searchable lists and details alongside each other where space permits. Support keyboard traversal, Enter when safe, Escape, hover, mouse scrolling, copy and paste and visible shortcuts. Confirm exact bindings and conflict handling.
+- Windows first. Use a collapsible sidebar on the leading edge, persistent branch, user, notifications and sync controls, searchable lists and details alongside each other where space permits. In Phase 2 establish baseline keyboard behavior (Tab/Shift+Tab focus order, visible gold focus ring, Escape to close dialogs/sheets, Enter to submit safe forms), hover, mouse scrolling and copy/paste. Defer app-wide hotkeys until feature workflows exist.
 - At 720 logical pixels and up use the leading sidebar. Below 720 use the floating bar. Both show الرئيسية, المواعيد, كاشير and المزيد in reading order. More lists available secondary destinations, starting with Settings. Fill the entire selected item with champagne gold and use a dark Lucide icon and bold dark label. Use light icons and labels on black for the other destinations. Allow labels to grow and reflow. See the [navigation plan](../plans/phase-1-navigation-readability.md).
 - Android follows for the same feature. Use touch-first controls, full-screen forms, detail routes, appropriate bottom sheets and predictable back navigation. Support camera and sharing where relevant.
 - A narrow desktop window must remain usable with a keyboard. A wide tablet still needs touch targets. Keep the same actions, validations and state across presentations.

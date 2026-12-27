@@ -1,5 +1,19 @@
 # Current task
 
+**Active phase · Phase 2 · Design system (planning complete, awaiting implementation plan approval)** — Lean Phase 2 scope is confirmed in [DESIGN_SYSTEM.md](../design/DESIGN_SYSTEM.md) and [COMPONENT_CATALOG.md](../design/COMPONENT_CATALOG.md):
+- Typed `BrandConfig` feeding `AppTheme` (Five Star default + sample second brand toggle in playground only)
+- Local per-device display density (`Compact 44 / Comfortable 56 / Spacious 68` logical px; scoped per employee on that device in Phase 3)
+- Core controls: `AppButton`, `AppIconButton`, `AppTextField`, `AppPhoneField` (leading zeroes intact), `AppMoneyField` (integer piasters), `AppQuantityField`, `AppConfirmDialog`, `AppBottomSheet` / `AppSidePanel`, status badges, and empty / error / retry views
+- Baseline keyboard behavior (Tab/Shift+Tab, gold focus ring, Escape on overlays, Enter on safe forms)
+- Separate dev-only `/playground` route guarded by `kDebugMode` with a link inside Settings (hidden in release builds)
+- Breakpoints: keep `720` logical px for sidebar-to-floating-bar switch; `<600` / `600–839` / `840–1199` / `>=1200` for content/grid columns
+
+Deferred from Phase 2: `AppDataTable`, attachment capture/preview, offline banner/sync UI, and global desktop hotkeys. Next step is presenting and approving the Phase 2 implementation plan in chat before editing code or adding dependencies.
+
+---
+
+## Previous handoff · Phase 1 (awaiting owner verification)
+
 **Approved in chat · Windows review pending** — The shared [compact header](../features/UX-02-interface.md), [appointment date selection](../features/DAY-01-today.md), [scrolling chips](../features/HOME-01-product-grid.md) and [motion and loading](../design/DESIGN_SYSTEM.md#motion-and-loading) are implemented. The compact preview label stays hidden. Static analysis passed. The owner runs `flutter test test/widget_test.dart` and reviews Windows first.
 
 **Review checks** — Resize through 720 down to 320 and 380 logical pixels. In both languages check the raised compact logo on the left, the branch name alone on Home, page title and nested Back on the right, inline Home search, centered appointment date controls and the Cashier button above the cart. Verify large text, drafts and the wide sidebar banner after resize. Drag to the last chip in Home and Cashier, apply and clear filters, then test rapid changes with reduced motion. Tap the appointment date, cancel, choose a populated and an empty day, move to each date limit and check collapsed groups. Verify real loading with the delayed widget fixture. Ready demo records display immediately. Android touch, keyboard, Back, rotation and safe areas follow owner confirmation on Windows.

@@ -1,6 +1,8 @@
 # MIG-01 · AppSheet
 
-**Discussion draft.** Revisit this feature with the owner before coding. Implementation requires an approved [plan](../templates/PLAN.md).
+**Discussion draft (deferred to Phase 9).** Revisit this feature with the owner before coding. Implementation requires an approved [plan](../templates/PLAN.md).
+
+> **Owner direction (December 2026):** Keep AppSheet mapping for later. Design the new system cleanly around the target schema; the existing AppSheet data will be refined to fit the new schema during migration. Until then, treat AppSheet fields strictly as a reference for what business data the store needs.
 
 The store can move its AppSheet records without inventing historical facts or recharging customers.
 

@@ -39,7 +39,7 @@ Both platforms are in scope for every planned workflow unless a device capabilit
 | ID | Scope | Planned capabilities |
 | --- | --- | --- |
 | INV-01 | [Catalog](../features/INV-01-catalog.md) | Categories, brands, colors, sizes, variants, codes, photos, purchase, wholesale, sale and rental prices. Suits, shoes, shirts, ties, belts and other accessories. |
-| INV-02 | [Stock](../features/INV-02-stock.md) | Branch-level sale quantities, receipts, movements, adjustments, low-stock alerts and separation from individually tracked rental pieces. |
+| INV-02 | [Stock](../features/INV-02-stock.md) | Branch-level physical unit tracking where every unit (sale, rental and accessories) has its own unique barcode-format code, plus receipts, movements, adjustments, derived variant counts and low-stock alerts. |
 | INV-03 | [Rental assets](../features/INV-03-rental-assets.md) | Unique code, location, holder, condition, due date, next availability, cleaning, alterations, rental count, history and revenue per piece. |
 | INV-04 | [Selection and scanning](../features/INV-04-selection-and-scanning.md) | Search and select products and pieces. The Cashier picker supports multiple categories and sizes. Android camera barcode and QR lookup with code, photo and prices. |
 | POS-01 | [كاشير · Checkout](../features/POS-01-checkout.md) | Dedicated search and selection screen from كاشير, sale and rental cart, quantities, authorized discounts, partial payments, amounts outstanding and stock movement. |

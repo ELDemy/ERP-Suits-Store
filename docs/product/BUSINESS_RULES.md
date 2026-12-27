@@ -5,7 +5,7 @@ These constraints apply across features. A proposed implementation detail remain
 ## Agreed constraints
 
 - Keep one organization's users, local records, files, identifiers, reports and queued writes isolated from other organizations. Each employee belongs to **one organization only** (no multi-org employees). When adding an employee, the admin assigns a branch and an employee type (role) whose permissions apply automatically. Check branch access and action permissions independently.
-- Treat product, variant and individual physical unit as distinct concepts. **Every physical unit (sale, rental and accessories)** gets its own unique barcode-format code (unique per organization, `UNIQUE (org_id, barcode)`). Staff can scan, enter manually, or use auto-generated codes formatted `{CATEGORY_PREFIX}-{DD}-{SEQ}` using the org-wide `device_num` (e.g., `SUIT-02-0042`, `TIE-02-0105`) so offline devices never collide. The catalog displays one card per variant showing the available quantity; selecting it displays the available unit codes to pick from. Products are **sellable by default** and carry an `is_rentable` flag (with rental price when enabled) so rentable pieces can be either rented or sold; products are archived instead of hard-deleted.
+- Treat product, variant and individual physical unit as distinct concepts. **Every physical unit (sale, rental and accessories)** gets its own unique barcode-format code (checked for uniqueness per organization during entry; indexed without dropping offline-synced duplicates). Staff can scan, enter manually, or use auto-generated codes formatted `{CAT}-{VARIANT}-{BRANCH}{DEVICE}-{SEQ}` with **unpadded** branch number and org-wide `device_num` concatenated directly without a separator (e.g., branch `1` + device `2` → `12`, branch `11` + device `10` → `1110`). Barcodes are completely separate from invoice numbers (`{BB}{DDD}{SSSSSS}`). If an ultra-rare ambiguous concatenation ever collides on sync, keep both records and flag a duplicate-barcode conflict for staff review. The catalog displays one card per variant showing the available quantity; selecting it displays the available unit codes to pick from. Products are **sellable by default** and carry an `is_rentable` flag (with rental price when enabled) so rentable pieces can be either rented or sold; products are archived instead of hard-deleted.
 - Bookings and sales are separate with separate invoices and **no mixed lines** (each order is strictly one immutable type: `'sale'`, `'rental'`, or `'service'` for walk-in customer tailoring/laundry). A rental booking/invoice cannot be converted into a sale invoice — if a customer buys an item, create a new sale invoice.
 - Offline digital invoice numbers use a **compact fixed-width numeric string** `{BB}{DDD}{SSSSSS}` (2-digit branch + **3-digit** org-wide device number + 6-digit per-device sequence, e.g. `01002000142`), stored as text to preserve leading zeroes (`UNIQUE (org_id, invoice_number)`). A remote `devices` table assigns a new sequential **org-wide** `device_num` (independent of branch) on each initial online provisioning so any device can sign in to any authorized account/branch without collisions (reinstalls get a new number).
 - Interbranch inventory transfers are **not needed** (excluded from scope).
@@ -31,13 +31,13 @@ These constraints apply across features. A proposed implementation detail remain
 
 | Before working on | Ask about |
 | --- | --- |
-| Organizations and access | Hosting model, role overrides, cross-branch visibility, shared PCs, first login, offline session expiry, revocation and account switching with unsent work |
+| Organizations and access | Hosting model, cross-branch visibility, shared PCs, first login, offline session expiry, revocation and account switching with unsent work |
 | Customers and imports | Duplicate customers, shared phone numbers, required fields, photo retention, legacy flags, missing dates and balances |
-| Scheduling | Opening hours, date-only sorting, time zone, same-day turnaround, cleaning buffer, date overlap boundaries, late returns, rescheduling and cancellation |
-| Stock | Negative stock, transfer authorization, bundles, mixed sale and rental carts, whether a rental piece can later be sold |
-| Handover | Required checklist, partial delivery or return, missing or damaged pieces, deposit deductions, outstanding balance on closure |
-| Finance | Branch invoice numbering offline, discounts, tax, rounding, reversals, allocation, shift cutoff, discrepancies, offline closing and reconciliation |
-| Synchronization | Conflicting updates, who resolves exceptions, failed files, recovery after device loss and audit of manual resolutions |
+| Scheduling | Opening hours, date-only sorting, time zone, same-day turnaround, late returns, rescheduling and cancellation |
+| Stock | Negative stock, bundles |
+| Handover | Required checklist, outstanding balance on closure |
+| Finance | Rounding, reversals, allocation, shift cutoff, discrepancies, offline closing and reconciliation |
+| Synchronization | Who resolves exceptions, failed files, recovery after device loss and audit of manual resolutions |
 | Reporting and operation | Profit and commission formulas, due-date alerts, reporting period, recovery objectives, backup frequency and export formats |
 
 Only raise questions relevant to the current task. Record the owner's answers in the feature brief. Update this document where a decision affects multiple features.
