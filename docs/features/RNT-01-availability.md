@@ -22,7 +22,7 @@ Other briefs referencing this feature include [BKG-01 Booking entry](BKG-01-book
 
 - A branch will most probably use one device, two at most. Staff are instructed not to book the same item from two devices, but the system must still handle it.
 - The **exact physical piece is assigned at booking/purchase time** (superseding the earlier "assign later" note), so availability and conflict checks run directly at the **piece level (`piece_id`)** from entry.
-- Post-return washing defaults to return date + 1 day (send) and wash date + 1 day (return from wash). **`blocked_to` runs through the return-from-wash date** (so default is return date + 2 days, updating automatically if staff edit the wash dates).
+- Post-return washing defaults to return date + 1 day (send) and wash date + 1 day (return from wash). **`blocked_from`** starts at the earliest of `tailor_send_date`, `pre_wash_send_date`, and `handover_date`. **`blocked_to`** runs through the return-from-wash date (default: return date + 2 days, updating automatically when dates change or using actual return/wash dates once known). Overdue unreturned rentals are treated as blocked through at least `today + 2 days` at query time; damaged units use `status = 'damaged_out_of_service'`; cancelled lines are excluded.
 - If two offline devices book the same physical piece for overlapping dates, **keep both bookings and flag a conflict**. No "last one wins" for bookings and no server database constraint rejecting overlaps.
 - Revisit during implementation: returned-late bookings vs upcoming `booked` lines, and same-day turnaround (`<=` vs `<`).
 

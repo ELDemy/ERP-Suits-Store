@@ -25,6 +25,8 @@ Other briefs referencing this feature include [ACC-02 Employees and permissions]
 - Bookings and sales are **separate** with **separate invoices** and **no mixed lines** (each order is strictly one type).
 - Sale orders optionally support the same **line-level** steps as rentals (piece selection, measurements/tailoring dates, fitting, optional washing, occasion/delivery) **except the customer return date** (and post-return washing).
 - Physical pieces are assigned at purchase/booking time.
+- **Discounts:** order-level discount only in v1 (fixed amount or percentage), storing `discount_type`, `discount_value`, exact `discount_amount`, and optional reason/note. Controlled by `can_discount` and optional `max_discount_percent` per role.
+- **Cancellations & refunds:** soft-cancel (`status = 'cancelled'`, `cancelled_at`, `cancelled_by`, required `cancel_reason`), preserving original invoice and payment rows untouched. Record any money returned as a separate `refund` payment row; release reserved rental dates or return sold units to `available`. Allowed offline with `can_cancel_order` / `can_refund` permission.
 
 ## Questions for the implementation discussion
 

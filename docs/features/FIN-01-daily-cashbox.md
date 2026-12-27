@@ -18,9 +18,15 @@ Own cash sessions, counts and closing. [PAY-01 Payments](PAY-01-payments.md) sup
 
 Other briefs referencing this feature include [SYS-02 Branches](SYS-02-branches.md), [PAY-01 Payments](PAY-01-payments.md), [FIN-02 Financial controls](FIN-02-financial-controls.md), [HR-01 Payroll](HR-01-payroll.md).
 
+## Confirmed decisions (December 2026)
+
+- **One cashbox session per employee per shift** (each cashier has their own drawer/accountability within their branch).
+- **Closing a cashbox session is allowed offline.**
+- **Closing differences:** approved by `can_approve_cash_difference` (default: Owner & Branch Manager), recording `resolved_by`, `resolved_at`, and `resolution_note`.
+
 ## Questions for the implementation discussion
 
-Is a session per branch, register or employee? Can it close offline? Who approves differences or later corrections?
+Who approves later historical corrections (outside closing differences)?
 
 ## Example to validate with the owner
 

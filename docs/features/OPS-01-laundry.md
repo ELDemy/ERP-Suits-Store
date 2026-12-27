@@ -23,6 +23,7 @@ Other briefs referencing this feature include [RNT-02 Preparation](RNT-02-prepar
 ## Confirmed decisions (December 2026)
 
 - No supplier accounts for washing/laundry (sent/received workflow with dates).
+- **Standalone jobs allowed:** `order_line_id`, `physical_unit_id`, and `customer_id` are all nullable so laundry jobs can be (a) tied to an order line, (b) standalone for a **store-owned unit** sent for cleaning (job-only), or (c) standalone for a **customer's own garment** billed via a `service` order (`orders.order_type = 'service'`) and normal `payments` rows.
 
 ## Questions for the implementation discussion
 

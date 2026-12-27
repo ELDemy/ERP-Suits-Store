@@ -18,9 +18,13 @@ Own customer identity and consent. [BKG-01 Booking entry](BKG-01-booking-entry.m
 
 Other briefs referencing this feature include [CRM-02 Customer accounts](CRM-02-customer-accounts.md), [BKG-01 Booking entry](BKG-01-booking-entry.md), [OPS-02 Tailoring](OPS-02-tailoring.md), [MSG-01 WhatsApp](MSG-01-whatsapp.md), [MIG-01 AppSheet](MIG-01-appsheet.md).
 
+## Confirmed decisions (December 2026)
+
+- **Required fields & phone uniqueness:** require **name** and **primary phone** (stored as text to preserve leading zeroes). **No hard `UNIQUE` constraint** on phone number — warn staff on matching numbers so they can pick an existing customer or create a separate profile (e.g., family members sharing a phone).
+
 ## Questions for the implementation discussion
 
-Can customers share numbers? Which documents are required and who may view, change or merge profiles?
+Which documents are required and who may view, change or merge profiles?
 
 ## Example to validate with the owner
 

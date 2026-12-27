@@ -20,11 +20,13 @@ Other briefs referencing this feature include [RNT-01 Availability](RNT-01-avail
 
 ## Confirmed decisions (December 2026)
 
-- Both rental and sale units share the unique barcode-format unit coding model (manual entry, scan, or auto-generate), while rental-specific history, condition, cleaning, and revenue per piece stay tracked on rental pieces.
+- Both rental and sale units (including accessories) share the unique barcode-format unit coding model (manual entry, scan, or auto-generate), while rental-specific history, condition, cleaning, and revenue per piece stay tracked on rental pieces.
+- Products are **sellable by default** and optionally marked `is_rentable` with a rental price. A **rental booking/invoice cannot be converted to a sale invoice** — buying an item requires creating a new sale invoice.
+- **No hard deletes:** business records and physical units use explicit status (`available`, `sold`, `retired`, `lost`, `damaged_out_of_service`) plus `archived_at` soft-archive so `sync_seq` always propagates removals and past history stays intact.
 
 ## Questions for the implementation discussion
 
-How are codes assigned, lost pieces retired and bundled revenue allocated? Can a rental piece become sale stock?
+How are codes assigned, lost pieces retired and bundled revenue allocated?
 
 ## Example to validate with the owner
 

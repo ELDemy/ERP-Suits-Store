@@ -23,6 +23,7 @@ Other briefs referencing this feature include [CRM-01 Customers](CRM-01-customer
 ## Confirmed decisions (December 2026)
 
 - No supplier accounts for tailoring (sent/received workflow with dates).
+- **Standalone jobs allowed:** `order_line_id`, `physical_unit_id`, and `customer_id` are all nullable so tailoring jobs can be (a) tied to an order line, (b) standalone for a **store-owned unit** sent for repair/alteration (job-only, no customer payment), or (c) standalone for a **customer's own garment** billed via a `service` order (`orders.order_type = 'service'`) and normal `payments` rows (no duplicate `paid_amount` column on `tailoring_jobs`).
 
 ## Questions for the implementation discussion
 

@@ -21,13 +21,17 @@ Other briefs referencing this feature include [ACC-01 Authentication](ACC-01-aut
 ## Confirmed decisions (December 2026)
 
 - **Transactional server sync:** Apply sync actions/batches through PostgreSQL RPC functions (`supabase.rpc(...)`) so server writes run inside a single ACID transaction (all-or-nothing rollback on error).
-- **Overlapping offline bookings:** Keep both bookings and flag a conflict (no "last one wins" for bookings; no server constraint blocking overlapping rentals).
-- **Versioning vs conflict resolution:** Store both device timestamps (`edited_at` / `created_at` / `deleted_at`, to resolve master-data conflicts by latest edit time) and a **monotonic org-wide sync counter (`sync_seq`)** backed by a locked counter row inside the saving transaction (not a Postgres `SEQUENCE`) to pull new or updated remote rows reliably.
-- **Ordered upload:** Upload outbox entries in order and cancel/stop the sync batch on failure, showing a clear localized error message explaining the exact problem.
+- **Overlapping offline bookings and double sales:** Keep both orders and flag a conflict for staff review (no "last one wins" for orders and no server constraint rejecting overlapping rentals or double-sold units, including rent-vs-sale collisions on the same rentable unit).
+- **Versioning vs conflict resolution:** Store both device timestamps (`edited_at` / `created_at` / `deleted_at`) and a **monotonic org-wide sync counter (`sync_seq`)** backed by a locked counter row inside the saving transaction (not a Postgres `SEQUENCE`). Concurrent edits resolve strictly by **last edit wins using client device `edited_at`** (no server time cap, no changed-field detection). Save the last synced `sync_seq` cursor **at the end** of the sync process.
+- **Scoped pull:** Non-owner devices pull customers and the current branch's data only (shared reference rules still being finalized). Devices logged in as owner pull all branches. Use **one single `last_pulled_seq` cursor** (no per-branch cursors for now; reset to `0` if scope widens, optimize later if needed).
+- **Dependency-scoped failure holding:** A failed outbox operation holds back **only the operations that depend on it** (replaces "stop the whole batch") and shows a clear localized error explaining the exact problem.
+- **Acting employee attribution:** Every record stores the employee who **performed** the operation (not whichever session uploaded it). Employee IDs are device-generated GUIDs whether created online or offline.
+- **Attachments / photos queue:** Compress photos on capture, save them in app-owned local storage with an `attachments` metadata row, sync DB records **first**, and upload binary files in a **separate retryable queue** to Supabase Storage (retaining local copies until upload succeeds, with optional cache trimming later).
+- **Conflict resolution permission:** controlled by `can_resolve_conflicts` (default: Owner & Branch Manager). Cashiers see the conflict warning and can add notes; authorized staff close it with `resolved_by`, `resolved_at`, and `resolution_note`.
 
 ## Questions for the implementation discussion
 
-What should trigger retries? How should actions from a disabled account or removed permission be handled on sync (deferred)? What happens if one photo fails?
+What should trigger retries? How should actions from a disabled account or removed permission be handled on sync (deferred)?
 
 ## Example to validate with the owner
 

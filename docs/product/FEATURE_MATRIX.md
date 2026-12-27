@@ -71,7 +71,7 @@ Both platforms are in scope for every planned workflow unless a device capabilit
 
 | Status | Related IDs | Decision needed |
 | --- | --- | --- |
-| Confirm | INV-02, INV-04 | Interbranch transfer workflow, Windows scanner hardware and exact product picker. |
+| Confirm | INV-04 | Windows scanner hardware and exact product picker. (Interbranch transfers excluded.) |
 | Confirm | POS-01, POS-02, SUP-01 | Sale returns and refunds, purchase returns, receipt printer and paper formats. Rental returns and deposit refunds are already planned. |
 | Confirm | HR-01, REP-02 | Bonuses, payroll advances, stock valuation method and which reports export to PDF or spreadsheets. |
 | Confirm | UX-02, SYS-01 | Exact shortcuts, resizable split panels, per-organization invoice designer, shared installation versus branded builds and deployment model. |

@@ -18,11 +18,15 @@ Own the organization boundary and brand configuration. [SYS-02 Branches](SYS-02-
 
 Other briefs referencing this feature include [UX-02 Interface](UX-02-interface.md), [SYS-03 Settings](SYS-03-settings.md).
 
+## Confirmed decisions (December 2026)
+
+- **No multi-org employees:** each employee belongs to a single organization only.
+
 ## Questions for the implementation discussion
 
 Keep current application identifiers during development. Decide the commercial product name and installed identity before distribution. Keep organization branding configurable.
 
-Who provisions new businesses? Can an employee belong to several, and what happens to pending work on a switch?
+Who provisions new businesses? What happens to pending work on a sign-out or account switch?
 
 ## Example to validate with the owner
 

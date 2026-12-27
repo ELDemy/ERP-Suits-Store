@@ -21,6 +21,7 @@ Other briefs referencing this feature include [UX-01 Languages](UX-01-languages.
 ## Confirmed decisions (December 2026)
 
 - Bookings and sales have **separate invoices** with **no mixed lines**.
+- Offline digital invoice numbers use a **compact fixed-width numeric string** `{BB}{DDD}{SSSSSS}` (2-digit branch + **3-digit** org-wide device number + 6-digit per-device sequence, e.g. `01002000142`). Store as text to preserve leading zeroes, with a UUID as the real primary key and `UNIQUE (org_id, invoice_number)`. A remote `devices` table assigns a new sequential org-wide `device_num` (independent of branch) on each initial online device provisioning so any authorized account/branch can sign in on the device without collisions (reinstalls/wipes get a new number).
 
 ## Questions for the implementation discussion
 

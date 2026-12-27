@@ -20,13 +20,16 @@ Other briefs referencing this feature include [SYS-01 Organizations](SYS-01-orga
 
 ## Confirmed decisions (December 2026)
 
-- A cashier **can** be allowed to give discounts, refund, and cancel orders. The owner controls this access.
+- A cashier **can** be allowed to give discounts (with optional `max_discount_percent` per role), refund, and cancel orders. The owner controls this access.
+- When adding a new employee, the admin selects the employee's **branch** and **employee type (role)**, and that type automatically includes its default permissions.
+- **v1 permission model:** Role-only UI (editable roles cover standard cases cleanly), with an optional `employee_permission_overrides` table kept ready in the schema for future per-user overrides without schema rework.
+- **Explicit operational permissions include:** `can_discount` (with optional `max_discount_percent`), `can_refund`, `can_cancel_order`, `can_resolve_conflicts`, and `can_approve_cash_difference` (last two default to Owner & Branch Manager).
 - Roles must be editable while offline.
 - Open/deferred: what happens on sync to actions taken by a disabled account or removed permission while offline.
 
 ## Questions for the implementation discussion
 
-How do per-employee exceptions interact with role defaults? Who can edit their own access or deactivate another manager? What else must a cashier not do?
+Who can edit their own access or deactivate another manager? What else must a cashier not do?
 
 ## Example to validate with the owner
 

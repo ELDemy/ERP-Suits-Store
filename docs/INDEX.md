@@ -13,6 +13,7 @@ Start at [AGENTS.md](../AGENTS.md) for contributor rules and [current task](plan
 | How does the store work today? | [Booking workflow and AppSheet field map](product/BOOKING_WORKFLOW.md) |
 | Which rules must every screen preserve? | [Business rules and unresolved policies](product/BUSINESS_RULES.md) |
 | How do features, Cubits and dependencies fit together? | [Architecture](architecture/ARCHITECTURE.md) |
+| What is the proposed database schema? | [Core database schema (review draft)](architecture/DATABASE_SCHEMA.md) |
 | What happens without internet? | [Offline operation and synchronization](architecture/OFFLINE_SYNC.md) |
 | What should screens look like? | [Design system and display density](design/DESIGN_SYSTEM.md) |
 | Which controls and layouts should we reuse? | [Component catalog](design/COMPONENT_CATALOG.md) |

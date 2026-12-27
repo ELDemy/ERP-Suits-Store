@@ -18,6 +18,10 @@ Own branch records and current selection. [ACC-02 Employees and permissions](ACC
 
 Other briefs referencing this feature include [SYS-01 Organizations](SYS-01-organizations.md), [SYS-03 Settings](SYS-03-settings.md), [REP-01 Dashboard](REP-01-dashboard.md).
 
+## Confirmed decisions (December 2026)
+
+- **Device IDs are independent of branches:** each device receives a single sequential `device_num` unique across the **organization** (not per branch) and keeps that number permanently on that device. Any authorized employee/branch can log in on that device (e.g., an owner's phone moving between branches) without colliding invoice numbers.
+
 ## Questions for the implementation discussion
 
 Can staff change branches during an open shift or unsaved booking? What happens to a closed branch’s history?
