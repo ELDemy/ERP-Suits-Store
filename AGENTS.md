@@ -1,6 +1,6 @@
 # Agent rules for Five Star ERP
 
-These instructions apply throughout the repository. The project is an offline-first, multi-organization Flutter ERP for Windows and Android. Five Star is the first customer.
+These instructions apply throughout the repository. The project is an offline-first, multi-organization Flutter ERP for Windows, Android and Linux. Five Star is the first customer.
 
 ## Non-negotiable working agreement
 

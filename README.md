@@ -1,8 +1,8 @@
 # Five Star ERP
 
-Five Star is the first client of a commercial Flutter ERP for suit sales, rentals and store operations. The target is an offline-first Windows and Android application with isolated organizations, Arabic-first and English interfaces, and Western digits in both languages.
+Five Star is the first client of a commercial Flutter ERP for suit sales, rentals and store operations. The target is an offline-first Windows, Android and Linux application with isolated organizations, Arabic-first and English interfaces, and Western digits in both languages.
 
-**Current state** — Phase 1 provides an Arabic-first Flutter preview with a fictional product catalog, appointments and Cashier selection. Run it with `flutter run -d windows` or use an Android device listed by `flutter devices`. The [Phase 1 plan](docs/plans/phase-1-foundation.md) describes the preview scope.
+**Current state** — Phase 1 provides an Arabic-first Flutter preview with a fictional product catalog, appointments and Cashier selection. Run it with `flutter run -d windows`, `flutter run -d linux` or an Android device listed by `flutter devices`. The [Phase 1 plan](docs/plans/phase-1-foundation.md) describes the preview scope.
 
 ## Start here
 

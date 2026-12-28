@@ -21,6 +21,28 @@ flutter run -d windows
 
 For Android, start the emulator or connect a device and substitute the ID listed by `flutter devices` in `flutter run -d <device-id>`. Run only the commands appropriate to the approved task. Review any changes to the lockfile and generated registrants.
 
+## Linux workstation / VM
+
+Linux desktop is also supported and is the platform the owner tests on this Linux VM. You do not need the Android SDK or JDK on this machine if you are only running and testing the Linux target.
+
+Required packages and SDKs (Ubuntu/Debian):
+
+- **Flutter SDK** (`stable`, compatible with 3.50.4 / Dart `^3.14.4` per [pubspec.yaml](../../pubspec.yaml))
+- **System build dependencies**: `curl`, `git`, `unzip`, `xz-utils`, `zip`, `libglu1-mesa`, `clang`, `cmake`, `ninja-build`, `pkg-config`, `libgtk-3-dev`, `libstdc++-12-dev` (or current GCC C++ standard library dev package), and `liblzma-dev`
+- **Display session** to launch the GUI app (X11/Wayland, X11 forwarding, VNC or `xvfb-run` on headless VMs)
+
+Typical owner commands on Linux:
+
+```bash
+flutter --version
+flutter doctor -v
+flutter pub get
+flutter gen-l10n
+flutter analyze
+flutter test
+flutter run -d linux
+```
+
 ## Data and credentials
 
 - The Phase 1 preview starts offline with bundled fictional data. Debug and profile runs enable the demo by default. Pass `--dart-define=FIVE_STAR_DEMO=false` to open the branded landing. Release builds use the branded landing.

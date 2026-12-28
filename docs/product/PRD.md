@@ -4,7 +4,7 @@
 
 Build an offline-first commercial ERP for businesses selling and renting suits and accessories. Five Star is the first client. The product must keep the quick booking workflow staff already know while supporting item-level availability, payments, branch operations and financial review.
 
-Complete ERP targets Windows and Android. Arabic is the initial interface language, with English available from launch. Both use Western digits `0123456789`. Other generated Flutter platform folders do not imply release support.
+Complete ERP targets Windows, Android and Linux. Arabic is the initial interface language, with English available from launch. Both use Western digits `0123456789`. Other generated Flutter platform folders do not imply release support. Whether Linux ships with full device-integration parity or serves primarily for Linux desktop testing should be confirmed before feature-specific integrations.
 
 ## Outcomes
 
