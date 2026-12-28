@@ -1,14 +1,10 @@
 # Current task
 
-**Active phase · Phase 2 · Design system (planning complete, awaiting implementation plan approval)** — Lean Phase 2 scope is confirmed in [DESIGN_SYSTEM.md](../design/DESIGN_SYSTEM.md) and [COMPONENT_CATALOG.md](../design/COMPONENT_CATALOG.md):
-- Typed `BrandConfig` feeding `AppTheme` (Five Star default + sample second brand toggle in playground only)
-- Local per-device display density (`Compact 44 / Comfortable 56 / Spacious 68` logical px; scoped per employee on that device in Phase 3)
-- Core controls: `AppButton`, `AppIconButton`, `AppTextField`, `AppPhoneField` (leading zeroes intact), `AppMoneyField` (integer piasters), `AppQuantityField`, `AppConfirmDialog`, `AppBottomSheet` / `AppSidePanel`, status badges, and empty / error / retry views
-- Baseline keyboard behavior (Tab/Shift+Tab, gold focus ring, Escape on overlays, Enter on safe forms)
-- Separate dev-only `/playground` route guarded by `kDebugMode` with a link inside Settings (hidden in release builds)
-- Breakpoints: keep `720` logical px for sidebar-to-floating-bar switch; `<600` / `600–839` / `840–1199` / `>=1200` for content/grid columns
+**Active direction · Database & business logic · Slice 1 in progress (Phase 2 UI postponed)** — Owner postponed UI/design-system work and approved Slice 1 (local Drift database + pure Dart core rules) based on [DATABASE_SCHEMA.md](../architecture/DATABASE_SCHEMA.md), [DATABASE_TABLES_REFERENCE.md](../architecture/DATABASE_TABLES_REFERENCE.md), [OFFLINE_SYNC.md](../architecture/OFFLINE_SYNC.md), and [BUSINESS_RULES.md](../product/BUSINESS_RULES.md).
 
-Deferred from Phase 2: `AppDataTable`, attachment capture/preview, offline banner/sync UI, and global desktop hotkeys. Next step is presenting and approving the Phase 2 implementation plan in chat before editing code or adding dependencies.
+- Confirmed: no same-day rental turnaround (`<=` inclusive overlap); separate `refund` kind with `amount > 0` for customer refunds; `is_reversal` + `reverses_payment_id` with `amount > 0` for data-entry mistakes; dynamic handover warning (no stored column on `order_lines`); local Drift first; Slice 1 dependencies approved (`drift`, `sqlite3_flutter_libs`, `path_provider`, `path`, `uuid`, `drift_dev`, `build_runner`).
+- Open note for Slice 3 (Supabase): confirm whether `physical_units.barcode` stays a non-unique index with conflict flagging or moves to padded/separated auto-barcodes.
+- **Postponed · Phase 2 · Design system** — Lean scope remains confirmed in [DESIGN_SYSTEM.md](../design/DESIGN_SYSTEM.md) and [COMPONENT_CATALOG.md](../design/COMPONENT_CATALOG.md) for when UI work resumes. No Phase 2 code or packages have been added.
 
 ---
 

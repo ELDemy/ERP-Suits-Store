@@ -2,6 +2,7 @@
 
 > **Status:** Updated schema draft (**v2**) incorporating all confirmed owner decisions and accepted review fixes — **not approved for migrations or code yet.**
 > This file is **100% self-contained** — copy and paste it directly into another AI for review or implementation planning.
+> For the full column-by-column guide and rationale for all 28 tables, see [DATABASE_TABLES_REFERENCE.md](DATABASE_TABLES_REFERENCE.md).
 
 ---
 
@@ -59,6 +60,7 @@
     - **Query-time overdue rule (not stored statically):** unreturned overdue rentals (`stage = 'handed_over'`, `return_done_at IS NULL`, `today > return_due_date`) are treated as blocked through at least `today + 2 days`.
     - **Damaged / missing piece:** `physical_units.status = 'damaged_out_of_service'` blocks all future dates until repaired.
     - **Cancelled lines** are excluded from overlap checks.
+    - **No same-day rental turnaround:** Overlap check is inclusive (`<=`) — a new rental cannot start on the same date a previous rental's `blocked_to` ends.
 20. **Offline conflicts — keep both, flag for review:** Reject known overlaps locally during booking entry. On sync, if two offline devices double-book, double-sell, or rent-and-sell the same unit concurrently, **keep both orders** (no server exclusion/unique constraint blocking inserts) and record one `unit_conflicts` row per pair of lines (`order_line_a_id < order_line_b_id`), closed when overlap disappears or resolved via `can_resolve_conflicts`.
 21. **Partial rental returns & damage deductions:** Staff confirm each piece's state (`ok` / `missing` / `damaged`) with optional notes, enter `damage_fee` (can be more than or less than the deposit), and settle deposit deduction/refund/extra payment.
 22. **Tailoring & laundry (no supplier accounts):** `order_line_id`, `physical_unit_id`, and `customer_id` are all nullable (supports order-linked, standalone store-owned unit maintenance with no customer payment, and walk-in customer garments billed via `'service'` orders).
@@ -239,8 +241,13 @@ deposit_held = SUM(deposit_in - damage_deduction - deposit_refund)   [per line]
 ---
 
 ## 9. Remaining Small Open Items
-- Offline actions by a disabled employee or revoked role (deferred by owner).
-- Offline-created employee signing in on a second device (requires syncing + online Supabase Auth provisioning).
-- Exact handover-warning flag if a synced handover later breaks payment rules (flag for manager review, never reject).
-- Same-day rental turnaround boundary (`<=` vs `<` between `blocked_to` and next `blocked_from`).
-- Exact `reverses_payment_id` reversal sign convention in RPC validation.
+- Offline actions by a disabled employee or revoked role (deferred to Slice 3/4).
+- Offline-created employee signing in on a second device (deferred to Slice 3/4; requires syncing + online Supabase Auth provisioning).
+- Confirm whether `physical_units.barcode` should stay a non-unique index with conflict flagging (handles offline manual entry & unpadded concatenation) or switch to padded/separated auto-barcodes.
+
+### Confirmed in Slice 1 kickoff
+- **Same-day rental turnaround disabled:** Inclusive overlap check (`A.blocked_from <= B.blocked_to AND B.blocked_from <= A.blocked_to`).
+- **Customer refunds:** Separate `refund` kind keeping `amount > 0` for simpler calculations.
+- **Data-entry mistake reversals:** Keep `amount > 0` with `is_reversal = true` and `reverses_payment_id` pointing to the mistaken row (same `kind`, negated in formulas so customer `'refund'` reports stay clean).
+- **Synced handover warning:** Derive dynamically (`stage IN ('handed_over', 'returned', 'closed') AND (order.balance > 0 OR line.deposit_held < line.security_deposit)`); no stored column on `order_lines`.
+- **Implementation order:** Start with local Drift database + pure Dart core rules (Slice 1) before Supabase SQL migrations. Dependencies approved (`drift`, `sqlite3_flutter_libs`, `path_provider`, `path`, `uuid`, `drift_dev`, `build_runner`).

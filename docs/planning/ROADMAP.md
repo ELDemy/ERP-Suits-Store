@@ -6,8 +6,8 @@ The [feature matrix](../product/FEATURE_MATRIX.md) owns scope. These phases orga
 | --- | --- | --- |
 | 0 | Requirements and project rules | Reconcile known workflows. Confirm each upcoming slice with the owner. |
 | 1 | [App foundation](../plans/phase-1-foundation.md) | Startup, DI, routing, configuration, localization and tests. Review a fictional-data Windows shell with sidebar, top bar and product grid Home layout before Android. Start in Arabic each launch. |
-| 2 | **Design system (Active)** | Lean milestone: typed `BrandConfig`, local per-device display density (44/56/68), core controls (buttons, text/phone/money/quantity fields, dialogs, sheets/side panels, status badges, empty/error/retry), baseline keyboard focus, and `kDebugMode` `/playground` screen linked from Settings. Defer `AppDataTable`, attachments, sync UI and hotkeys to owning phases. Review Windows first, then Android. |
-| 3 | Organization, access and offline foundation | Sign in to an authorized branch. Demonstrate isolated local writes, retry, restart and sync with synthetic data before scaling to transactions. |
+| 2 | Design system *(Postponed)* | Lean scope preserved in [DESIGN_SYSTEM.md](../design/DESIGN_SYSTEM.md) and [COMPONENT_CATALOG.md](../design/COMPONENT_CATALOG.md). Postponed by owner to prioritize database and business logic first. |
+| 3 | **Database, business logic & offline foundation (Active)** | Local Drift schema (v2 draft), core domain rules (money, availability/conflicts, handover gate, ID/barcode/invoice formats, Arabic normalization), repositories, outbox foundation, and Supabase SQL migrations/RPCs. Review Windows first, then Android. |
 | 4 | Customers and inventory | Phone lookup, searchable and filterable Home grid, product and variant selection, and individually barcoded units. |
 | 5 | First booking workflow | Customer to booking, appointments, fitting, delivery and return. Demonstrate stage notes, invoice photo, basic collection, warnings and synchronization. |
 | 6 | Checkout and rental operations | Complete POS, digital invoices, reservations, scanning, deposits, inspection, laundry and tailoring schedules in Appointments, and reminders. |
