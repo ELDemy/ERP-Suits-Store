@@ -21,6 +21,7 @@ class PageContent extends StatelessWidget {
     required this.children,
     this.actions = const [],
     this.compactBack,
+    this.wideBack,
     this.scrollController,
     this.loading = false,
     this.loadingLayout = LoadingLayout.list,
@@ -30,6 +31,7 @@ class PageContent extends StatelessWidget {
   final List<Widget> actions;
   final List<Widget> children;
   final BackButton? compactBack;
+  final Widget? wideBack;
   final ScrollController? scrollController;
   final bool loading;
   final LoadingLayout loadingLayout;
@@ -64,7 +66,11 @@ class PageContent extends StatelessWidget {
                       ),
                     ),
                   ),
-                  ?compactBack,
+                  if (compactBack != null)
+                    Directionality(
+                      textDirection: Directionality.of(context),
+                      child: compactBack!,
+                    ),
                 ],
               ),
             ),
@@ -72,16 +78,21 @@ class PageContent extends StatelessWidget {
         Expanded(
           child: Container(
             margin: EdgeInsets.all(compact ? 8 : 12),
+            padding: EdgeInsets.symmetric(vertical: compact ? 12 : 16),
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.surface,
               borderRadius: panelRadius,
               boxShadow: const [AppColors.panelShadow],
             ),
             clipBehavior: Clip.antiAlias,
-            child: SelectionArea(
-              child: ListView(
-                controller: scrollController,
-                padding: EdgeInsets.all(compact ? 12 : 20),
+            child: ClipRect(
+              child: SelectionArea(
+                child: ListView(
+                  controller: scrollController,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: compact ? 12 : 20,
+                    vertical: 4,
+                  ),
                 children: [
                   if (!compact || actions.isNotEmpty) ...[
                     Wrap(
@@ -91,17 +102,31 @@ class PageContent extends StatelessWidget {
                       runSpacing: 10,
                       children: [
                         if (!compact)
-                          Text(
-                            title,
-                            style: Theme.of(context).textTheme.headlineMedium,
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (wideBack != null) ...[
+                                SelectionContainer.disabled(child: wideBack!),
+                                const SizedBox(width: 4),
+                              ],
+                              Flexible(
+                                child: Text(
+                                  title,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium,
+                                ),
+                              ),
+                            ],
                           ),
                         ...actions,
                       ],
                     ),
                     const SizedBox(height: 16),
                   ],
-                  if (loading) LoadingSkeleton(loadingLayout) else ...children,
-                ],
+                    if (loading) LoadingSkeleton(loadingLayout) else ...children,
+                  ],
+                ),
               ),
             ),
           ),

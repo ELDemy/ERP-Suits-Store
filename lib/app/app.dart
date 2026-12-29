@@ -5,9 +5,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import '../shared/design_system/app_theme.dart';
+import '../shared/design_system/brand_config.dart';
+import '../shared/design_system/density/cubit/display_density_cubit.dart';
+import '../shared/design_system/density/display_density.dart';
 import 'config/app_config.dart';
 import 'locale/cubit/locale_cubit.dart';
-import 'locale/cubit/locale_state.dart';
 import 'router/app_router.dart';
 
 class FiveStarApp extends StatefulWidget {
@@ -30,14 +32,14 @@ class _FiveStarAppState extends State<FiveStarApp> {
   }
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => widget.container<LocaleCubit>(),
-    child: BlocBuilder<LocaleCubit, LocaleState>(
-      builder: (context, state) {
-        final locale = switch (state) {
-          LocaleLoadedState(:final locale) => locale,
-        };
-        return ScreenUtilInit(
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => widget.container<LocaleCubit>()),
+      BlocProvider(create: (_) => widget.container<DisplayDensityCubit>()),
+    ],
+    child: BlocBuilder<LocaleCubit, Locale>(
+      builder: (context, locale) => BlocBuilder<DisplayDensityCubit, DisplayDensity>(
+        builder: (context, density) => ScreenUtilInit(
           designSize: const Size(1920, 1080),
           rebuildFactor: RebuildFactors.size,
           builder: (_, _) => MaterialApp.router(
@@ -49,11 +51,14 @@ class _FiveStarAppState extends State<FiveStarApp> {
             ],
             supportedLocales: AppLocalizations.supportedLocales,
             locale: locale,
-            theme: buildAppTheme(),
+            theme: buildAppTheme(
+              brand: BrandConfig.fiveStar,
+              density: density,
+            ),
             routerConfig: _router,
           ),
-        );
-      },
+        ),
+      ),
     ),
   );
 }

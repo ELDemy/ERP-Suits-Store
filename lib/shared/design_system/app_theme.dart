@@ -1,7 +1,10 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'brand_config.dart';
 import 'content_motion.dart';
+import 'density/display_density.dart';
+import 'theme_extensions.dart';
 
 abstract final class AppColors {
   static const ink = Color(0xff191919);
@@ -26,50 +29,58 @@ abstract final class AppColors {
 }
 
 const panelRadius = BorderRadius.all(Radius.circular(11));
+const dialogRadius = BorderRadius.all(Radius.circular(16));
+const sheetTopRadius = BorderRadius.vertical(top: Radius.circular(20));
 const compactWidth = 720.0;
 
-ThemeData buildAppTheme() {
-  final palette = ColorScheme.fromSeed(seedColor: AppColors.accent).copyWith(
-    primary: AppColors.ink,
+ThemeData buildAppTheme({
+  BrandConfig brand = BrandConfig.fiveStar,
+  DisplayDensity density = DisplayDensity.comfortable,
+}) {
+  final palette = ColorScheme.fromSeed(seedColor: brand.accent).copyWith(
+    primary: brand.ink,
     onPrimary: Colors.white,
-    secondary: AppColors.gold,
+    secondary: brand.gold,
     onSecondary: Colors.white,
-    surface: Colors.white,
-    onSurface: AppColors.ink,
-    outline: AppColors.controlBorder,
-    outlineVariant: AppColors.border,
+    error: brand.error,
+    onError: Colors.white,
+    surface: brand.surface,
+    onSurface: brand.ink,
+    outline: brand.controlBorder,
+    outlineVariant: brand.border,
   );
   final base = ThemeData(
     colorScheme: palette,
-    scaffoldBackgroundColor: AppColors.canvas,
+    scaffoldBackgroundColor: brand.canvas,
     fontFamily: 'IBMPlexSansArabic',
-    dividerColor: AppColors.border,
+    dividerColor: brand.border,
+    focusColor: brand.gold.withValues(alpha: 0.14),
   );
-
   OutlineInputBorder inputBorder(Color color, [double width = 1]) =>
       OutlineInputBorder(
         borderRadius: panelRadius,
         borderSide: BorderSide(color: color, width: width),
       );
-
   const buttonSize = Size(64, 48);
   const buttonShape = RoundedRectangleBorder(borderRadius: panelRadius);
   WidgetStateBorderSide controlSide(Color idleColor) =>
       WidgetStateBorderSide.resolveWith((states) {
         if (states.contains(WidgetState.disabled)) {
-          return const BorderSide(color: AppColors.border);
+          return BorderSide(color: brand.border);
         }
         if (states.contains(WidgetState.focused)) {
-          return const BorderSide(color: AppColors.gold, width: 2);
+          return BorderSide(color: brand.gold, width: 2);
         }
         return BorderSide(
-          color: states.contains(WidgetState.selected)
-              ? AppColors.gold
-              : idleColor,
+          color: states.contains(WidgetState.selected) ? brand.gold : idleColor,
         );
       });
 
   return base.copyWith(
+    extensions: [
+      AppSemanticColors.fromBrand(brand),
+      AppDensityTokens.forDensity(density),
+    ],
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
         TargetPlatform.windows: ScreenFadeTransitions(),
@@ -91,11 +102,15 @@ ThemeData buildAppTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white,
-      border: inputBorder(AppColors.border),
-      enabledBorder: inputBorder(AppColors.border),
-      disabledBorder: inputBorder(AppColors.border),
-      focusedBorder: inputBorder(AppColors.gold, 2),
+      fillColor: brand.surface,
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: density.fieldHorizontalPadding,
+        vertical: density.fieldVerticalPadding,
+      ),
+      border: inputBorder(brand.border),
+      enabledBorder: inputBorder(brand.border),
+      disabledBorder: inputBorder(brand.border),
+      focusedBorder: inputBorder(brand.gold, 2),
       errorBorder: inputBorder(palette.error),
       focusedErrorBorder: inputBorder(palette.error, 2),
     ),
@@ -109,35 +124,40 @@ ThemeData buildAppTheme() {
       style: OutlinedButton.styleFrom(
         minimumSize: buttonSize,
         shape: buttonShape,
-        side: controlSide(AppColors.controlBorder),
+        side: controlSide(brand.controlBorder),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.gold,
+        foregroundColor: brand.gold,
         shape: buttonShape,
       ),
     ),
     chipTheme: base.chipTheme.copyWith(
-      backgroundColor: Colors.white,
-      selectedColor: AppColors.alertBackground,
-      side: controlSide(AppColors.border),
+      backgroundColor: brand.surface,
+      selectedColor: brand.alertBackground,
+      side: controlSide(brand.border),
       shape: const StadiumBorder(),
     ),
-    cardTheme: const CardThemeData(
-      color: Colors.white,
+    cardTheme: CardThemeData(
+      color: brand.surface,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: panelRadius,
-        side: BorderSide(color: AppColors.border),
+        side: BorderSide(color: brand.border),
       ),
     ),
-    dialogTheme: const DialogThemeData(
-      backgroundColor: Colors.white,
+    dialogTheme: DialogThemeData(
+      backgroundColor: brand.surface,
       surfaceTintColor: Colors.transparent,
-      shape: buttonShape,
+      shape: const RoundedRectangleBorder(borderRadius: dialogRadius),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: brand.surface,
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(borderRadius: sheetTopRadius),
     ),
   );
 }

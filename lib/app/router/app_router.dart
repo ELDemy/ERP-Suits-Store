@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +11,7 @@ import '../../features/cashier/presentation/product_picker_screen.dart';
 import '../../features/catalog/demo_catalog.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/home/presentation/product_details_screen.dart';
+import '../../features/playground/presentation/playground_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../config/app_config.dart';
@@ -95,6 +97,12 @@ GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
                         path: AppRoutes.settingsSegment,
                         builder: (_, _) => const SettingsScreen(),
                       ),
+                      if (kDebugMode)
+                        GoRoute(
+                          name: AppRoutes.playgroundName,
+                          path: AppRoutes.playgroundSegment,
+                          builder: (_, _) => const PlaygroundScreen(),
+                        ),
                     ],
                   ),
                 ],

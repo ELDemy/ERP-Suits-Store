@@ -25,7 +25,7 @@ These constraints apply across features. A proposed implementation detail remain
 - Keep receipt, advance against price and refundable security deposit distinguishable. Use exact amounts and record payment method, employee and branch. A correction preserves the original entry, actor, time and reason. No destructive financial deletion.
 - Keep original paper invoice references separate from new digital invoice numbering. Preserve historical prices on existing transactions.
 - Respect promotional consent and provide individual review before WhatsApp sharing. A reminder or message draft does not authorize automatic sending.
-- Preserve digits `0123456789`, leading zeroes and readable mixed-direction identifiers. Display branch-local business dates consistently. Store all money amounts as **integer minor units (piasters, `EGP × 100`)** with no tax/VAT calculation in v1.
+- Preserve digits `0123456789`, leading zeroes and readable mixed-direction identifiers. Display branch-local business dates consistently. Store all money amounts as **integer minor units (piasters, `EGP × 100`)** with no tax/VAT calculation in v1. **Display EGP amounts as whole pounds by default** (no piastres — not used in everyday Egyptian pricing); display piastres/decimals **only when a discount produces a fractional pound amount**.
 
 ## Questions to resolve with the owner
 

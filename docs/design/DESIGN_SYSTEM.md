@@ -18,7 +18,7 @@ Define the theme once through Flutter theme data, component themes and extension
 
 Use thin borders, restrained shadows, short transitions and one Lucide-style icon family. Pair every status with a label or icon. Keep destructive actions visually distinct and keyboard focus visible. Check foreground contrast with each actual background and configured brand. Use gold sparingly. Prioritize one main action per form.
 
-Use the light card border for idle text fields, unselected chips and the inactive catalog filter button. Keep the darker gold focus and selection outlines.
+Use the light card border for idle text fields, unselected chips and the inactive catalog filter button. Keep the darker gold focus and selection outlines. Place passive field-identity icons (user, phone, banknote, search, calendar) in `prefixIcon` at the start edge (right in RTL, left in LTR); reserve `suffixIcon` for units/currency (`EGP` / `ج.م.`), interactive actions (clear, visibility toggle, scanner, picker), and status indicators.
 
 ## Typography and responsiveness
 
@@ -40,13 +40,13 @@ Use IBM Plex Sans Arabic with compatible Latin glyphs. Verify font files, weight
 - Flutter applies system text scaling once. Do not manually apply accessibility scaling to a font size and then scale it again in a Text widget. Allow content to grow.
 - Use `MediaQuery.sizeOf` for the window and `LayoutBuilder` for local constraints. Choose composition by available width. Preserve drafts, selection, scroll position and focus where appropriate during resize.
 - Initial width bands are compact below 600, medium 600–839, expanded 840–1199 and large from 1200 for page content and grid columns. The sidebar-to-floating-bar navigation switch remains at **720 logical pixels**. Validate these against actual Arabic content. Collapse panels before squeezing columns.
-- Localize through Arabic and English ARB resources. Use directional alignment and padding, RTL-aware navigation and LTR isolation for identifiers as needed. Both languages display `0123456789`. Accept Arabic digit input and normalize numeric fields without dropping phone leading zeroes. Test amounts, invoice references, dates, times and PDFs in both directions.
+- Localize through Arabic and English ARB resources. Use directional alignment and padding, RTL-aware navigation and LTR isolation for identifiers as needed. **All text fields follow app directionality** (starting from the right in RTL mode and left in LTR mode). Both languages display `0123456789`. Accept Arabic digit input and normalize numeric fields without dropping phone leading zeroes. **Display EGP amounts as whole pounds by default; show piastres only when a discount produces a fractional amount.** Test amounts, invoice references, dates, times and PDFs in both directions.
 
 ## Display density
 
 Provide Compact (مدمج), Comfortable (عادي) and Spacious (واسع). Starting table-row heights are **Compact 44 / Comfortable 56 / Spacious 68 logical pixels**. Let rows grow for large text, wrapping and accessibility.
 
-Density adjusts table row minimums, gaps and form padding consistently. Preserve readable typography, touch targets, visible focus and all actions. Keep density independent of language, text scaling and permissions. Persist the choice locally per device in Phase 2 (no sync yet) and scope it per employee on that device once authentication lands in Phase 3.
+Density adjusts table row minimums, gaps and form padding consistently. Preserve readable typography, touch targets, visible focus and all actions. Keep density independent of language, text scaling and permissions. Persist the choice locally per device in Phase 2 using `shared_preferences` (no sync yet; reusable for small local key-value preferences) and scope it per employee on that device once authentication lands in Phase 3.
 
 ## Motion and loading
 
