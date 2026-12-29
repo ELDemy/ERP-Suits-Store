@@ -91,7 +91,7 @@ Every synced table includes these common columns (with `organizations` using `id
 | --- | --- | --- | --- |
 | `id` | `UUID` / `TEXT` | `PK` | Offline-safe branch ID. |
 | `org_id` | `UUID` / `TEXT` | `NOT NULL`, FK → `organizations` | Tenant boundary. |
-| `branch_num` | `INT` / `INTEGER` | `NOT NULL`, `UNIQUE (org_id, branch_num)` | Numeric prefix formatted `01..99` for invoices (`{BB}{DDD}{SSSSSS}`) and unpadded for barcodes (`{BRANCH}{DEVICE}`). |
+| `branch_num` | `INT` / `INTEGER` | `NOT NULL`, `UNIQUE (org_id, branch_num)` | Numeric prefix formatted `01..99` for invoices (`{BB}{DDD}{SSSSSS}`). Not used in auto-barcodes (`{CAT}-{VARIANT}{DD}{SSSSS}`). |
 | `name` | `TEXT` | `NOT NULL` | Branch display name (shown on compact Home header, receipts, filters). |
 | `phone` | `TEXT` | `NULL` | Branch contact phone printed on invoices (text preserves leading zeroes). |
 | `address` | `TEXT` | `NULL` | Branch address printed on invoices. |
@@ -189,7 +189,7 @@ Every synced table includes these common columns (with `organizations` using `id
 | `org_id` | `UUID` / `TEXT` | `NOT NULL` | Tenant boundary. |
 | `name_ar` | `TEXT` | `NOT NULL` | Arabic category name. |
 | `name_en` | `TEXT` | `NOT NULL` | English category name. |
-| `code_prefix` | `TEXT` | `NOT NULL`, `UNIQUE (org_id, code_prefix)` | `{CAT}` segment used in auto-generated barcodes (`{CAT}-{VARIANT}-{BRANCH}{DEVICE}-{SEQ}`). |
+| `code_prefix` | `TEXT` | `NOT NULL`, `UNIQUE (org_id, code_prefix)` | `{CAT}` segment used in auto-generated barcodes (`{CAT}-{VARIANT}{DD}{SSSSS}`). |
 | `piece_checklist_json` | `TEXT` / `JSONB` | `NOT NULL DEFAULT '[]'` | Default pieces checked at handover/return for items in this category (e.g., jacket, pants, vest). Avoids multiplying barcodes per piece. |
 | `field_definitions_json` | `TEXT` / `JSONB` | `NOT NULL DEFAULT '[]'` | Reserved extensibility metadata (no dynamic field-builder UI in v1). |
 | + sync cols | — | — | Standard audit & LWW sync metadata. |
@@ -249,12 +249,12 @@ Every synced table includes these common columns (with `organizations` using `id
 | `org_id` | `UUID` / `TEXT` | `NOT NULL` | Tenant boundary. |
 | `variant_id` | `UUID` / `TEXT` | `NOT NULL`, FK → `product_variants` | Links unit to its catalog card. |
 | `branch_id` | `UUID` / `TEXT` | `NOT NULL`, FK → `branches` | Owning branch (interbranch transfers excluded). |
-| `barcode` | `TEXT` | `NOT NULL`, **non-unique index** `(org_id, barcode)` | Scan, manual entry, or auto `{CAT}-{VARIANT}-{BRANCH}{DEVICE}-{SEQ}` (unpadded concatenated branch+device). Checked for uniqueness locally at entry; **not** a hard server `UNIQUE` constraint so an offline concatenation collision is kept and flagged rather than silently dropped/rejected. |
+| `barcode` | `TEXT` | `NOT NULL`, **PG:** hard `UNIQUE (org_id, barcode)` · **SQLite:** indexed `(org_id, barcode)` | Scan, manual entry, or auto `{CAT}-{VARIANT}{DD}{SSSSS}` (2-digit zero-padded org-wide `device_num` `00..99` + 5-digit zero-padded `seq` `00001..99999`, e.g. `SUIT-NV520200001`). Checked locally on entry; hard `UNIQUE (org_id, barcode)` enforced on PostgreSQL. |
 | `status` | `TEXT` | `NOT NULL CHECK` | `available` \| `sold` \| `retired` \| `lost` \| `damaged_out_of_service`. Changed **only** via explicit actions (never generic edit). `damaged_out_of_service` blocks all future bookings until repaired. |
 | `condition_note` | `TEXT` | `NULL` | Optional note describing wear/damage/repairs. |
 | + sync cols | — | — | Standard audit & LWW sync metadata. |
 
-> **Discrepancy spotted in `DATABASE_SCHEMA.md` §7 line 226:** §2 rule #11 and §5 table spec agree `physical_units.barcode` must **not** have a hard server `UNIQUE` constraint, while §7 line 226 still listed `UNIQUE (org_id, barcode)`. Drift and future PG migrations should follow rule #11 (non-unique index `(org_id, barcode)`).
+> **Confirmed (Slice 3):** PostgreSQL enforces hard `UNIQUE (org_id, barcode)` matching `DATABASE_SCHEMA.md` §2 rule #11 and §7, using `{CAT}-{VARIANT}{DD}{SSSSS}` so auto-generated codes across devices `00..99` cannot collide. Local SQLite keeps a non-unique `(org_id, barcode)` index alongside application-level duplicate checks.
 
 ---
 
@@ -395,7 +395,7 @@ Every synced table includes these common columns (with `organizations` using `id
 | `resolution_note` | `TEXT` | `NULL` | How the conflict was fixed (reassigned unit, cancelled, etc.). |
 | + sync cols | — | — | Standard audit & LWW sync metadata. |
 
-*(Note: duplicate-barcode conflicts from rare offline concatenation collisions are mentioned in business rules #11; we can either add a dedicated small `barcode_conflicts` table or extend conflict tracking in Slice 3 before Supabase RPCs.)*
+*(Confirmed in Slice 3: auto-barcodes use fixed-width `{CAT}-{VARIANT}{DD}{SSSSS}` with hard `UNIQUE (org_id, barcode)` on PostgreSQL, so no `barcode_conflicts` table is needed.)*
 
 ---
 

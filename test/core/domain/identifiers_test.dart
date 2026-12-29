@@ -35,26 +35,42 @@ void main() {
   });
 
   group('formatAutoBarcode', () {
-    test('concatenates unpadded branchNum and deviceNum without separator', () {
+    test('formats fixed-width {CAT}-{VARIANT}{DD}{SSSSS} without collisions', () {
       expect(
         formatAutoBarcode(
           categoryPrefix: 'suit',
-          variantCode: 'blk48',
-          branchNum: 1,
+          variantCode: 'nv52',
           deviceNum: 2,
-          sequence: 7,
+          sequence: 1,
         ),
-        'SUIT-BLK48-12-0007',
+        'SUIT-NV520200001',
       );
       expect(
         formatAutoBarcode(
           categoryPrefix: 'SUIT',
-          variantCode: 'NVY50',
-          branchNum: 11,
-          deviceNum: 10,
-          sequence: 42,
+          variantCode: 'NV5',
+          deviceNum: 22,
+          sequence: 1,
         ),
-        'SUIT-NVY50-1110-0042',
+        'SUIT-NV52200001',
+      );
+      expect(
+        () => formatAutoBarcode(
+          categoryPrefix: 'SUIT',
+          variantCode: 'NV52',
+          deviceNum: 100,
+          sequence: 1,
+        ),
+        throwsRangeError,
+      );
+      expect(
+        () => formatAutoBarcode(
+          categoryPrefix: 'SUIT',
+          variantCode: 'NV52',
+          deviceNum: 1,
+          sequence: 100000,
+        ),
+        throwsRangeError,
       );
     });
   });

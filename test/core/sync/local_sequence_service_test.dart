@@ -33,28 +33,25 @@ void main() {
     expect(second, '01002000002');
   });
 
-  test('issues per-variant auto-barcodes with unpadded branch+device', () async {
+  test('issues per-variant auto-barcodes with fixed-width device+seq', () async {
     final a1 = await sequences.nextAutoBarcode(
       orgId: 'org-1',
       categoryPrefix: 'SUIT',
       variantCode: 'NV52',
-      branchNum: 1,
     );
     final a2 = await sequences.nextAutoBarcode(
       orgId: 'org-1',
       categoryPrefix: 'SUIT',
       variantCode: 'NV52',
-      branchNum: 1,
     );
     final b1 = await sequences.nextAutoBarcode(
       orgId: 'org-1',
       categoryPrefix: 'SHRT',
       variantCode: 'WH42',
-      branchNum: 11,
     );
-    expect(a1, 'SUIT-NV52-12-0001');
-    expect(a2, 'SUIT-NV52-12-0002');
-    expect(b1, 'SHRT-WH42-112-0001');
+    expect(a1, 'SUIT-NV520200001');
+    expect(a2, 'SUIT-NV520200002');
+    expect(b1, 'SHRT-WH420200001');
   });
 
   test('throws StateError when local_sync_state is missing', () async {

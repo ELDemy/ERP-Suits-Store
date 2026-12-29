@@ -131,7 +131,6 @@ class CatalogRepositoryImpl implements CatalogRepository {
                 orgId: actor.orgId,
                 categoryPrefix: params.autoCategoryPrefix!,
                 variantCode: params.autoVariantCode!,
-                branchNum: params.branchNum,
               );
           final duplicate = await _local.findUnitByBarcode(
             orgId: actor.orgId,

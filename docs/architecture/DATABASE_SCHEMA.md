@@ -40,7 +40,7 @@
    - Catalog shows **one card per variant** with available unit count; tapping shows available unit codes.
    - **No `variant.factory_barcode` column** — per-unit `barcode` on `physical_units` only.
 10. **Suit composition:** Each suit is **one physical unit with one barcode**, plus a **piece checklist** (e.g., jacket, pants, vest) checked at handover and return. Standalone accessories are separate barcoded units on separate order lines.
-11. **Barcode uniqueness & format:** Unique per organization during local entry (note for Phase 3 migrations: do **not** let a hard server `UNIQUE` constraint drop or reject an offline-synced duplicate — enforce via indexed lookup + conflict flag on sync). Auto-generated format: `{CAT}-{VARIANT}-{BRANCH}{DEVICE}-{SEQ}` using **unpadded** branch number and org-wide `device_num` concatenated without a separator (e.g., branch `1` + device `2` → `12`, branch `11` + device `10` → `1110`). Completely separate from `invoice_number`. If an edge-case concatenation collision ever occurs across offline devices, keep both records and flag a duplicate-barcode conflict for review.
+11. **Barcode uniqueness & format (confirmed):** Hard **`UNIQUE (org_id, barcode)`** on PostgreSQL (checked locally on entry). Auto-generated format: **`{CAT}-{VARIANT}{DD}{SSSSS}`** (2-digit zero-padded org-wide `device_num` `00..99` + 5-digit zero-padded per-device sequence `00001..99999`, e.g. `SUIT-NV520200001`; no branch number needed). Completely separate from `invoice_number`. Fixed-width suffix prevents collisions for any variant code and device `00..99`.
 12. **Category fields / extensibility:** Core filterable fields stay normal indexed SQL columns. Reserve `field_definitions_json` on `product_categories` and `custom_attributes_json` on `products`/`product_variants` (default `[]` / `{}`). **No dynamic field-builder UI in v1.**
 13. **Interbranch transfers excluded:** Not needed.
 14. **Unit status safety:** `physical_units.status` (`available`, `sold`, `retired`, `lost`, `damaged_out_of_service`) changes only through explicit actions, never via generic record edit.
@@ -164,7 +164,7 @@ erDiagram
 - **`product_categories`**: `id`, `org_id`, `name_ar`, `name_en`, `code_prefix` (`UNIQUE (org_id, code_prefix)`), `piece_checklist_json`, `field_definitions_json` (default `[]`, reserved), + sync cols.
 - **`products`**: `id`, `org_id`, `category_id`, `name`, `name_search` (normalized Arabic: `أ إ آ→ا`, `ة→ه`, `ى→ي`, no tashkeel), `brand`, `description`, `is_rentable BOOL DEFAULT false`, `purchase_price BIGINT` (sent to all employees), `wholesale_price BIGINT NULL`, `sale_price BIGINT`, `rental_price BIGINT NULL`, `default_deposit BIGINT NULL`, `piece_checklist_override_json`, `custom_attributes_json` (default `{}`, reserved), + sync cols.
 - **`product_variants`**: `id`, `org_id`, `product_id`, `color`, `size`, `sku NULL`, `low_stock_threshold INT NULL`, `custom_attributes_json` (default `{}`), + sync cols. *(No `factory_barcode` column.)*
-- **`physical_units`**: `id`, `org_id`, `variant_id`, `branch_id`, `barcode` (indexed `(org_id, barcode)` — checked locally for uniqueness; duplicate on offline sync is kept and flagged rather than rejected; auto: `{CAT}-{VARIANT}-{BRANCH}{DEVICE}-{SEQ}` with unpadded `BRANCH` and `DEVICE` concatenated), `status` (`available` | `sold` | `retired` | `lost` | `damaged_out_of_service` — changed only by actions), `condition_note`, + sync cols.
+- **`physical_units`**: `id`, `org_id`, `variant_id`, `branch_id`, `barcode` (hard `UNIQUE (org_id, barcode)` on PostgreSQL; checked locally on entry; auto: `{CAT}-{VARIANT}{DD}{SSSSS}`, e.g. `SUIT-NV520200001`), `status` (`available` | `sold` | `retired` | `lost` | `damaged_out_of_service` — changed only by actions), `condition_note`, + sync cols.
 - **`stock_movements`**: `id`, `org_id`, `branch_id`, `physical_unit_id`, `reason` (`purchase_receipt` | `sale` | `sale_cancel_restore` | `adjustment` | `retired` | `lost` | `damage_writeoff`), `order_line_id NULL`, `note`, + sync cols.
 
 ### Group C — Customers, Orders, Conflicts & Workshop Jobs
@@ -243,7 +243,7 @@ deposit_held = SUM(deposit_in - damage_deduction - deposit_refund)   [per line]
 ## 9. Remaining Small Open Items
 - Offline actions by a disabled employee or revoked role (deferred to Slice 3/4).
 - Offline-created employee signing in on a second device (deferred to Slice 3/4; requires syncing + online Supabase Auth provisioning).
-- Confirm whether `physical_units.barcode` should stay a non-unique index with conflict flagging (handles offline manual entry & unpadded concatenation) or switch to padded/separated auto-barcodes.
+- ~~Confirm whether `physical_units.barcode` should stay a non-unique index with conflict flagging or switch to padded/separated auto-barcodes.~~ **Confirmed:** hard `UNIQUE (org_id, barcode)` on PostgreSQL with `{CAT}-{VARIANT}{DD}{SSSSS}` (e.g., `SUIT-NV520200001`).
 
 ### Confirmed in Slice 1 kickoff
 - **Same-day rental turnaround disabled:** Inclusive overlap check (`A.blocked_from <= B.blocked_to AND B.blocked_from <= A.blocked_to`).

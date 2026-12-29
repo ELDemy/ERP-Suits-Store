@@ -3,8 +3,8 @@
 /// Follows docs/product/BUSINESS_RULES.md:
 /// - Invoice number: `{BB}{DDD}{SSSSSS}` (2-digit branch + 3-digit org-wide
 ///   device + 6-digit per-device sequence). Stored as TEXT.
-/// - Auto barcode: `{CAT}-{VARIANT}-{BRANCH}{DEVICE}-{SEQ}` with unpadded
-///   branch number and org-wide device number concatenated without a separator.
+/// - Auto barcode: `{CAT}-{VARIANT}{DD}{SSSSS}` (2-digit padded org-wide
+///   device number + 5-digit padded per-device sequence).
 library;
 
 /// Formats a compact fixed-width numeric invoice number `{BB}{DDD}{SSSSSS}`.
@@ -31,39 +31,38 @@ String formatInvoiceNumber({
 }
 
 /// Formats an auto-generated physical unit barcode:
-/// `{CAT}-{VARIANT}-{BRANCH}{DEVICE}-{SEQ}`.
+/// `{CAT}-{VARIANT}{DD}{SSSSS}` (e.g., `SUIT-NV520200001`).
 ///
-/// `branchNum` and `deviceNum` are intentionally unpadded and concatenated
-/// directly without a separator (e.g., branch `1` + device `2` -> `12`).
+/// Because both `DD` (2 digits, `00..99`) and `SSSSS` (5 digits,
+/// `00001..99999`) are fixed-width, parsing from the right is unambiguous and
+/// auto-generated codes are guaranteed collision-free across devices.
 String formatAutoBarcode({
   required String categoryPrefix,
   required String variantCode,
-  required int branchNum,
   required int deviceNum,
   required int sequence,
-  int minSequenceWidth = 4,
 }) {
   final cat = categoryPrefix.trim().toUpperCase();
   final variant = variantCode.trim().toUpperCase();
   if (cat.isEmpty) {
-    throw ArgumentError.value(categoryPrefix, 'categoryPrefix', 'Must not be empty');
+    throw ArgumentError.value(
+      categoryPrefix,
+      'categoryPrefix',
+      'Must not be empty',
+    );
   }
   if (variant.isEmpty) {
     throw ArgumentError.value(variantCode, 'variantCode', 'Must not be empty');
   }
-  if (branchNum < 1) {
-    throw RangeError.value(branchNum, 'branchNum', 'Must be >= 1');
+  if (deviceNum < 0 || deviceNum > 99) {
+    throw RangeError.range(deviceNum, 0, 99, 'deviceNum');
   }
-  if (deviceNum < 0) {
-    throw RangeError.value(deviceNum, 'deviceNum', 'Must be >= 0');
+  if (sequence < 1 || sequence > 99999) {
+    throw RangeError.range(sequence, 1, 99999, 'sequence');
   }
-  if (sequence < 1) {
-    throw RangeError.value(sequence, 'sequence', 'Must be >= 1');
-  }
-  final seq = minSequenceWidth > 0
-      ? sequence.toString().padLeft(minSequenceWidth, '0')
-      : sequence.toString();
-  return '$cat-$variant-$branchNum$deviceNum-$seq';
+  final dd = deviceNum.toString().padLeft(2, '0');
+  final sssss = sequence.toString().padLeft(5, '0');
+  return '$cat-$variant$dd$sssss';
 }
 
 /// Returns `(orderLineAId, orderLineBId)` ordered strictly ascending so

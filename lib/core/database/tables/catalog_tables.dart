@@ -64,8 +64,9 @@ class ProductVariants extends Table with TenantSyncColumns {
 
 /// Individually barcoded suits and accessories.
 ///
-/// Per rule #11, `(org_id, barcode)` is a non-unique index so offline
-/// collisions are preserved and flagged rather than silently dropped on sync.
+/// PostgreSQL enforces hard `UNIQUE (org_id, barcode)` with fixed-width
+/// `{CAT}-{VARIANT}{DD}{SSSSS}` auto-barcodes (rule #11). Locally, SQLite
+/// keeps a non-unique index paired with application-level uniqueness checks.
 @TableIndex(name: 'idx_physical_units_variant_status', columns: {#variantId, #status})
 @TableIndex(name: 'idx_physical_units_barcode', columns: {#barcode})
 @TableIndex(name: 'idx_physical_units_org_barcode', columns: {#orgId, #barcode})

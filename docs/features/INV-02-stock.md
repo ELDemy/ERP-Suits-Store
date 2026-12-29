@@ -20,9 +20,9 @@ Other briefs referencing this feature include [SYS-02 Branches](SYS-02-branches.
 
 ## Confirmed decisions (December 2026)
 
-- **Every individual sale unit — including accessories —** gets a unique barcode-format code (same unit-code model as rentals), replacing uncoded quantity-only sale units. Barcodes are **unique per organization** (`UNIQUE (org_id, barcode)`), separate from invoice numbers; auto-generated codes use `{CAT}-{VARIANT}-{BRANCH}{DEVICE}-{SEQ}` with **unpadded** branch number and org-wide `device_num` concatenated without a separator (e.g., branch `1` + device `2` → `12`, branch `11` + device `10` → `1110`).
+- **Every individual sale unit — including accessories —** gets a unique barcode-format code (same unit-code model as rentals), replacing uncoded quantity-only sale units. Barcodes are **unique per organization** (hard `UNIQUE (org_id, barcode)` on PostgreSQL, checked locally on entry), separate from invoice numbers; auto-generated codes use **`{CAT}-{VARIANT}{DD}{SSSSS}`** (2-digit zero-padded org-wide `device_num` `00..99` + 5-digit zero-padded sequence `00001..99999`, e.g., `SUIT-NV520200001`; no branch number needed).
 - **Interbranch transfers are excluded** (no moving stock between branches workflow needed).
-- **Offline conflicts (double-sale & duplicate barcode):** If two offline devices sell the exact same barcoded unit — or if an ultra-rare offline barcode collision occurs under `{CAT}-{VARIANT}-{BRANCH}{DEVICE}-{SEQ}` — keep both records on sync and flag a conflict for staff review (never reject a completed record or stall the outbox).
+- **Offline conflicts (double-sale & rent-vs-sale):** If two offline devices sell the exact same barcoded unit (or rent vs sell it), keep both records on sync and flag a conflict for staff review (never reject a completed record or stall the outbox). Auto-barcodes use fixed-width `{CAT}-{VARIANT}{DD}{SSSSS}` (`UNIQUE (org_id, barcode)` on PostgreSQL) so distinct devices cannot collide.
 - When adding multiple identical units (e.g., 5 blue long ties), staff can **scan** existing barcodes, **enter codes manually**, or **auto-generate** barcode-format codes for each unit (ready for future barcode scanner use).
 - The catalog shows one card per variant with the available unit count; selecting the card lists the available unit codes to pick the exact unit(s).
 

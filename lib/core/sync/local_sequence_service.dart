@@ -33,23 +33,19 @@ class LocalSequenceService {
     required String orgId,
     required String categoryPrefix,
     required String variantCode,
-    required int branchNum,
     String? counterKey,
-    int minSequenceWidth = 4,
   }) async {
     final state = await _requireState(orgId);
     final decoded = jsonDecode(state.barcodeSeqsJson) as Map<String, dynamic>;
     final key = counterKey ??
-        '${categoryPrefix.trim().toUpperCase()}-${variantCode.trim().toUpperCase()}-$branchNum';
+        '${categoryPrefix.trim().toUpperCase()}-${variantCode.trim().toUpperCase()}';
     final current = (decoded[key] as num?)?.toInt() ?? 0;
     final nextSeq = current + 1;
     final formatted = formatAutoBarcode(
       categoryPrefix: categoryPrefix,
       variantCode: variantCode,
-      branchNum: branchNum,
       deviceNum: state.deviceNum,
       sequence: nextSeq,
-      minSequenceWidth: minSequenceWidth,
     );
     decoded[key] = nextSeq;
     await (_db.update(_db.localSyncState)
@@ -73,4 +69,3 @@ class LocalSequenceService {
     return row;
   }
 }
-
