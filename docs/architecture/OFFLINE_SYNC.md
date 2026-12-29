@@ -35,4 +35,4 @@ Scope suppression by device, organization and employee. Restore it from settings
 - An outbox entry fails validation or hits an error. Hold back only the operations that depend on it and show a clear localized error identifying the problem without discarding the local record.
 - Suppress the advisory, change employee, restore the advisory and verify the visible offline status.
 
-Agree device provisioning exception, disabled-account actions (deferred), sync retry triggers, numbering, reference data freshness, backup retention and attachment lifecycle before implementation.
+Agree device provisioning exception, disabled-account actions (deferred), sync retry triggers, numbering, reference data freshness, backup retention and attachment lifecycle (see [attachments and storage guide](ATTACHMENTS_AND_STORAGE.md#6-open-decisions-to-confirm-before-slice-3)) before implementation.
