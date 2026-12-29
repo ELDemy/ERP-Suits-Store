@@ -1,7 +1,7 @@
 import 'package:get_it/get_it.dart';
 
-import '../../app/locale/locale_cubit.dart';
-import '../../features/cashier/cashier_cubit.dart';
+import '../../app/locale/cubit/locale_cubit.dart';
+import '../../features/cashier/presentation/cubit/cashier_cubit.dart';
 import '../database/app_database.dart';
 
 void registerDependencies(GetIt container) {

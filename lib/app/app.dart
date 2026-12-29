@@ -6,7 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../shared/design_system/app_theme.dart';
 import 'config/app_config.dart';
-import 'locale/locale_cubit.dart';
+import 'locale/cubit/locale_cubit.dart';
+import 'locale/cubit/locale_state.dart';
 import 'router/app_router.dart';
 
 class FiveStarApp extends StatefulWidget {
@@ -31,23 +32,28 @@ class _FiveStarAppState extends State<FiveStarApp> {
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => widget.container<LocaleCubit>(),
-    child: BlocBuilder<LocaleCubit, Locale>(
-      builder: (context, locale) => ScreenUtilInit(
-        designSize: const Size(1920, 1080),
-        rebuildFactor: RebuildFactors.size,
-        builder: (_, _) => MaterialApp.router(
-          title: widget.config.brandName,
-          debugShowCheckedModeBanner: false,
-          localizationsDelegates: const [
-            ...AppLocalizations.localizationsDelegates,
-            GlobalMaterialLocalizations.delegate,
-          ],
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: locale,
-          theme: buildAppTheme(),
-          routerConfig: _router,
-        ),
-      ),
+    child: BlocBuilder<LocaleCubit, LocaleState>(
+      builder: (context, state) {
+        final locale = switch (state) {
+          LocaleLoadedState(:final locale) => locale,
+        };
+        return ScreenUtilInit(
+          designSize: const Size(1920, 1080),
+          rebuildFactor: RebuildFactors.size,
+          builder: (_, _) => MaterialApp.router(
+            title: widget.config.brandName,
+            debugShowCheckedModeBanner: false,
+            localizationsDelegates: const [
+              ...AppLocalizations.localizationsDelegates,
+              GlobalMaterialLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: locale,
+            theme: buildAppTheme(),
+            routerConfig: _router,
+          ),
+        );
+      },
     ),
   );
 }

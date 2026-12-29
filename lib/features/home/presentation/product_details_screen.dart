@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router/app_routes.dart';
 import '../../../l10n/formatters.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/design_system/app_theme.dart';
@@ -67,12 +68,14 @@ class ProductDetailsScreen extends StatelessWidget {
       title: product.name(l10n),
       loadingLayout: LoadingLayout.details,
       compactBack: BackButton(
-        onPressed: () => context.canPop() ? context.pop() : context.go('/'),
+        onPressed: () =>
+            context.canPop() ? context.pop() : context.go(AppRoutes.home),
       ),
       actions: [
         if (MediaQuery.sizeOf(context).width >= compactWidth)
           OutlinedButton(
-            onPressed: () => context.canPop() ? context.pop() : context.go('/'),
+            onPressed: () =>
+                context.canPop() ? context.pop() : context.go(AppRoutes.home),
             child: SelectionContainer.disabled(
               child: Text(l10n.backToProducts),
             ),

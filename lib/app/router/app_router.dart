@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/appointments/presentation/appointments_screen.dart';
-import '../../features/cashier/cashier_cubit.dart';
+import '../../features/cashier/presentation/cubit/cashier_cubit.dart';
 import '../../features/cashier/presentation/cashier_screen.dart';
 import '../../features/cashier/presentation/product_picker_screen.dart';
 import '../../features/catalog/demo_catalog.dart';
@@ -15,13 +15,17 @@ import '../../l10n/generated/app_localizations.dart';
 import '../config/app_config.dart';
 import '../shell/app_shell.dart';
 import '../shell/more_screen.dart';
+import 'app_routes.dart';
 
 GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
-  initialLocation: '/',
+  initialLocation: AppRoutes.home,
   errorBuilder: (_, _) => const _UnavailablePage(),
   routes: config.showDemo
       ? [
-          GoRoute(path: '/settings', redirect: (_, _) => '/more/settings'),
+          GoRoute(
+            path: AppRoutes.settingsRedirect,
+            redirect: (_, _) => AppRoutes.settings,
+          ),
           StatefulShellRoute.indexedStack(
             builder: (context, state, shell) =>
                 AppShell(navigation: shell, config: config),
@@ -29,17 +33,17 @@ GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
               StatefulShellBranch(
                 routes: [
                   GoRoute(
-                    path: '/',
+                    path: AppRoutes.home,
                     builder: (_, _) => const HomeScreen(),
                     routes: [
                       GoRoute(
-                        name: 'product',
-                        path: 'products/:code',
+                        name: AppRoutes.productName,
+                        path: AppRoutes.productSegment,
                         builder: (_, state) {
+                          final code =
+                              state.pathParameters[AppRoutes.productCodeParam];
                           final match = demoCatalog
-                              .where(
-                                (p) => p.code == state.pathParameters['code'],
-                              )
+                              .where((p) => p.code == code)
                               .firstOrNull;
                           return match == null
                               ? const _UnavailablePage()
@@ -53,7 +57,7 @@ GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
               StatefulShellBranch(
                 routes: [
                   GoRoute(
-                    path: '/appointments',
+                    path: AppRoutes.appointments,
                     builder: (_, _) => const AppointmentsScreen(),
                   ),
                 ],
@@ -67,11 +71,11 @@ GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
                     ),
                     routes: [
                       GoRoute(
-                        path: '/cashier',
+                        path: AppRoutes.cashier,
                         builder: (_, _) => const CashierScreen(),
                         routes: [
                           GoRoute(
-                            path: 'products',
+                            path: AppRoutes.cashierProductsSegment,
                             builder: (_, _) => const ProductPickerScreen(),
                           ),
                         ],
@@ -83,12 +87,12 @@ GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
               StatefulShellBranch(
                 routes: [
                   GoRoute(
-                    path: '/more',
+                    path: AppRoutes.more,
                     builder: (_, _) => const MoreScreen(),
                     routes: [
                       GoRoute(
-                        name: 'settings',
-                        path: 'settings',
+                        name: AppRoutes.settingsName,
+                        path: AppRoutes.settingsSegment,
                         builder: (_, _) => const SettingsScreen(),
                       ),
                     ],
@@ -100,7 +104,7 @@ GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
         ]
       : [
           GoRoute(
-            path: '/',
+            path: AppRoutes.home,
             builder: (_, _) => _ReleaseLanding(config: config),
           ),
         ],
@@ -128,7 +132,7 @@ class _UnavailablePage extends StatelessWidget {
           children: [
             Text(l10n.missingPage),
             TextButton(
-              onPressed: () => context.go('/'),
+              onPressed: () => context.go(AppRoutes.home),
               child: Text(l10n.backHome),
             ),
           ],

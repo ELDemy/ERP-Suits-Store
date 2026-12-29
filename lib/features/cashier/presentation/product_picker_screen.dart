@@ -2,11 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router/app_routes.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/design_system/app_theme.dart';
 import '../../catalog/demo_catalog.dart';
 import '../../catalog/presentation/catalog_browser.dart';
-import '../cashier_cubit.dart';
+import 'cubit/cashier_cubit.dart';
 
 class ProductPickerScreen extends StatefulWidget {
   const ProductPickerScreen({super.key});
@@ -18,7 +19,8 @@ class ProductPickerScreen extends StatefulWidget {
 class _ProductPickerScreenState extends State<ProductPickerScreen> {
   final _selection = <String>{};
 
-  void _close() => context.canPop() ? context.pop() : context.go('/cashier');
+  void _close() =>
+      context.canPop() ? context.pop() : context.go(AppRoutes.cashier);
 
   @override
   Widget build(BuildContext context) {

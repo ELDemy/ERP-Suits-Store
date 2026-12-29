@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/locale/locale_cubit.dart';
+import '../../../app/locale/cubit/locale_cubit.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/design_system/page_content.dart';
 import '../../../shared/design_system/loading_skeleton.dart';
