@@ -123,6 +123,7 @@ extension OrderEntityMapper on OrderEntity {
 
   Map<String, Object?> toCreatePayload({
     required List<String> lineIds,
+    required List<OrderLineEntity> lines,
     required String createdAt,
   }) =>
       {
@@ -139,6 +140,8 @@ extension OrderEntityMapper on OrderEntity {
         SyncPayloadKeys.discountAmount: discountAmount,
         SyncPayloadKeys.totalAmount: totalAmount,
         SyncPayloadKeys.lineIds: lineIds,
+        SyncPayloadKeys.lines:
+            lines.map((line) => line.toCreateLinePayload()).toList(),
         SyncPayloadKeys.createdAt: createdAt,
       };
 }
@@ -203,4 +206,18 @@ extension OrderLineEntityMapper on OrderLineEntity {
         updatedBy: Value(actor.employeeId),
         deviceId: Value(actor.deviceId),
       );
+
+  /// Serializes this line into the JSON object expected by `create_order` RPC.
+  Map<String, Object?> toCreateLinePayload() => {
+        SyncPayloadKeys.id: id,
+        SyncPayloadKeys.physicalUnitId: physicalUnitId,
+        SyncPayloadKeys.serviceDescription: serviceDescription,
+        SyncPayloadKeys.unitPrice: unitPrice,
+        SyncPayloadKeys.securityDeposit: securityDeposit,
+        SyncPayloadKeys.fittingDate: fittingDate,
+        SyncPayloadKeys.handoverDate: handoverDate,
+        SyncPayloadKeys.returnDueDate: returnDueDate,
+        SyncPayloadKeys.blockedFrom: blockedFrom,
+        SyncPayloadKeys.blockedTo: blockedTo,
+      };
 }

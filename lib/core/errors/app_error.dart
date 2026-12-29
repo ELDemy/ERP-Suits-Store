@@ -113,6 +113,12 @@ final class HttpStatusError extends RemoteError {
   final String? serverMessage;
 }
 
+final class DeviceRevokedError extends RemoteError {
+  const DeviceRevokedError({required this.deviceId});
+
+  final String deviceId;
+}
+
 enum ValidationError implements AppError {
   requiredField,
   invalidPhoneNumber,

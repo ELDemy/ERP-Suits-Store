@@ -14,7 +14,8 @@ enum PermissionKey {
   canManageRoles('can_manage_roles'),
   canManageEmployees('can_manage_employees'),
   canViewAllBranches('can_view_all_branches'),
-  canViewReports('can_view_reports');
+  canViewReports('can_view_reports'),
+  canViewCustomerIds('can_view_customer_ids');
 
   const PermissionKey(this.dbValue);
   final String dbValue;

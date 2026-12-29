@@ -153,10 +153,10 @@ erDiagram
 ### Group A — Foundation, Tenancy, Devices & Access
 - **`organizations`**: `id`, `name`, `logo_path`, `palette_json`, `default_locale` (`'ar'`), `currency_code` (`'EGP'`), `settings_json`, + sync cols.
 - **`branches`**: `id`, `org_id`, `branch_num INT` (`UNIQUE (org_id, branch_num)`, formatted `01..99`), `name`, `phone`, `address`, `is_active`, + sync cols.
-- **`devices`** *(server-assigned once online)*: `id`, `org_id`, `device_num INT` (`UNIQUE (org_id, device_num)`, **independent of branch**, formatted `000..999`), `name`, `platform` (`windows`/`android`), `is_revoked`, `registered_at`. Reinstalls / backup restores allocate a new row.
+- **`devices`** *(server-assigned once online)*: `id`, `org_id`, `device_num INT` (`UNIQUE (org_id, device_num)`, **independent of branch**, `00..99` per `register_device`; padded to `000..099` in invoices and `00..99` in barcodes), `name`, `platform` (`windows`/`android`), `is_revoked`, `registered_at`. Reinstalls / backup restores allocate a new row.
 - **`roles`**: `id`, `org_id`, `name_ar`, `name_en`, `max_discount_percent INT NULL`, `is_system_default`, + sync cols.
 - **`role_permissions`**: `(role_id, permission_key)` PK, `org_id`, + sync cols (soft-revoke via `archived_at`).
-  - Keys: `can_discount`, `can_refund`, `can_cancel_order`, `can_resolve_conflicts`, `can_approve_cash_difference`, `can_edit_prices`, `can_manage_roles`, `can_manage_employees`, `can_view_all_branches`, `can_view_reports`.
+  - Keys: `can_discount`, `can_refund`, `can_cancel_order`, `can_resolve_conflicts`, `can_approve_cash_difference`, `can_edit_prices`, `can_manage_roles`, `can_manage_employees`, `can_view_all_branches`, `can_view_reports`, `can_view_customer_ids`.
 - **`employees`**: `id` (client-generated GUID), `org_id` (single org only), `auth_user_id UUID UNIQUE NULL`, `branch_id`, `role_id`, `name`, `phone`, `is_active`, + sync cols.
 - **`employee_permission_overrides`** *(reserved, no v1 UI)*: `(employee_id, permission_key)` PK, `org_id`, `allowed BOOL`, + sync cols.
 

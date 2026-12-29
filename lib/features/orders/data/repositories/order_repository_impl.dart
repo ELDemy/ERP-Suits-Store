@@ -76,6 +76,7 @@ class OrderRepositoryImpl implements OrderRepository {
           );
 
           final createdLineIds = <String>[];
+          final createdLines = <OrderLineEntity>[];
           final writeKeys = <String>[SyncEntity.order.key(orderId)];
           final needKeys = <String>[SyncEntity.customer.key(params.customerId)];
 
@@ -111,18 +112,20 @@ class OrderRepositoryImpl implements OrderRepository {
               );
             }
 
+            final lineEntity = input.toEntity(
+              id: lineId,
+              orderId: orderId,
+              actor: actor,
+              blockedFrom: fromDate,
+              blockedTo: toDate,
+            );
             await _local.insertOrderLine(
-              input.toEntity(
-                id: lineId,
-                orderId: orderId,
-                actor: actor,
-                blockedFrom: fromDate,
-                blockedTo: toDate,
-              ),
+              lineEntity,
               actor: actor,
               now: now,
             );
             createdLineIds.add(lineId);
+            createdLines.add(lineEntity);
             writeKeys.add(SyncEntity.orderLine.key(lineId));
             if (input.physicalUnitId != null) {
               needKeys.add(SyncEntity.unit.key(input.physicalUnitId!));
@@ -168,6 +171,7 @@ class OrderRepositoryImpl implements OrderRepository {
             needs: needKeys,
             payload: order.toCreatePayload(
               lineIds: createdLineIds,
+              lines: createdLines,
               createdAt: now,
             ),
           );

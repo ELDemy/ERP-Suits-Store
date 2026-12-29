@@ -30,6 +30,7 @@ extension AppErrorMessageX on AppError {
             409 => l10n.errorConflict,
             _ => l10n.errorGeneric,
           },
+        DeviceRevokedError() => l10n.errorDeviceRevoked,
 
         // Validation errors
         ValidationError.requiredField => l10n.fieldRequired,

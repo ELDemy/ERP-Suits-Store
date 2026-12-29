@@ -4,7 +4,11 @@
 --   * Direct client INSERT/UPDATE/DELETE disabled (RPC-only SECURITY DEFINER).
 --   * Non-owner employees read shared org tables + their own branch only.
 --   * Employees with 'can_view_all_branches' read all branches in their org.
---   * Storage objects scoped to `{org_id}/{owner_type}/{id}.{ext}`.
+--   * File binaries live in private Backblaze B2 buckets ('five-star-ids' and
+--     'five-star-files'), accessed via short-lived presigned URLs from a
+--     server-side Supabase Edge Function (never put B2 keys in Flutter).
+--   * Attachment metadata RLS restricts employee IDs to 'can_manage_employees'
+--     and customer IDs to 'can_view_customer_ids'.
 
 -- =============================================================================
 -- Caller Identity Helper Functions
@@ -203,35 +207,25 @@ CREATE POLICY attachments_read ON attachments
   FOR SELECT TO authenticated
   USING (
     org_id = current_org_id()
-    AND (branch_id IS NULL OR branch_id = current_branch_id() OR has_permission('can_view_all_branches'))
+    AND CASE
+      WHEN owner_type = 'employee' THEN has_permission('can_manage_employees')
+      WHEN owner_type = 'customer' AND purpose IN ('national_id_front', 'national_id_back')
+        THEN has_permission('can_view_customer_ids')
+      ELSE (
+        branch_id IS NULL
+        OR branch_id = current_branch_id()
+        OR has_permission('can_view_all_branches')
+      )
+    END
   );
 
 -- =============================================================================
--- Supabase Storage Bucket & Policies
+-- File Storage (Backblaze B2 — No Supabase Storage Bucket)
 -- =============================================================================
-
-INSERT INTO storage.buckets (id, name, public)
-VALUES ('erp-attachments', 'erp-attachments', false)
-ON CONFLICT (id) DO NOTHING;
-
-CREATE POLICY erp_attachments_select ON storage.objects
-  FOR SELECT TO authenticated
-  USING (
-    bucket_id = 'erp-attachments'
-    AND split_part(name, '/', 1)::uuid = current_org_id()
-  );
-
-CREATE POLICY erp_attachments_insert ON storage.objects
-  FOR INSERT TO authenticated
-  WITH CHECK (
-    bucket_id = 'erp-attachments'
-    AND split_part(name, '/', 1)::uuid = current_org_id()
-  );
-
-CREATE POLICY erp_attachments_update ON storage.objects
-  FOR UPDATE TO authenticated
-  USING (
-    bucket_id = 'erp-attachments'
-    AND split_part(name, '/', 1)::uuid = current_org_id()
-  );
+-- Private buckets: 'five-star-ids' (customer & employee IDs) and
+-- 'five-star-files' (products, invoices, damage/job photos).
+-- Uploads and downloads use short-lived presigned URLs issued by a Supabase
+-- Edge Function after checking auth, org_id, branch scope, and permissions
+-- ('can_manage_employees' for employee IDs; 'can_view_customer_ids' for
+-- customer IDs). Keep B2 application keys in Supabase Secrets only.
 

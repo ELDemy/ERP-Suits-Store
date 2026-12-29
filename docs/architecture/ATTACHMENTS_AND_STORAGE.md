@@ -11,9 +11,16 @@ Never store image binaries inside Drift (SQLite) or PostgreSQL tables. Store **m
 
 1. **Local (offline-first):** Save compressed images in **app-owned private storage** (via `path_provider`, application support directory — not the public Gallery or Downloads folder). Track them in the device-only Drift table `local_attachment_files` (`attachment_id`, `local_path`, `upload_status`, `last_error`, `updated_at`).
 2. **Synced metadata:** Save the `attachments` row (`id`, `org_id`, `branch_id`, `owner_type`, `owner_id`, `purpose`, `storage_path`, `mime_type`, `byte_size`) in the same local transaction as the business write. Sync metadata **before** uploading the file.
-3. **Remote (cloud):** Upload binaries in a separate retryable queue to **Supabase Storage** (private bucket). Keep the local copy until upload succeeds. Keep storage access behind a narrow interface in `core/` so the backend can be swapped later if needed.
+3. **Remote (cloud):** Upload binaries in a separate retryable queue to **Backblaze B2** private buckets (**confirmed**: `five-star-ids` and `five-star-files`; accessed only through a server-side Supabase Edge Function minting short-lived presigned URLs — never put B2 keys in Flutter). Keep the local copy until upload succeeds. Keep storage access behind a narrow interface in `core/` so the backend can be swapped later if needed.
 
 > **Current code note:** Both `Attachments` and `LocalAttachmentFiles` are already defined in [finance_and_local_tables.dart](../../lib/core/database/tables/finance_and_local_tables.dart). Neither `ownerType` nor `purpose` has a `CHECK` constraint in Drift, so adding `'employee'` or `'product_variant'` values does not require changing the Drift table definition.
+
+### Confirmed Local Caching & Eviction Policy
+- **Product photos:** Keep cached locally on each device (upload once, download once per device).
+- **Customer ID photos:** Do **not** keep permanently on phones. Keep photos for **active customers for 30 days after their last action** (confirmed), then evict the local copy from the device (re-download on demand if needed later).
+- **Configurable max cache size (FIFO):** Support a configurable maximum local folder size; when exceeded, delete the **oldest** cached photos first (FIFO).
+- **Safety invariant:** Never auto-evict a file whose `upload_status` is not `'uploaded'` (unsent offline work must never be deleted before reaching cloud storage).
+- **Low-disk-space check:** Check available device storage before caching/saving new files (show a clear localized warning or evict already-uploaded cached files first if space is low).
 
 ---
 
@@ -27,9 +34,12 @@ Never store image binaries inside Drift (SQLite) or PostgreSQL tables. Store **m
 | **Product photos** | `'product'` *(or `'product_variant'`)* | `'product_photo'` | `NULL` (shared catalog) | Private org bucket *(or separate cached/public bucket later if a public storefront is added)* |
 | **Damage / inspection photos** | `'order_line'` / `'piece_check'` | `'damage_before'`, `'damage_after'` | Line's `branch_id` | Private, org + branch scoped, signed URLs |
 
-**Separating sensitive ID photos:**
-- Never place customer or employee ID photos in a public bucket or serve them via permanent public URLs.
-- Either put them in a **separate private bucket** (e.g., `sensitive-ids`) or enforce stricter path-prefix RLS policies (e.g., `{org_id}/ids/{owner_type}/{id}.{ext}`) so standard catalog/invoice access cannot read ID documents.
+**Two-bucket layout (confirmed on Backblaze B2, both private):**
+- **`five-star-ids`** — customer IDs and employee IDs (front & back). Enforce stricter Edge Function permission checks, keep separate retention/backup rules, and serve via short-lived presigned URLs only.
+- **`five-star-files`** — product photos, paper invoices, damage/inspection photos, tailoring/laundry photos.
+- **Multi-tenancy:** Never create a bucket per customer or per organization; isolate tenants by `{org_id}/` path prefix enforced server-side.
+- **Relative paths only:** Store only the relative key (e.g., `{org_id}/customers/{id}.webp`) in `attachments.storage_path`, never a hardcoded Backblaze URL, so future migrations (`rclone sync`) require zero DB row rewrites.
+- **Credentials rule:** Keep B2 application keys strictly server-side (Supabase Edge Function Secrets / local untracked `supabase/.env`) — never in Flutter assets, Dart code, docs, or Git.
 
 ---
 
@@ -94,19 +104,25 @@ Most file bloat comes from **oversized phone camera dimensions** (12–48 MP, 3�
 - **Compressed (~200–250 KB avg):** ~4,000–5,000 photos *(e.g., ~500 product photos ≈ 100 MB, ~40 employee IDs ≈ 10 MB, leaving ~890 MB for ~3,500–4,000 customer ID & invoice photos — roughly 1–2 years at 5–10 photos/day, or 2–3 months at 50+ photos/day)*.
 - **Higher-detail IDs (~350–400 KB avg):** ~2,500–2,800 photos in 1 GB (~250,000+ in 100 GB Pro).
 
-### Recommended Upgrade Path
-1. **Dev, demos & Five Star pilot:** Free plan works with mandatory compression and local caching (avoids re-downloading product photos and reduces egress).
-2. **Live production:** Move to **Pro (\$25/mo)** primarily for daily automatic DB backups, no inactivity pauses, and 100 GB storage (covers multiple customer orgs sharing one project).
-3. **Future large scale (> 100 GB or heavy egress):** Swap the storage adapter behind `core/` to **Cloudflare R2** (S3-compatible, zero egress fees) or **Backblaze B2** without changing the `attachments` table design.
+### Recommended Upgrade Path & External Storage Options
+1. **Dev, demos & Five Star pilot:** Supabase Free (1 GB) works with compression and local caching, or start on **Backblaze B2 / Cloudflare R2** (both 10 GB free).
+2. **Live production:** Move Supabase to **Pro (\$25/mo)** for daily automatic DB backups and no inactivity pauses.
+3. **External object storage comparison (decided before Slice 3):**
+   - **Supabase Storage:** 100 GB included on Pro (\$0.0213/GB overage). Simplest developer setup — uses Supabase Auth + RLS directly with no Edge Function or extra credentials.
+   - **Backblaze B2:** 10 GB free (no credit card), **\$6.95/TB/mo** (~\$0.00695/GB), free egress up to **3× stored data** (\$0.01/GB after, or free via partner CDNs). **99.999999999% (11 nines) annual durability** (Vault Reed-Solomon erasure coding), **99.9% monthly uptime SLA**, **EU Central (Amsterdam)** region option (lowest latency for Egypt/MENA), SOC 2 Type II. Requires one small Supabase Edge Function to mint short-lived presigned S3 upload/download URLs (never store B2 keys in Flutter).
+   - **Cloudflare R2:** 10 GB free, **\$0.015/GB/mo** (moving to **\$0.0185/GB/mo** Jan 2027 for new accounts), **\$0 egress always**. Same Edge Function presigned-URL pattern.
+   - **Cloudinary:** Poor fit for private cached ERP archives — 25 free credits/month pooled across storage/bandwidth/transformations, then a steep jump to **\$89–\$99/month** (Plus, 225 credits).
+   - **End-user UX impact (B2 vs. Supabase Storage):** Virtually identical for staff because uploads run in the background queue and cached files open instantly from disk; the only difference is ~100–300 ms on a cold fetch/upload to request a presigned URL.
 
 ---
 
 ## 6. Open Decisions to Confirm Before Slice 3
 
-- [ ] **ID visibility permissions:** Who can view employee IDs (e.g., owner/HR via `can_manage_employees`) vs. customer IDs (any branch staff vs. restricted role)?
+- [x] **Cloud storage provider:** Backblaze B2 (confirmed — buckets created).
+- [x] **Bucket layout:** Two private buckets (`five-star-ids` and `five-star-files`) — confirmed.
+- [x] **ID visibility permissions:** Employee IDs restricted to `can_manage_employees`; customer IDs restricted to `can_view_customer_ids` (confirmed and applied in `0002_rls_and_storage.sql` and `PermissionKey`).
 - [ ] **Product photo granularity:** Attach photos to `product` (shared across colors/sizes) or `product_variant` (per color/size)?
-- [ ] **Bucket layout:** Separate `sensitive-ids` bucket vs. strict path-prefix RLS inside a single org bucket?
-- [ ] **Retention policy:** Keep customer/employee ID photos indefinitely, or archive/delete customer IDs after rental closure + X days?
-- [ ] **Local device cleanup:** After upload succeeds, purge sensitive ID copies from the device (re-download on demand when online) or keep them cached locally for offline viewing?
+- [ ] **Cloud retention policy:** Keep customer/employee ID photos indefinitely in cloud storage, or archive/delete customer IDs after rental closure + X days?
+- [ ] **Employee ID local cache & max folder size default:** Confirm local retention for employee IDs (likely never cached on regular staff phones) and default value for the max local cache folder size (e.g., 500 MB; customer ID TTL is confirmed at **30 days**).
 - [ ] **Storage backup strategy:** Confirm how Storage bucket files will be backed up independently of Postgres DB backups.
 - [ ] **Package approval:** Approve exact packages (`google_mlkit_document_scanner`, `crop_your_image`, image picker/compression, `file_selector`) before adding dependencies.

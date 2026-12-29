@@ -53,6 +53,69 @@ abstract final class SyncRpcNames {
   static const completeLaundryJob = 'complete_laundry_job';
 
   static const upsertAttachmentMetadata = 'upsert_attachment_metadata';
+
+  // Sync control RPCs (not enqueued in local_outbox_ops)
+  static const registerDevice = 'register_device';
+  static const pullChanges = 'pull_changes';
+}
+
+/// Canonical Supabase RPC parameter names.
+abstract final class SyncRpcParams {
+  static const operationId = 'p_operation_id';
+  static const payload = 'p_payload';
+  static const deviceId = 'p_device_id';
+  static const name = 'p_name';
+  static const platform = 'p_platform';
+  static const lastPulledSeq = 'p_last_pulled_seq';
+  static const branchId = 'p_branch_id';
+}
+
+/// Parent-before-child table order returned by `pull_changes`.
+abstract final class SyncTableNames {
+  static const organizations = 'organizations';
+  static const branches = 'branches';
+  static const roles = 'roles';
+  static const rolePermissions = 'role_permissions';
+  static const employees = 'employees';
+  static const productCategories = 'product_categories';
+  static const products = 'products';
+  static const productVariants = 'product_variants';
+  static const customers = 'customers';
+  static const physicalUnits = 'physical_units';
+  static const orders = 'orders';
+  static const orderLines = 'order_lines';
+  static const orderLinePieceChecks = 'order_line_piece_checks';
+  static const unitConflicts = 'unit_conflicts';
+  static const stockMovements = 'stock_movements';
+  static const tailoringJobs = 'tailoring_jobs';
+  static const laundryJobs = 'laundry_jobs';
+  static const cashSessions = 'cash_sessions';
+  static const payments = 'payments';
+  static const attachments = 'attachments';
+
+  /// Ordered so every foreign-key parent is inserted before its children.
+  static const List<String> pullOrder = [
+    organizations,
+    branches,
+    roles,
+    rolePermissions,
+    employees,
+    productCategories,
+    products,
+    productVariants,
+    customers,
+    physicalUnits,
+    orders,
+    orderLines,
+    orderLinePieceChecks,
+    unitConflicts,
+    stockMovements,
+    tailoringJobs,
+    laundryJobs,
+    cashSessions,
+    payments,
+    attachments,
+  ];
 }
 
 /// Canonical JSON keys shared across outbox payloads and Supabase RPC params.
@@ -116,7 +179,24 @@ abstract final class SyncPayloadKeys {
   static const discountAmount = 'discount_amount';
   static const totalAmount = 'total_amount';
   static const lineIds = 'line_ids';
+  static const lines = 'lines';
+  static const serviceDescription = 'service_description';
+  static const unitPrice = 'unit_price';
+  static const fittingDate = 'fitting_date';
+  static const handoverDate = 'handover_date';
+  static const returnDueDate = 'return_due_date';
+  static const blockedFrom = 'blocked_from';
+  static const blockedTo = 'blocked_to';
   static const securityDeposit = 'security_deposit';
+
+  // Device registration & delta pull responses
+  static const deviceNum = 'device_num';
+  static const isRevoked = 'is_revoked';
+  static const platform = 'platform';
+  static const registeredAt = 'registered_at';
+  static const upToSeq = 'up_to_seq';
+  static const syncSeq = 'sync_seq';
+  static const applied = 'applied';
   static const handoverDoneAt = 'handover_done_at';
   static const handoverBy = 'handover_by';
   static const damageFee = 'damage_fee';

@@ -3,8 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/di/injection.dart';
+import '../core/sync/flutter_secure_token_storage.dart';
+import '../core/sync/supabase_secure_local_storage.dart';
 import 'app.dart';
 import 'config/app_config.dart';
 
@@ -16,12 +19,31 @@ Future<void> bootstrap() async {
     );
     yield LicenseEntryWithLineBreaks(['IBM Plex Sans Arabic'], license);
   });
+  final config = AppConfig.fromEnvironment(isRelease: kReleaseMode);
   final prefs = await SharedPreferences.getInstance();
+
+  SupabaseClient? supabaseClient;
+  if (config.hasSupabaseConfig) {
+    final secureStorage = const FlutterSecureTokenStorage();
+    await Supabase.initialize(
+      url: config.supabaseUrl,
+      anonKey: config.supabaseAnonKey,
+      authOptions: FlutterAuthClientOptions(
+        localStorage: SupabaseSecureLocalStorage(secureStorage),
+      ),
+    );
+    supabaseClient = Supabase.instance.client;
+  }
+
   final container = GetIt.asNewInstance();
-  registerDependencies(container, prefs: prefs);
+  registerDependencies(
+    container,
+    prefs: prefs,
+    supabaseClient: supabaseClient,
+  );
   runApp(
     FiveStarApp(
-      config: AppConfig.fromEnvironment(isRelease: kReleaseMode),
+      config: config,
       container: container,
     ),
   );

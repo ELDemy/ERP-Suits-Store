@@ -131,5 +131,6 @@
   "errorDatabaseFull": "مساحة التخزين ممتلئة",
   "errorDatabaseCorrupt": "تعذر قراءة قاعدة البيانات المحلية",
   "errorDatabaseIo": "خطأ أثناء الكتابة إلى التخزين المحلي",
-  "errorSyncNotProvisioned": "الجهاز غير مهيأ بعد لإصدار الفواتير أو الباركود"
+  "errorSyncNotProvisioned": "الجهاز غير مهيأ بعد لإصدار الفواتير أو الباركود",
+  "errorDeviceRevoked": "تم إيقاف هذا الجهاز من المزامنة، يرجى مراجعة الإدارة"
 }

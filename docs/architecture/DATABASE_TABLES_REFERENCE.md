@@ -108,7 +108,7 @@ Every synced table includes these common columns (with `organizations` using `id
 | --- | --- | --- | --- |
 | `id` | `UUID` / `TEXT` | `PK` | Unique per app installation. |
 | `org_id` | `UUID` / `TEXT` | `NOT NULL`, FK → `organizations` | Tenant boundary. |
-| `device_num` | `INT` / `INTEGER` | `NOT NULL`, `UNIQUE (org_id, device_num)` | Org-wide sequential number (independent of branch), formatted `000..999` in invoices and unpadded in barcodes. Guarantees zero invoice-number collisions even if the same tablet switches branches. Reinstall or backup restore allocates a **new** row. |
+| `device_num` | `INT` / `INTEGER` | `NOT NULL`, `UNIQUE (org_id, device_num)` | Org-wide sequential number (independent of branch), `00..99` per `register_device` (2-digit zero-padded in `{CAT}-{VARIANT}{DD}{SSSSS}` barcodes and 3-digit zero-padded `000..099` in `{BB}{DDD}{SSSSSS}` invoices). Guarantees zero barcode and invoice-number collisions even if the same tablet switches branches. Reinstall or backup restore allocates a **new** row. |
 | `name` | `TEXT` | `NOT NULL` | Human label (e.g., `"Cashier PC 1"`, `"Android Tablet 2"`). |
 | `platform` | `TEXT` | `NOT NULL CHECK ('windows' \| 'android')` | Identifies platform for support/audit. |
 | `is_revoked` | `BOOL` / `INTEGER` | `NOT NULL DEFAULT false` | Lets owner block lost/stolen devices from syncing. |
@@ -139,7 +139,7 @@ Every synced table includes these common columns (with `organizations` using `id
 | Column | PG / SQLite | Constraints | Why it exists |
 | --- | --- | --- | --- |
 | `role_id` | `UUID` / `TEXT` | `PK (part 1)`, FK → `roles` | Owning role. |
-| `permission_key` | `TEXT` | `PK (part 2)` | Normalized key (`can_discount`, `can_refund`, `can_cancel_order`, `can_resolve_conflicts`, `can_approve_cash_difference`, `can_edit_prices`, `can_manage_roles`, `can_manage_employees`, `can_view_all_branches`, `can_view_reports`). |
+| `permission_key` | `TEXT` | `PK (part 2)` | Normalized key (`can_discount`, `can_refund`, `can_cancel_order`, `can_resolve_conflicts`, `can_approve_cash_difference`, `can_edit_prices`, `can_manage_roles`, `can_manage_employees`, `can_view_all_branches`, `can_view_reports`, `can_view_customer_ids`). |
 | `org_id` | `UUID` / `TEXT` | `NOT NULL` | Tenant boundary + composite FK safety. |
 | + sync cols | — | — | Uses `archived_at` to soft-revoke a permission so revocations sync properly via `sync_seq` and can be re-enabled cleanly. |
 

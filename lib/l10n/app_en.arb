@@ -183,5 +183,6 @@
   "errorDatabaseFull": "Device storage is full",
   "errorDatabaseCorrupt": "Local database could not be read",
   "errorDatabaseIo": "Local storage write error",
-  "errorSyncNotProvisioned": "Device is not provisioned yet for invoices or barcodes"
+  "errorSyncNotProvisioned": "Device is not provisioned yet for invoices or barcodes",
+  "errorDeviceRevoked": "This device has been revoked from syncing; please contact the administrator"
 }
