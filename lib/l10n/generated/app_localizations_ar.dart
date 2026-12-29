@@ -425,4 +425,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorSyncNotProvisioned =>
       'الجهاز غير مهيأ بعد لإصدار الفواتير أو الباركود';
+
+  @override
+  String get errorDeviceRevoked =>
+      'تم إيقاف هذا الجهاز من المزامنة، يرجى مراجعة الإدارة';
 }

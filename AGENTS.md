@@ -11,7 +11,7 @@ These instructions apply throughout the repository. The project is an offline-fi
 5. **Develop Windows first for each feature.** Implement shared logic once and start with the Windows layout. The owner reviews Windows and then Android for the same feature. Preserve state across resizing. Mark a UI feature complete after the owner confirms the agreed checks on both platforms.
 
 6. **Keep project documentation current automatically.** Whenever the user agrees to, adds, changes or withdraws a project decision, feature or rule, update the relevant Markdown files in the same turn without waiting for a separate request. This applies during discussions and while implementation is awaiting approval. Honor explicit instructions to leave files unchanged.
-7. **The owner builds and runs the project and emulator.** Agents must never build, compile, launch or run the app, install it on a device, or start, run or interact with an emulator. This applies to direct commands, IDE actions, scripts and delegated tools. Leave runtime verification, including commands that execute project tests, to the owner. Agents can format source, check diffs and use static analysis within approved scope. Report build and runtime checks as awaiting owner verification.
+7. **The owner builds and runs the project and emulator.** Agents must never build, compile, launch or run the app, install it on a device, or start, run or interact with an emulator. This applies to direct commands, IDE actions, scripts and delegated tools. Leave app runtime and device verification to the owner. Agents can format source, check diffs, run static analysis, and run `flutter test` within approved scope. Report app build and runtime checks as awaiting owner verification.
 
 ## Recording decisions
 

@@ -24,7 +24,7 @@ class SupabaseAttachmentPresignServiceImpl implements AttachmentPresignService {
         StoragePayloadKeys.purpose: purpose,
         StoragePayloadKeys.storagePath: storagePath,
         StoragePayloadKeys.contentType: contentType,
-        if (branchId != null) StoragePayloadKeys.branchId: branchId,
+        StoragePayloadKeys.branchId: ?branchId,
       });
 
   @override
@@ -39,7 +39,7 @@ class SupabaseAttachmentPresignServiceImpl implements AttachmentPresignService {
         StoragePayloadKeys.ownerType: ownerType,
         StoragePayloadKeys.purpose: purpose,
         StoragePayloadKeys.storagePath: storagePath,
-        if (branchId != null) StoragePayloadKeys.branchId: branchId,
+        StoragePayloadKeys.branchId: ?branchId,
       });
 
   Future<PresignedAttachmentUrl> _invoke(Map<String, Object?> body) async {

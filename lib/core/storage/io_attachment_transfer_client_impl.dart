@@ -7,9 +7,8 @@ import 'attachment_transfer_client.dart';
 class IoAttachmentTransferClientImpl implements AttachmentTransferClient {
   IoAttachmentTransferClientImpl({
     HttpClient Function()? clientFactory,
-    Duration timeout = const Duration(seconds: 60),
-  })  : _clientFactory = clientFactory ?? HttpClient.new,
-        _timeout = timeout;
+    this._timeout = const Duration(seconds: 60),
+  }) : _clientFactory = clientFactory ?? HttpClient.new;
 
   final HttpClient Function() _clientFactory;
   final Duration _timeout;

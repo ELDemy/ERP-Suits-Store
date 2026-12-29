@@ -428,4 +428,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorSyncNotProvisioned =>
       'Device is not provisioned yet for invoices or barcodes';
+
+  @override
+  String get errorDeviceRevoked =>
+      'This device has been revoked from syncing; please contact the administrator';
 }

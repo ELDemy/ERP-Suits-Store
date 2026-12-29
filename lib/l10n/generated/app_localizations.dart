@@ -892,6 +892,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Device is not provisioned yet for invoices or barcodes'**
   String get errorSyncNotProvisioned;
+
+  /// No description provided for @errorDeviceRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has been revoked from syncing; please contact the administrator'**
+  String get errorDeviceRevoked;
 }
 
 class _AppLocalizationsDelegate

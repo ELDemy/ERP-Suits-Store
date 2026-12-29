@@ -9,12 +9,10 @@ import 'sync_remote_datasource.dart';
 /// commit-ordered delta pulls against Supabase.
 class SyncEngine {
   SyncEngine({
-    required SyncRemoteDataSource remote,
-    required SyncLocalStore local,
+    required this._remote,
+    required this._local,
     DateTime Function()? clock,
-  })  : _remote = remote,
-        _local = local,
-        _clock = clock ?? DateTime.now;
+  }) : _clock = clock ?? DateTime.now;
 
   final SyncRemoteDataSource _remote;
   final SyncLocalStore _local;

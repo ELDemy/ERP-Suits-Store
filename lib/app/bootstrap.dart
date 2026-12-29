@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -19,6 +20,7 @@ Future<void> bootstrap() async {
     );
     yield LicenseEntryWithLineBreaks(['IBM Plex Sans Arabic'], license);
   });
+  await dotenv.load(isOptional: true);
   final config = AppConfig.fromEnvironment(isRelease: kReleaseMode);
   final prefs = await SharedPreferences.getInstance();
 
@@ -27,7 +29,7 @@ Future<void> bootstrap() async {
     final secureStorage = const FlutterSecureTokenStorage();
     await Supabase.initialize(
       url: config.supabaseUrl,
-      anonKey: config.supabaseAnonKey,
+      publishableKey: config.supabaseAnonKey,
       authOptions: FlutterAuthClientOptions(
         localStorage: SupabaseSecureLocalStorage(secureStorage),
       ),

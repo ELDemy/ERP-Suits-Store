@@ -118,7 +118,7 @@ class DriftSyncLocalStoreImpl implements SyncLocalStore {
       final col = colsByName[entry.key];
       if (col == null) continue; // Ignore unknown future server columns safely.
       columns.add(entry.key);
-      values.add(_toSqliteValue(col.type, entry.value));
+      values.add(_toSqliteValue(col, entry.value));
     }
     if (columns.isEmpty) return;
 
@@ -139,9 +139,9 @@ class DriftSyncLocalStoreImpl implements SyncLocalStore {
     await _db.customStatement(sql, values);
   }
 
-  Object? _toSqliteValue(DriftSqlType type, Object? value) {
+  Object? _toSqliteValue(GeneratedColumn col, Object? value) {
     if (value == null) return null;
-    if (type == DriftSqlType.bool && value is bool) {
+    if (col.type == DriftSqlType.bool && value is bool) {
       return value ? 1 : 0;
     }
     if (value is Map || value is List) {

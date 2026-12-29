@@ -26,16 +26,12 @@ final class AttachmentUploadReport {
 /// Local files are ALWAYS kept until upload succeeds cleanly.
 class AttachmentSyncService {
   AttachmentSyncService({
-    required AttachmentRepository repository,
-    required AttachmentMetadataLookup metadataLookup,
-    required AttachmentPresignService presignService,
-    required AttachmentTransferClient transferClient,
+    required this._repository,
+    required this._metadataLookup,
+    required this._presignService,
+    required this._transferClient,
     DateTime Function()? clock,
-  })  : _repository = repository,
-        _metadataLookup = metadataLookup,
-        _presignService = presignService,
-        _transferClient = transferClient,
-        _clock = clock ?? DateTime.now;
+  }) : _clock = clock ?? DateTime.now;
 
   final AttachmentRepository _repository;
   final AttachmentMetadataLookup _metadataLookup;
