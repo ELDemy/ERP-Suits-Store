@@ -11,7 +11,11 @@ lib/
   shared/              reusable design system, layouts and common value types
   l10n/                Arabic and English ARB resources
   features/<name>/
-    presentation/      screens, layouts, widgets, Cubits and state
+    presentation/      screens and shared layout wrappers (100–150 lines max per file)
+      cubit/           `<name>_cubit.dart` and sealed `<name>_state.dart` hierarchy
+      components/      separate files for shared feature UI components (see AGENTS.md)
+      compact/         only when compact layout (`< compactWidth`) differs substantially
+      wide/            only when wide layout (`>= compactWidth`) differs substantially
     domain/            business types, policies and repository contracts as needed
     data/              repository implementations, mapping and data sources
 test/                  mirrors the behavior under test

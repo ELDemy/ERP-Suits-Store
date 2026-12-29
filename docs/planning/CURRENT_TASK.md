@@ -1,10 +1,11 @@
 # Current task
 
-**Active direction · Database & business logic · Slice 1 in progress (Phase 2 UI postponed)** — Owner postponed UI/design-system work and approved Slice 1 (local Drift database + pure Dart core rules) based on [DATABASE_SCHEMA.md](../architecture/DATABASE_SCHEMA.md), [DATABASE_TABLES_REFERENCE.md](../architecture/DATABASE_TABLES_REFERENCE.md), [OFFLINE_SYNC.md](../architecture/OFFLINE_SYNC.md), and [BUSINESS_RULES.md](../product/BUSINESS_RULES.md).
+**Active direction · Database & business logic · Slice 1 verified · Slice 2 plan awaiting approval (Phase 2 UI postponed)** — Owner verified Slice 1 (`flutter analyze` no issues; `flutter test test/core/` 26/26 passed; Drift dependencies and generated `app_database.g.dart` committed in `62f2c12`). Core schema and rules live in [DATABASE_SCHEMA.md](../architecture/DATABASE_SCHEMA.md), [DATABASE_TABLES_REFERENCE.md](../architecture/DATABASE_TABLES_REFERENCE.md), [OFFLINE_SYNC.md](../architecture/OFFLINE_SYNC.md), and [BUSINESS_RULES.md](../product/BUSINESS_RULES.md).
 
 - Confirmed: no same-day rental turnaround (`<=` inclusive overlap); separate `refund` kind with `amount > 0` for customer refunds; `is_reversal` + `reverses_payment_id` with `amount > 0` for data-entry mistakes; dynamic handover warning (no stored column on `order_lines`); local Drift first; Slice 1 dependencies approved (`drift`, `sqlite3_flutter_libs`, `path_provider`, `path`, `uuid`, `drift_dev`, `build_runner`).
 - Open note for Slice 3 (Supabase): confirm whether `physical_units.barcode` stays a non-unique index with conflict flagging or moves to padded/separated auto-barcodes.
 - **Postponed · Phase 2 · Design system** — Lean scope remains confirmed in [DESIGN_SYSTEM.md](../design/DESIGN_SYSTEM.md) and [COMPONENT_CATALOG.md](../design/COMPONENT_CATALOG.md) for when UI work resumes. No Phase 2 code or packages have been added.
+- **Presentation & Cubit rules applied** — Presentation-layer files stay at 100–150 lines max with components extracted under `components/`, `StatelessWidget` classes replacing widget helper functions, `compact/` & `wide/` folders only when layouts diverge across `compactWidth` (`720.0`), and Cubits in dedicated `cubit/` folders emitting sealed `<Name>State` hierarchies. Existing UI and Cubits (`CashierCubit`, `LocaleCubit`) refactored (awaiting owner `flutter test test/widget_test.dart` and Windows check).
 
 ---
 
