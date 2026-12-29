@@ -1,6 +1,5 @@
 import '../../../../core/database/transaction_runner.dart';
 import '../../../../core/domain/arabic_text.dart';
-import '../../../../core/domain/erp_enums.dart';
 import '../../../../core/errors/errors.dart';
 import '../../../../core/sync/local_sequence_service.dart';
 import '../../../../core/sync/outbox_writer.dart';
@@ -32,13 +31,9 @@ class CatalogRepositoryImpl implements CatalogRepository {
   ) =>
       safeCall(() {
         final now = actor.nowIso();
-        final category = ProductCategoryEntity(
+        final category = params.toEntity(
           id: params.id ?? ActingContext.newId(),
-          orgId: actor.orgId,
-          nameAr: params.nameAr.trim(),
-          nameEn: params.nameEn.trim(),
-          codePrefix: params.codePrefix.trim().toUpperCase(),
-          pieceChecklistJson: params.pieceChecklistJson,
+          actor: actor,
         );
         return _transactions.run(() async {
           final saved = await _local.insertCategory(
@@ -64,21 +59,9 @@ class CatalogRepositoryImpl implements CatalogRepository {
   ) =>
       safeCall(() {
         final now = actor.nowIso();
-        final trimmedName = params.name.trim();
-        final product = ProductEntity(
+        final product = params.toEntity(
           id: params.id ?? ActingContext.newId(),
-          orgId: actor.orgId,
-          categoryId: params.categoryId,
-          name: trimmedName,
-          nameSearch: normalizeArabicSearch(trimmedName),
-          brand: params.brand,
-          description: params.description,
-          isRentable: params.isRentable,
-          purchasePrice: params.purchasePrice,
-          wholesalePrice: params.wholesalePrice,
-          salePrice: params.salePrice,
-          rentalPrice: params.rentalPrice,
-          defaultDeposit: params.defaultDeposit,
+          actor: actor,
         );
         return _transactions.run(() async {
           final saved = await _local.insertProduct(
@@ -106,14 +89,9 @@ class CatalogRepositoryImpl implements CatalogRepository {
   ) =>
       safeCall(() {
         final now = actor.nowIso();
-        final variant = ProductVariantEntity(
+        final variant = params.toEntity(
           id: params.id ?? ActingContext.newId(),
-          orgId: actor.orgId,
-          productId: params.productId,
-          color: params.color.trim(),
-          size: params.size.trim(),
-          sku: params.sku,
-          lowStockThreshold: params.lowStockThreshold,
+          actor: actor,
         );
         return _transactions.run(() async {
           final saved = await _local.insertVariant(
@@ -165,14 +143,10 @@ class CatalogRepositoryImpl implements CatalogRepository {
               existingUnitId: duplicate.id,
             );
           }
-          final unit = PhysicalUnitEntity(
+          final unit = params.toEntity(
             id: unitId,
-            orgId: actor.orgId,
-            variantId: params.variantId,
-            branchId: actor.branchId,
             barcode: barcode,
-            status: PhysicalUnitStatus.available,
-            conditionNote: params.conditionNote,
+            actor: actor,
           );
           final saved = await _local.insertUnitWithMovement(
             unit: unit,

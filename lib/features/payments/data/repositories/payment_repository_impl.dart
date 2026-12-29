@@ -35,21 +35,10 @@ class PaymentRepositoryImpl implements PaymentRepository {
           throw ValidationError.requiredField;
         }
         final now = actor.nowIso();
-        final payment = PaymentEntity(
+        final payment = params.toEntity(
           id: params.id ?? ActingContext.newId(),
-          orgId: actor.orgId,
-          branchId: actor.branchId,
-          orderId: params.orderId,
-          orderLineId: params.orderLineId,
-          cashSessionId: params.cashSessionId,
-          kind: params.kind,
-          method: params.method,
-          amount: params.amount,
-          isReversal: params.isReversal,
-          reversesPaymentId: params.reversesPaymentId,
-          reference: params.reference,
-          note: params.note,
-          recordedAt: now,
+          actor: actor,
+          now: now,
         );
 
         return _transactions.run(() async {

@@ -1,5 +1,4 @@
 import '../../../../core/database/transaction_runner.dart';
-import '../../../../core/domain/availability_rules.dart';
 import '../../../../core/errors/errors.dart';
 import '../../../../core/sync/outbox_writer.dart';
 import '../../../../core/sync/sync_constants.dart';
@@ -31,24 +30,9 @@ class WorkshopJobRepositoryImpl implements WorkshopJobRepository {
   ) =>
       safeCall(() {
         final now = actor.nowIso();
-        final job = TailoringJobEntity(
+        final job = params.toEntity(
           id: params.id ?? ActingContext.newId(),
-          orgId: actor.orgId,
-          branchId: actor.branchId,
-          orderLineId: params.orderLineId,
-          physicalUnitId: params.physicalUnitId,
-          customerId: params.customerId,
-          itemDescription: params.itemDescription,
-          tailorName: params.tailorName,
-          measurementsJson: params.measurementsJson,
-          alterationNotes: params.alterationNotes,
-          sendDate: params.sendDate == null
-              ? null
-              : formatIsoDate(params.sendDate!),
-          expectedReturnDate: params.expectedReturnDate == null
-              ? null
-              : formatIsoDate(params.expectedReturnDate!),
-          cost: params.cost,
+          actor: actor,
         );
 
         return _transactions.run(() async {
@@ -127,23 +111,9 @@ class WorkshopJobRepositoryImpl implements WorkshopJobRepository {
   ) =>
       safeCall(() {
         final now = actor.nowIso();
-        final job = LaundryJobEntity(
+        final job = params.toEntity(
           id: params.id ?? ActingContext.newId(),
-          orgId: actor.orgId,
-          branchId: actor.branchId,
-          orderLineId: params.orderLineId,
-          physicalUnitId: params.physicalUnitId,
-          customerId: params.customerId,
-          itemDescription: params.itemDescription,
-          laundryName: params.laundryName,
-          phase: params.phase,
-          sendDate: params.sendDate == null
-              ? null
-              : formatIsoDate(params.sendDate!),
-          expectedReturnDate: params.expectedReturnDate == null
-              ? null
-              : formatIsoDate(params.expectedReturnDate!),
-          notes: params.notes,
+          actor: actor,
         );
 
         return _transactions.run(() async {

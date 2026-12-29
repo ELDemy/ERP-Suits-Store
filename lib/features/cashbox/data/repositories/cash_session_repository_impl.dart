@@ -30,14 +30,10 @@ class CashSessionRepositoryImpl implements CashSessionRepository {
       safeCall(() {
         if (params.openingCash < 0) throw ValidationError.invalidAmount;
         final now = actor.nowIso();
-        final session = CashSessionEntity(
+        final session = params.toEntity(
           id: params.id ?? ActingContext.newId(),
-          orgId: actor.orgId,
-          branchId: actor.branchId,
-          employeeId: actor.employeeId,
-          openedAt: now,
-          openingCash: params.openingCash,
-          status: CashSessionStatus.open,
+          actor: actor,
+          now: now,
         );
         return _transactions.run(() async {
           final existing = await _local.findOpenForEmployee(

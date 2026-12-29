@@ -5,6 +5,38 @@ import '../../../../core/domain/erp_enums.dart';
 import '../../../../core/sync/sync_constants.dart';
 import '../../../../core/sync/sync_metadata.dart';
 import '../../domain/entities/attachment_entity.dart';
+import '../../domain/params/attachment_params.dart';
+
+extension RecordAttachmentParamsMapper on RecordAttachmentParams {
+  AttachmentEntity toMetadataEntity({
+    required String id,
+    required ActingContext actor,
+    required String now,
+  }) =>
+      AttachmentEntity(
+        id: id,
+        orgId: actor.orgId,
+        branchId: branchScoped ? actor.branchId : null,
+        ownerType: ownerType,
+        ownerId: ownerId,
+        purpose: purpose,
+        mimeType: mimeType,
+        byteSize: byteSize,
+        createdAt: now,
+        editedAt: now,
+      );
+
+  LocalAttachmentFileEntity toLocalFileEntity({
+    required String attachmentId,
+    required String now,
+  }) =>
+      LocalAttachmentFileEntity(
+        attachmentId: attachmentId,
+        localPath: localPath,
+        uploadStatus: AttachmentUploadStatus.pending,
+        updatedAt: now,
+      );
+}
 
 extension AttachmentRowMapper on Attachment {
   AttachmentEntity toEntity() => AttachmentEntity(

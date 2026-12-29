@@ -1,5 +1,4 @@
 import '../../../../core/database/transaction_runner.dart';
-import '../../../../core/domain/erp_enums.dart';
 import '../../../../core/errors/errors.dart';
 import '../../../../core/sync/outbox_writer.dart';
 import '../../../../core/sync/sync_constants.dart';
@@ -29,23 +28,14 @@ class AttachmentRepositoryImpl implements AttachmentRepository {
       safeCall(() {
         final now = actor.nowIso();
         final attachmentId = params.id ?? ActingContext.newId();
-        final metadata = AttachmentEntity(
+        final metadata = params.toMetadataEntity(
           id: attachmentId,
-          orgId: actor.orgId,
-          branchId: params.branchScoped ? actor.branchId : null,
-          ownerType: params.ownerType,
-          ownerId: params.ownerId,
-          purpose: params.purpose,
-          mimeType: params.mimeType,
-          byteSize: params.byteSize,
-          createdAt: now,
-          editedAt: now,
+          actor: actor,
+          now: now,
         );
-        final localFile = LocalAttachmentFileEntity(
+        final localFile = params.toLocalFileEntity(
           attachmentId: attachmentId,
-          localPath: params.localPath,
-          uploadStatus: AttachmentUploadStatus.pending,
-          updatedAt: now,
+          now: now,
         );
 
         return _transactions.run(() async {

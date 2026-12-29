@@ -5,6 +5,24 @@ import '../../../../core/domain/erp_enums.dart';
 import '../../../../core/sync/sync_constants.dart';
 import '../../../../core/sync/sync_metadata.dart';
 import '../../domain/entities/cash_session_entity.dart';
+import '../../domain/params/cash_session_params.dart';
+
+extension OpenCashSessionParamsMapper on OpenCashSessionParams {
+  CashSessionEntity toEntity({
+    required String id,
+    required ActingContext actor,
+    required String now,
+  }) =>
+      CashSessionEntity(
+        id: id,
+        orgId: actor.orgId,
+        branchId: actor.branchId,
+        employeeId: actor.employeeId,
+        openedAt: now,
+        openingCash: openingCash,
+        status: CashSessionStatus.open,
+      );
+}
 
 extension CashSessionRowMapper on CashSession {
   CashSessionEntity toEntity() => CashSessionEntity(

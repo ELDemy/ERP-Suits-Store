@@ -1,10 +1,84 @@
 import 'package:drift/drift.dart';
 
 import '../../../../core/database/app_database.dart';
+import '../../../../core/domain/arabic_text.dart';
 import '../../../../core/domain/erp_enums.dart';
 import '../../../../core/sync/sync_constants.dart';
 import '../../../../core/sync/sync_metadata.dart';
 import '../../domain/entities/catalog_entities.dart';
+import '../../domain/params/catalog_params.dart';
+
+extension CreateCategoryParamsMapper on CreateCategoryParams {
+  ProductCategoryEntity toEntity({
+    required String id,
+    required ActingContext actor,
+  }) =>
+      ProductCategoryEntity(
+        id: id,
+        orgId: actor.orgId,
+        nameAr: nameAr.trim(),
+        nameEn: nameEn.trim(),
+        codePrefix: codePrefix.trim().toUpperCase(),
+        pieceChecklistJson: pieceChecklistJson,
+      );
+}
+
+extension CreateProductParamsMapper on CreateProductParams {
+  ProductEntity toEntity({
+    required String id,
+    required ActingContext actor,
+  }) {
+    final trimmedName = name.trim();
+    return ProductEntity(
+      id: id,
+      orgId: actor.orgId,
+      categoryId: categoryId,
+      name: trimmedName,
+      nameSearch: normalizeArabicSearch(trimmedName),
+      brand: brand,
+      description: description,
+      isRentable: isRentable,
+      purchasePrice: purchasePrice,
+      wholesalePrice: wholesalePrice,
+      salePrice: salePrice,
+      rentalPrice: rentalPrice,
+      defaultDeposit: defaultDeposit,
+    );
+  }
+}
+
+extension CreateVariantParamsMapper on CreateVariantParams {
+  ProductVariantEntity toEntity({
+    required String id,
+    required ActingContext actor,
+  }) =>
+      ProductVariantEntity(
+        id: id,
+        orgId: actor.orgId,
+        productId: productId,
+        color: color.trim(),
+        size: size.trim(),
+        sku: sku,
+        lowStockThreshold: lowStockThreshold,
+      );
+}
+
+extension CreatePhysicalUnitParamsMapper on CreatePhysicalUnitParams {
+  PhysicalUnitEntity toEntity({
+    required String id,
+    required String barcode,
+    required ActingContext actor,
+  }) =>
+      PhysicalUnitEntity(
+        id: id,
+        orgId: actor.orgId,
+        variantId: variantId,
+        branchId: actor.branchId,
+        barcode: barcode,
+        status: PhysicalUnitStatus.available,
+        conditionNote: conditionNote,
+      );
+}
 
 extension ProductCategoryRowMapper on ProductCategory {
   ProductCategoryEntity toEntity() => ProductCategoryEntity(

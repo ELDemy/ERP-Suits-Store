@@ -63,22 +63,13 @@ class OrderRepositoryImpl implements OrderRepository {
             branchNum: params.branchNum,
           );
           final order = await _local.insertOrder(
-            OrderEntity(
+            params.toOrderEntity(
               id: orderId,
-              orgId: actor.orgId,
-              branchId: actor.branchId,
-              customerId: params.customerId,
-              orderType: params.orderType,
               invoiceNumber: invoiceNumber,
-              paperInvoiceRef: params.paperInvoiceRef,
               subtotal: subtotal,
-              discountType: params.discountType,
-              discountValue: params.discountValue,
               discountAmount: discountAmount,
-              discountReason: params.discountReason,
               totalAmount: totalAmount,
-              status: OrderStatus.active,
-              notes: params.notes,
+              actor: actor,
             ),
             actor: actor,
             now: now,
@@ -121,32 +112,12 @@ class OrderRepositoryImpl implements OrderRepository {
             }
 
             await _local.insertOrderLine(
-              OrderLineEntity(
+              input.toEntity(
                 id: lineId,
-                orgId: actor.orgId,
-                branchId: actor.branchId,
                 orderId: orderId,
-                physicalUnitId: input.physicalUnitId,
-                serviceDescription: input.serviceDescription,
-                unitPrice: input.unitPrice,
-                securityDeposit: input.securityDeposit,
-                damageFee: 0,
-                stage: OrderLineStage.booked,
-                fittingDate: input.fittingDate == null
-                    ? null
-                    : formatIsoDate(input.fittingDate!),
-                fittingTime: input.fittingTime,
-                handoverDate: input.handoverDate == null
-                    ? null
-                    : formatIsoDate(input.handoverDate!),
-                handoverTime: input.handoverTime,
-                returnDueDate: input.returnDueDate == null
-                    ? null
-                    : formatIsoDate(input.returnDueDate!),
-                returnDueTime: input.returnDueTime,
-                blockedFrom: fromDate == null ? null : formatIsoDate(fromDate),
-                blockedTo: toDate == null ? null : formatIsoDate(toDate),
-                notes: input.notes,
+                actor: actor,
+                blockedFrom: fromDate,
+                blockedTo: toDate,
               ),
               actor: actor,
               now: now,

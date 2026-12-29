@@ -1,10 +1,59 @@
 import 'package:drift/drift.dart';
 
 import '../../../../core/database/app_database.dart';
+import '../../../../core/domain/availability_rules.dart';
 import '../../../../core/domain/erp_enums.dart';
 import '../../../../core/sync/sync_constants.dart';
 import '../../../../core/sync/sync_metadata.dart';
 import '../../domain/entities/workshop_job_entities.dart';
+import '../../domain/params/workshop_job_params.dart';
+
+extension CreateTailoringJobParamsMapper on CreateTailoringJobParams {
+  TailoringJobEntity toEntity({
+    required String id,
+    required ActingContext actor,
+  }) =>
+      TailoringJobEntity(
+        id: id,
+        orgId: actor.orgId,
+        branchId: actor.branchId,
+        orderLineId: orderLineId,
+        physicalUnitId: physicalUnitId,
+        customerId: customerId,
+        itemDescription: itemDescription,
+        tailorName: tailorName,
+        measurementsJson: measurementsJson,
+        alterationNotes: alterationNotes,
+        sendDate: sendDate == null ? null : formatIsoDate(sendDate!),
+        expectedReturnDate: expectedReturnDate == null
+            ? null
+            : formatIsoDate(expectedReturnDate!),
+        cost: cost,
+      );
+}
+
+extension CreateLaundryJobParamsMapper on CreateLaundryJobParams {
+  LaundryJobEntity toEntity({
+    required String id,
+    required ActingContext actor,
+  }) =>
+      LaundryJobEntity(
+        id: id,
+        orgId: actor.orgId,
+        branchId: actor.branchId,
+        orderLineId: orderLineId,
+        physicalUnitId: physicalUnitId,
+        customerId: customerId,
+        itemDescription: itemDescription,
+        laundryName: laundryName,
+        phase: phase,
+        sendDate: sendDate == null ? null : formatIsoDate(sendDate!),
+        expectedReturnDate: expectedReturnDate == null
+            ? null
+            : formatIsoDate(expectedReturnDate!),
+        notes: notes,
+      );
+}
 
 extension TailoringJobRowMapper on TailoringJob {
   TailoringJobEntity toEntity() => TailoringJobEntity(

@@ -21,13 +21,11 @@ final class CashSessionLocalDataSourceImpl
     required String orgId,
     required String branchId,
     required String employeeId,
-  }) async =>
-      (await _dao.findOpenForEmployee(
-        orgId: orgId,
-        branchId: branchId,
-        employeeId: employeeId,
-      ))
-          ?.toEntity();
+  }) async => (await _dao.findOpenForEmployee(
+    orgId: orgId,
+    branchId: branchId,
+    employeeId: employeeId,
+  ))?.toEntity();
 
   @override
   Future<CashSessionEntity> insert(
@@ -43,9 +41,10 @@ final class CashSessionLocalDataSourceImpl
   Future<CashSessionEntity?> findById({
     required String orgId,
     required String sessionId,
-  }) async =>
-      (await _dao.findSessionById(orgId: orgId, sessionId: sessionId))
-          ?.toEntity();
+  }) async => (await _dao.findSessionById(
+    orgId: orgId,
+    sessionId: sessionId,
+  ))?.toEntity();
 
   @override
   Future<CashSessionEntity?> findAnyById(String sessionId) async =>
@@ -90,17 +89,15 @@ final class CashSessionLocalDataSourceImpl
     String? note,
     required ActingContext actor,
     required String now,
-  }) =>
-      _dao.updateSessionById(
-        sessionId,
-        CashSessionsCompanion(
-          diffApprovedBy: Value(actor.employeeId),
-          diffApprovedAt: Value(now),
-          diffNote: Value(note),
-          editedAt: Value(now),
-          updatedBy: Value(actor.employeeId),
-          deviceId: Value(actor.deviceId),
-        ),
-      );
+  }) => _dao.updateSessionById(
+    sessionId,
+    CashSessionsCompanion(
+      diffApprovedBy: Value(actor.employeeId),
+      diffApprovedAt: Value(now),
+      diffNote: Value(note),
+      editedAt: Value(now),
+      updatedBy: Value(actor.employeeId),
+      deviceId: Value(actor.deviceId),
+    ),
+  );
 }
-
