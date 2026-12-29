@@ -15,6 +15,7 @@ Start at [AGENTS.md](../AGENTS.md) for contributor rules and [current task](plan
 | How do features, Cubits and dependencies fit together? | [Architecture](architecture/ARCHITECTURE.md) |
 | What is the proposed database schema? | [Core database schema (review draft)](architecture/DATABASE_SCHEMA.md) and [column-by-column table reference](architecture/DATABASE_TABLES_REFERENCE.md) |
 | What happens without internet? | [Offline operation and synchronization](architecture/OFFLINE_SYNC.md) |
+| How should photos, IDs, invoices and Storage work? | [Attachments, photos and file storage guide](architecture/ATTACHMENTS_AND_STORAGE.md) |
 | What should screens look like? | [Design system and display density](design/DESIGN_SYSTEM.md) |
 | Which controls and layouts should we reuse? | [Component catalog](design/COMPONENT_CATALOG.md) |
 | How do I run the project? | [Local setup](development/SETUP.md) |

@@ -503,7 +503,7 @@ deposit_held = SUM(deposit_in - damage_deduction - deposit_refund)  [per line]
 ---
 
 ### 22. `attachments`
-**Role:** Synced metadata for photos/documents (paper invoices, product photos, damage photos). Actual binary files live in Supabase Storage and locally via `local_attachment_files`.  
+**Role:** Synced metadata for photos/documents (paper invoices, customer/employee IDs, product photos, damage photos). Actual binary files live in Supabase Storage and locally via `local_attachment_files`. See [ATTACHMENTS_AND_STORAGE.md](ATTACHMENTS_AND_STORAGE.md) for bucket security, cropping, compression, and plan sizing notes.  
 **Sync scope:** `branch_id IS NULL` = shared (product/customer photos); `branch_id IS NOT NULL` = branch-scoped (order/line/piece-check/job photos).
 
 | Column | PG / SQLite | Constraints | Why it exists |
@@ -511,9 +511,9 @@ deposit_held = SUM(deposit_in - damage_deduction - deposit_refund)  [per line]
 | `id` | `UUID` / `TEXT` | `PK` | Offline-safe attachment ID (also filename stem in Storage). |
 | `org_id` | `UUID` / `TEXT` | `NOT NULL` | Tenant boundary & Storage folder prefix (`{org_id}/{owner_type}/{id}.{ext}`). |
 | `branch_id` | `UUID` / `TEXT` | `NULL`, FK → `branches` | Controls scoped delta pulls. |
-| `owner_type` | `TEXT` | `NOT NULL` | Polymorphic parent (`'product'`, `'customer'`, `'order'`, `'order_line'`, `'piece_check'`, `'tailoring_job'`, `'laundry_job'`). |
+| `owner_type` | `TEXT` | `NOT NULL` | Polymorphic parent (`'product'`, `'product_variant'`, `'customer'`, `'employee'`, `'order'`, `'order_line'`, `'piece_check'`, `'tailoring_job'`, `'laundry_job'`). No Drift `CHECK` constraint so new types fit cleanly. |
 | `owner_id` | `UUID` / `TEXT` | `NOT NULL` | ID of the owning record. |
-| `purpose` | `TEXT` | `NOT NULL` | Meaning (e.g., `'paper_invoice'`, `'product_photo'`, `'damage_before'`, `'damage_after'`). |
+| `purpose` | `TEXT` | `NOT NULL` | Meaning (e.g., `'paper_invoice'`, `'national_id_front'`, `'national_id_back'`, `'product_photo'`, `'damage_before'`, `'damage_after'`). |
 | `storage_path` | `TEXT` | `NULL` | Populated once uploaded to Supabase Storage. |
 | `mime_type` | `TEXT` | `NOT NULL` | File MIME type (e.g., `'image/jpeg'`). |
 | `byte_size` | `BIGINT` / `INTEGER` | `NOT NULL` | Compressed file size for transfer diagnostics. |

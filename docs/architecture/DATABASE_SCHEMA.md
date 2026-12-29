@@ -87,7 +87,7 @@
     - **Scoped pull:** Non-owner devices pull customers + shared reference tables (catalog, categories, variants, roles, permissions, org, branches) + current branch's data. Owner devices pull **all branches** and filter locally in Drift.
     - **Dependency-scoped failure holding:** Each outbox entry lists IDs it `writes` and `needs`. A failed entry holds back **only operations that depend on it** (transitively). Network errors stop and retry later.
     - **Last edit wins by raw client device `edited_at`** (no server time cap, no changed-field merging). Rejected older edits bump the stored row's `sync_seq` so the losing device pulls the winner back.
-33. **Attachments:** Compress on capture, save locally in app-owned storage, sync DB metadata first, upload binaries in a separate retryable queue. Keep `local_path`, `upload_status`, `last_error` in a **device-only table** (`local_attachment_files`).
+33. **Attachments:** Compress on capture, save locally in app-owned storage, sync DB metadata first, upload binaries in a separate retryable queue. Keep `local_path`, `upload_status`, `last_error` in a **device-only table** (`local_attachment_files`). See [ATTACHMENTS_AND_STORAGE.md](ATTACHMENTS_AND_STORAGE.md) for sensitive ID access notes, cropping/compression guidance, and Supabase Free vs. Pro sizing.
 
 ---
 
