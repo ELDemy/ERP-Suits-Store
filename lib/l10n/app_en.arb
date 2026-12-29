@@ -96,5 +96,48 @@
         "type": "String"
       }
     }
-  }
+  },
+  "displayDensity": "Display density",
+  "densityCompact": "Compact",
+  "densityComfortable": "Comfortable",
+  "densitySpacious": "Spacious",
+  "componentPlayground": "Component playground",
+  "playgroundBrand": "Brand",
+  "playgroundActions": "Actions and statuses",
+  "playgroundPrimary": "Primary action",
+  "playgroundSecondary": "Secondary action",
+  "playgroundDestructive": "Sample delete",
+  "playgroundLoading": "Toggle loading",
+  "playgroundDisabled": "Disabled",
+  "statusError": "Needs review",
+  "playgroundFields": "Fields",
+  "playgroundCustomerName": "Customer name",
+  "fieldRequired": "This field is required",
+  "playgroundPhone": "Phone number",
+  "invalidPhoneNumber": "Phone number must start with 01 and be 11 digits",
+  "playgroundAmount": "Amount",
+  "playgroundQuantity": "Quantity",
+  "decreaseQuantity": "Decrease quantity",
+  "increaseQuantity": "Increase quantity",
+  "playgroundSubmit": "Test submit",
+  "playgroundSubmitted": "Saved sample: {amount}",
+  "@playgroundSubmitted": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "playgroundOverlays": "Overlays and states",
+  "playgroundConfirm": "Confirm dialog",
+  "playgroundDialogMessage": "Press Esc to dismiss without confirming.",
+  "playgroundOpenSheet": "Open side panel / sheet",
+  "playgroundSheetBody": "Shows as a side panel on wide screens and a bottom sheet on compact screens.",
+  "close": "Close",
+  "retry": "Retry",
+  "playgroundEmptyTitle": "No records yet",
+  "playgroundEmptyMessage": "This is a sample empty state.",
+  "playgroundErrorTitle": "Could not load data",
+  "playgroundErrorMessage": "This is a sample error state with retry.",
+  "playgroundReferenceList": "Appointments reference"
 }

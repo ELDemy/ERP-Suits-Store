@@ -6,3 +6,4 @@ class LocaleCubit extends Cubit<Locale> {
 
   void selectLanguage(Locale locale) => emit(locale);
 }
+

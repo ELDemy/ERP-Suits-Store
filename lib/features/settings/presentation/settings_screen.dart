@@ -1,12 +1,16 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/locale/locale_cubit.dart';
+import '../../../app/locale/cubit/locale_cubit.dart';
+import '../../../app/router/app_routes.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../../shared/design_system/page_content.dart';
+import '../../../shared/design_system/components/app_button.dart';
 import '../../../shared/design_system/loading_skeleton.dart';
-import '../../../shared/design_system/app_theme.dart';
+import '../../../shared/design_system/page_content.dart';
+import 'components/density_selector.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -18,11 +22,8 @@ class SettingsScreen extends StatelessWidget {
     return PageContent(
       title: l10n.settings,
       compactBack: const BackButton(),
+      wideBack: const BackButton(),
       loadingLayout: LoadingLayout.preferences,
-      actions: [
-        if (MediaQuery.sizeOf(context).width >= compactWidth)
-          const SelectionContainer.disabled(child: BackButton()),
-      ],
       children: [
         Row(
           children: [
@@ -59,6 +60,26 @@ class SettingsScreen extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: 24),
+        const Divider(),
+        const SizedBox(height: 24),
+        const DensitySelector(),
+        if (kDebugMode) ...[
+          const SizedBox(height: 24),
+          const Divider(),
+          const SizedBox(height: 24),
+          SelectionContainer.disabled(
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: AppButton(
+                label: l10n.componentPlayground,
+                icon: LucideIcons.palette,
+                variant: AppButtonVariant.secondary,
+                onPressed: () => context.push(AppRoutes.playground),
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

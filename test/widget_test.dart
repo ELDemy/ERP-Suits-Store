@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:suits_store/app/app.dart';
 import 'package:suits_store/app/config/app_config.dart';
 import 'package:suits_store/core/di/injection.dart';
+import 'package:suits_store/features/catalog/demo_catalog.dart';
 import 'package:suits_store/l10n/formatters.dart';
 import 'package:suits_store/l10n/generated/app_localizations.dart';
 import 'package:suits_store/shared/design_system/app_theme.dart';
@@ -21,16 +22,38 @@ const config = AppConfig(
   showDemo: true,
 );
 
+void setWindowSize(WidgetTester tester, Size size) {
+  tester.view.devicePixelRatio = 1.0;
+  tester.view.physicalSize = size;
+}
+
 Future<void> openApp(
   WidgetTester tester,
   Size size, {
   AppConfig appConfig = config,
 }) async {
-  await tester.binding.setSurfaceSize(size);
-  addTearDown(() => tester.binding.setSurfaceSize(null));
+  setWindowSize(tester, size);
+  addTearDown(() {
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
+  });
   final container = GetIt.asNewInstance();
   registerDependencies(container);
   await tester.pumpWidget(FiveStarApp(config: appConfig, container: container));
+  if (appConfig.showDemo) {
+    final context = tester.element(find.byType(Navigator).first);
+    final assets = <String>{
+      appConfig.logoAsset,
+      ?appConfig.compactLogoAsset,
+      for (final product in demoCatalog) product.photoAsset,
+    };
+    await tester.runAsync(
+      () => Future.wait(
+        assets.map((asset) => precacheImage(AssetImage(asset), context)),
+      ),
+    );
+    await tester.pump();
+  }
   await tester.pumpAndSettle();
 }
 
@@ -176,7 +199,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('اللغة'), findsOneWidget);
 
-      await tester.binding.setSurfaceSize(const Size(1160, 840));
+      setWindowSize(tester, const Size(1160, 840));
       await tester.pumpAndSettle();
       final more = find.widgetWithText(TextButton, 'المزيد');
       final button = tester.widget<TextButton>(more);
@@ -218,7 +241,7 @@ void main() {
     expect(find.text('معاينة · بيانات تجريبية'), findsOneWidget);
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
-    await tester.binding.setSurfaceSize(const Size(320, 760));
+    setWindowSize(tester, const Size(320, 760));
     await tester.pumpAndSettle();
     expect(find.text('Appointments'), findsOneWidget);
     expect(find.widgetWithText(TextButton, 'More'), findsOneWidget);
@@ -231,7 +254,7 @@ void main() {
       Directionality.of(tester.element(find.text('Product details'))),
       TextDirection.ltr,
     );
-    await tester.binding.setSurfaceSize(const Size(380, 760));
+    setWindowSize(tester, const Size(380, 760));
     await tester.pumpAndSettle();
     final back = find.byType(BackButton);
     final logo = find.bySemanticsLabel(config.brandName);

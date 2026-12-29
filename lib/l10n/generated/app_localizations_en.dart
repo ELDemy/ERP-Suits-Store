@@ -245,4 +245,118 @@ class AppLocalizationsEn extends AppLocalizations {
   String selectedCount(String count) {
     return '$count selected';
   }
+
+  @override
+  String get displayDensity => 'Display density';
+
+  @override
+  String get densityCompact => 'Compact';
+
+  @override
+  String get densityComfortable => 'Comfortable';
+
+  @override
+  String get densitySpacious => 'Spacious';
+
+  @override
+  String get componentPlayground => 'Component playground';
+
+  @override
+  String get playgroundBrand => 'Brand';
+
+  @override
+  String get playgroundActions => 'Actions and statuses';
+
+  @override
+  String get playgroundPrimary => 'Primary action';
+
+  @override
+  String get playgroundSecondary => 'Secondary action';
+
+  @override
+  String get playgroundDestructive => 'Sample delete';
+
+  @override
+  String get playgroundLoading => 'Toggle loading';
+
+  @override
+  String get playgroundDisabled => 'Disabled';
+
+  @override
+  String get statusError => 'Needs review';
+
+  @override
+  String get playgroundFields => 'Fields';
+
+  @override
+  String get playgroundCustomerName => 'Customer name';
+
+  @override
+  String get fieldRequired => 'This field is required';
+
+  @override
+  String get playgroundPhone => 'Phone number';
+
+  @override
+  String get invalidPhoneNumber =>
+      'Phone number must start with 01 and be 11 digits';
+
+  @override
+  String get playgroundAmount => 'Amount';
+
+  @override
+  String get playgroundQuantity => 'Quantity';
+
+  @override
+  String get decreaseQuantity => 'Decrease quantity';
+
+  @override
+  String get increaseQuantity => 'Increase quantity';
+
+  @override
+  String get playgroundSubmit => 'Test submit';
+
+  @override
+  String playgroundSubmitted(String amount) {
+    return 'Saved sample: $amount';
+  }
+
+  @override
+  String get playgroundOverlays => 'Overlays and states';
+
+  @override
+  String get playgroundConfirm => 'Confirm dialog';
+
+  @override
+  String get playgroundDialogMessage =>
+      'Press Esc to dismiss without confirming.';
+
+  @override
+  String get playgroundOpenSheet => 'Open side panel / sheet';
+
+  @override
+  String get playgroundSheetBody =>
+      'Shows as a side panel on wide screens and a bottom sheet on compact screens.';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get playgroundEmptyTitle => 'No records yet';
+
+  @override
+  String get playgroundEmptyMessage => 'This is a sample empty state.';
+
+  @override
+  String get playgroundErrorTitle => 'Could not load data';
+
+  @override
+  String get playgroundErrorMessage =>
+      'This is a sample error state with retry.';
+
+  @override
+  String get playgroundReferenceList => 'Appointments reference';
 }

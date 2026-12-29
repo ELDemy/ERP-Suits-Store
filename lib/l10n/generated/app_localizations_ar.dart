@@ -245,4 +245,117 @@ class AppLocalizationsAr extends AppLocalizations {
   String selectedCount(String count) {
     return 'تم اختيار $count من المنتجات';
   }
+
+  @override
+  String get displayDensity => 'كثافة العرض';
+
+  @override
+  String get densityCompact => 'مدمج';
+
+  @override
+  String get densityComfortable => 'عادي';
+
+  @override
+  String get densitySpacious => 'واسع';
+
+  @override
+  String get componentPlayground => 'معرض المكونات';
+
+  @override
+  String get playgroundBrand => 'الهوية';
+
+  @override
+  String get playgroundActions => 'الأزرار والحالات';
+
+  @override
+  String get playgroundPrimary => 'إجراء رئيسي';
+
+  @override
+  String get playgroundSecondary => 'إجراء ثانوي';
+
+  @override
+  String get playgroundDestructive => 'حذف تجريبي';
+
+  @override
+  String get playgroundLoading => 'تبديل التحميل';
+
+  @override
+  String get playgroundDisabled => 'معطل';
+
+  @override
+  String get statusError => 'يحتاج مراجعة';
+
+  @override
+  String get playgroundFields => 'الحقول';
+
+  @override
+  String get playgroundCustomerName => 'اسم العميل';
+
+  @override
+  String get fieldRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get playgroundPhone => 'رقم الهاتف';
+
+  @override
+  String get invalidPhoneNumber =>
+      'يجب أن يبدأ رقم الهاتف بـ 01 ويتكون من 11 رقماً';
+
+  @override
+  String get playgroundAmount => 'المبلغ';
+
+  @override
+  String get playgroundQuantity => 'الكمية';
+
+  @override
+  String get decreaseQuantity => 'تقليل الكمية';
+
+  @override
+  String get increaseQuantity => 'زيادة الكمية';
+
+  @override
+  String get playgroundSubmit => 'حفظ تجريبي';
+
+  @override
+  String playgroundSubmitted(String amount) {
+    return 'تم الحفظ التجريبي: $amount';
+  }
+
+  @override
+  String get playgroundOverlays => 'النوافذ والحالات';
+
+  @override
+  String get playgroundConfirm => 'نافذة تأكيد';
+
+  @override
+  String get playgroundDialogMessage => 'اضغط Esc للإغلاق بدون تأكيد.';
+
+  @override
+  String get playgroundOpenSheet => 'فتح لوحة جانبية / سفلية';
+
+  @override
+  String get playgroundSheetBody =>
+      'تظهر كلوحة جانبية على الشاشات العريضة وكورقة سفلية على الشاشات الضيقة.';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get playgroundEmptyTitle => 'لا توجد سجلات حالياً';
+
+  @override
+  String get playgroundEmptyMessage => 'هذا نموذج للحالة الفارغة.';
+
+  @override
+  String get playgroundErrorTitle => 'تعذر تحميل البيانات';
+
+  @override
+  String get playgroundErrorMessage =>
+      'هذا نموذج لحالة الخطأ مع إعادة المحاولة.';
+
+  @override
+  String get playgroundReferenceList => 'نموذج المواعيد';
 }

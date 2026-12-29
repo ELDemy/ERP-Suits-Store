@@ -1,4 +1,7 @@
 import 'package:go_router/go_router.dart';
+
+import '../router/app_routes.dart';
+
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,7 +25,7 @@ class MoreScreen extends StatelessWidget {
               leading: const Icon(LucideIcons.settings, color: AppColors.gold),
               title: Text(l10n.settings),
               trailing: const Icon(LucideIcons.chevronRightDir, size: 18),
-              onTap: () => context.goNamed('settings'),
+              onTap: () => context.goNamed(AppRoutes.settingsName),
             ),
           ),
         ),

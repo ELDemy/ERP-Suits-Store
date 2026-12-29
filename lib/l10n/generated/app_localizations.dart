@@ -556,6 +556,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} selected'**
   String selectedCount(String count);
+
+  /// No description provided for @displayDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Display density'**
+  String get displayDensity;
+
+  /// No description provided for @densityCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get densityCompact;
+
+  /// No description provided for @densityComfortable.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable'**
+  String get densityComfortable;
+
+  /// No description provided for @densitySpacious.
+  ///
+  /// In en, this message translates to:
+  /// **'Spacious'**
+  String get densitySpacious;
+
+  /// No description provided for @componentPlayground.
+  ///
+  /// In en, this message translates to:
+  /// **'Component playground'**
+  String get componentPlayground;
+
+  /// No description provided for @playgroundBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get playgroundBrand;
+
+  /// No description provided for @playgroundActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions and statuses'**
+  String get playgroundActions;
+
+  /// No description provided for @playgroundPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary action'**
+  String get playgroundPrimary;
+
+  /// No description provided for @playgroundSecondary.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary action'**
+  String get playgroundSecondary;
+
+  /// No description provided for @playgroundDestructive.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample delete'**
+  String get playgroundDestructive;
+
+  /// No description provided for @playgroundLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle loading'**
+  String get playgroundLoading;
+
+  /// No description provided for @playgroundDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get playgroundDisabled;
+
+  /// No description provided for @statusError.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get statusError;
+
+  /// No description provided for @playgroundFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields'**
+  String get playgroundFields;
+
+  /// No description provided for @playgroundCustomerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer name'**
+  String get playgroundCustomerName;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get fieldRequired;
+
+  /// No description provided for @playgroundPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get playgroundPhone;
+
+  /// No description provided for @invalidPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number must start with 01 and be 11 digits'**
+  String get invalidPhoneNumber;
+
+  /// No description provided for @playgroundAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get playgroundAmount;
+
+  /// No description provided for @playgroundQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get playgroundQuantity;
+
+  /// No description provided for @decreaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get decreaseQuantity;
+
+  /// No description provided for @increaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get increaseQuantity;
+
+  /// No description provided for @playgroundSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Test submit'**
+  String get playgroundSubmit;
+
+  /// No description provided for @playgroundSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved sample: {amount}'**
+  String playgroundSubmitted(String amount);
+
+  /// No description provided for @playgroundOverlays.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlays and states'**
+  String get playgroundOverlays;
+
+  /// No description provided for @playgroundConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm dialog'**
+  String get playgroundConfirm;
+
+  /// No description provided for @playgroundDialogMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Esc to dismiss without confirming.'**
+  String get playgroundDialogMessage;
+
+  /// No description provided for @playgroundOpenSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Open side panel / sheet'**
+  String get playgroundOpenSheet;
+
+  /// No description provided for @playgroundSheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows as a side panel on wide screens and a bottom sheet on compact screens.'**
+  String get playgroundSheetBody;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @playgroundEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No records yet'**
+  String get playgroundEmptyTitle;
+
+  /// No description provided for @playgroundEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a sample empty state.'**
+  String get playgroundEmptyMessage;
+
+  /// No description provided for @playgroundErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load data'**
+  String get playgroundErrorTitle;
+
+  /// No description provided for @playgroundErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a sample error state with retry.'**
+  String get playgroundErrorMessage;
+
+  /// No description provided for @playgroundReferenceList.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments reference'**
+  String get playgroundReferenceList;
 }
 
 class _AppLocalizationsDelegate

@@ -9,6 +9,24 @@ String westernDigits(String value) =>
 String formatAmount(int amount) =>
     NumberFormat.decimalPattern('en').format(amount);
 
+/// Formats integer piasters (`EGP x 100`) for customer-facing display.
+///
+/// Whole pounds are shown by default (piasters are not used in everyday
+/// Egyptian pricing). Fractional piasters are displayed only when
+/// [showPiastres] is `true` (e.g., discounted totals) and `piasters % 100 != 0`.
+String formatEgpFromPiasters(int piasters, {bool showPiastres = false}) {
+  final isNegative = piasters < 0;
+  final abs = piasters.abs();
+  final prefix = isNegative ? '-' : '';
+  final pounds = abs ~/ 100;
+  final remainder = abs % 100;
+  if (showPiastres && remainder != 0) {
+    final cents = remainder.toString().padLeft(2, '0');
+    return '$prefix${formatAmount(pounds)}.$cents';
+  }
+  return '$prefix${formatAmount(pounds)}';
+}
+
 String formatDate(DateTime date, String language) =>
     westernDigits(DateFormat.yMMMMd(language).format(date));
 
