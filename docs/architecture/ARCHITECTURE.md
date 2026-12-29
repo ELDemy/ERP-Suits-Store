@@ -7,23 +7,32 @@ These are target conventions. Check [pubspec.yaml](../../pubspec.yaml) for actua
 ```text
 lib/
   app/                 bootstrap, routing, global theme and configuration
-  core/                dependency registration, database, sync, platform adapters
-  shared/              reusable design system, layouts and common value types
+  core/                DI modules (`di/modules/`), database (`AppDatabase`, `TransactionRunner`, tables/), sync, domain/ rules, errors/ (`AppError`, `Result<T>`, `safeCall`)
+  shared/              reusable design system, layouts, localized error mapper (`AppErrorMessageX`), common value types
   l10n/                Arabic and English ARB resources
   features/<name>/
+    domain/
+      entities/        pure Dart immutable entities (no Drift/Supabase/Flutter imports)
+      params/          encapsulated `*Params` objects for multi-field operations
+      repositories/    abstract repository interfaces
+      usecases/        one class per single method (including reads); Cubits import only UseCases
+    data/
+      daos/            Drift @DriftAccessor DAOs (sole direct users of tables)
+      datasources/     LocalDataSource interface/impl (wraps DAO + mappers) & remote RPC datasources (Slice 3)
+      dtos/            remote JSON DTOs (Supabase, Slice 3)
+      mappers/         bidirectional Row ↔ Entity, Entity → Companion, Entity → sync payload mappers
+      repositories/    <Name>RepositoryImpl (zero Drift/DAO imports; uses TransactionRunner + LocalDataSource + OutboxWriter)
     presentation/      screens and shared layout wrappers (~100–150 line flexible guideline; see AGENTS.md)
       cubit/           `<name>_cubit.dart` and sealed `<name>_state.dart` hierarchy (single-value synchronous preference Cubits may emit an immutable typed value/enum directly)
       components/      separate files for shared feature UI components (see AGENTS.md)
       compact/         only when compact layout (`< compactWidth`) differs substantially
       wide/            only when wide layout (`>= compactWidth`) differs substantially
-    domain/            business types, policies and repository contracts as needed
-    data/              repository implementations, mapping and data sources
 test/                  mirrors the behavior under test
 integration_test/      complete workflows
 supabase/migrations/   versioned server changes once approved
 ```
 
-An interaction travels from the widget to a Cubit method, then a domain operation or repository. Repository streams return observable data to the Cubit. Widgets render immutable state and handle UI effects. Put cross-record transactions and policy in focused services or use cases where complexity warrants them. Keep Flutter types out of business rules.
+An interaction travels from the widget to a Cubit method, then to a single-method **UseCase** (passing encapsulated `*Params`), then to a **Repository interface** implemented by `<Name>RepositoryImpl` (using `TransactionRunner`, `LocalDataSource`, and `OutboxWriter` with **zero `package:drift` or DAO imports**). `LocalDataSourceImpl` delegates to Drift `@DriftAccessor` **DAOs** and bidirectional **mappers** (`Row ↔ Entity`, `Entity → Companion`, `Entity → sync payload`). Pure setup (IDs, timestamps, trimming, normalization, validation) stays **outside** DB transactions. Cubits import only UseCases — never repositories, datasources, or DAOs. Keep Flutter, Drift and Supabase types out of `domain/`.
 
 ## Cubit and dependency lifetimes
 

@@ -358,4 +358,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get playgroundReferenceList => 'نموذج المواعيد';
+
+  @override
+  String get errorGeneric => 'حدث خطأ غير متوقع، حاول مرة أخرى';
+
+  @override
+  String get errorNotFound => 'العنصر المطلوب غير موجود';
+
+  @override
+  String errorDuplicateBarcode(String barcode) {
+    return 'الباركود $barcode مستخدم بالفعل';
+  }
+
+  @override
+  String errorRentalOverlap(String from, String to) {
+    return 'هذه القطعة محجوزة بالفعل من $from إلى $to';
+  }
+
+  @override
+  String errorHandoverGate(String balance) {
+    return 'لا يمكن التسليم قبل سداد المتبقي ($balance ج.م.) وتحصيل التأمين';
+  }
+
+  @override
+  String get errorInvalidState => 'لا يمكن تنفيذ هذا الإجراء في الحالة الحالية';
+
+  @override
+  String get errorNoInternet => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get errorTimeout => 'انتهت مهلة الاتصال، حاول مرة أخرى';
+
+  @override
+  String get errorUnauthorized => 'يرجى تسجيل الدخول للمتابعة';
+
+  @override
+  String get errorForbidden => 'ليست لديك صلاحية لهذا الإجراء';
+
+  @override
+  String get errorConflict => 'يوجد تعارض مع بيانات أخرى، يرجى المراجعة';
+
+  @override
+  String get errorInvalidAmount => 'قيمة المبلغ غير صحيحة';
+
+  @override
+  String get errorInvalidDiscount => 'قيمة الخصم غير صحيحة';
+
+  @override
+  String get errorInvalidInput => 'البيانات المدخلة غير صحيحة';
+
+  @override
+  String get errorMedia => 'تعذر حفظ أو قراءة الملف';
+
+  @override
+  String get errorDatabaseConstraint => 'تعارض في قيود البيانات المحلية';
+
+  @override
+  String get errorDatabaseFull => 'مساحة التخزين ممتلئة';
+
+  @override
+  String get errorDatabaseCorrupt => 'تعذر قراءة قاعدة البيانات المحلية';
+
+  @override
+  String get errorDatabaseIo => 'خطأ أثناء الكتابة إلى التخزين المحلي';
+
+  @override
+  String get errorSyncNotProvisioned =>
+      'الجهاز غير مهيأ بعد لإصدار الفواتير أو الباركود';
 }

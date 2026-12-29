@@ -772,6 +772,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appointments reference'**
   String get playgroundReferenceList;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong, please try again'**
+  String get errorGeneric;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The requested item was not found'**
+  String get errorNotFound;
+
+  /// No description provided for @errorDuplicateBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode {barcode} is already in use'**
+  String errorDuplicateBarcode(String barcode);
+
+  /// No description provided for @errorRentalOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is already reserved from {from} to {to}'**
+  String errorRentalOverlap(String from, String to);
+
+  /// No description provided for @errorHandoverGate.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot hand over before paying the remaining {balance} EGP and deposit'**
+  String errorHandoverGate(String balance);
+
+  /// No description provided for @errorInvalidState.
+  ///
+  /// In en, this message translates to:
+  /// **'This action cannot be performed in the current state'**
+  String get errorInvalidState;
+
+  /// No description provided for @errorNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get errorNoInternet;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection timed out, please try again'**
+  String get errorTimeout;
+
+  /// No description provided for @errorUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to continue'**
+  String get errorUnauthorized;
+
+  /// No description provided for @errorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission for this action'**
+  String get errorForbidden;
+
+  /// No description provided for @errorConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This conflicts with existing data, please review'**
+  String get errorConflict;
+
+  /// No description provided for @errorInvalidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid amount'**
+  String get errorInvalidAmount;
+
+  /// No description provided for @errorInvalidDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid discount'**
+  String get errorInvalidDiscount;
+
+  /// No description provided for @errorInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid input'**
+  String get errorInvalidInput;
+
+  /// No description provided for @errorMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read or save the file'**
+  String get errorMedia;
+
+  /// No description provided for @errorDatabaseConstraint.
+  ///
+  /// In en, this message translates to:
+  /// **'Local data constraint conflict'**
+  String get errorDatabaseConstraint;
+
+  /// No description provided for @errorDatabaseFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Device storage is full'**
+  String get errorDatabaseFull;
+
+  /// No description provided for @errorDatabaseCorrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'Local database could not be read'**
+  String get errorDatabaseCorrupt;
+
+  /// No description provided for @errorDatabaseIo.
+  ///
+  /// In en, this message translates to:
+  /// **'Local storage write error'**
+  String get errorDatabaseIo;
+
+  /// No description provided for @errorSyncNotProvisioned.
+  ///
+  /// In en, this message translates to:
+  /// **'Device is not provisioned yet for invoices or barcodes'**
+  String get errorSyncNotProvisioned;
 }
 
 class _AppLocalizationsDelegate

@@ -359,4 +359,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playgroundReferenceList => 'Appointments reference';
+
+  @override
+  String get errorGeneric => 'Something went wrong, please try again';
+
+  @override
+  String get errorNotFound => 'The requested item was not found';
+
+  @override
+  String errorDuplicateBarcode(String barcode) {
+    return 'Barcode $barcode is already in use';
+  }
+
+  @override
+  String errorRentalOverlap(String from, String to) {
+    return 'This item is already reserved from $from to $to';
+  }
+
+  @override
+  String errorHandoverGate(String balance) {
+    return 'Cannot hand over before paying the remaining $balance EGP and deposit';
+  }
+
+  @override
+  String get errorInvalidState =>
+      'This action cannot be performed in the current state';
+
+  @override
+  String get errorNoInternet => 'No internet connection';
+
+  @override
+  String get errorTimeout => 'Connection timed out, please try again';
+
+  @override
+  String get errorUnauthorized => 'Please sign in to continue';
+
+  @override
+  String get errorForbidden => 'You do not have permission for this action';
+
+  @override
+  String get errorConflict =>
+      'This conflicts with existing data, please review';
+
+  @override
+  String get errorInvalidAmount => 'Invalid amount';
+
+  @override
+  String get errorInvalidDiscount => 'Invalid discount';
+
+  @override
+  String get errorInvalidInput => 'Invalid input';
+
+  @override
+  String get errorMedia => 'Could not read or save the file';
+
+  @override
+  String get errorDatabaseConstraint => 'Local data constraint conflict';
+
+  @override
+  String get errorDatabaseFull => 'Device storage is full';
+
+  @override
+  String get errorDatabaseCorrupt => 'Local database could not be read';
+
+  @override
+  String get errorDatabaseIo => 'Local storage write error';
+
+  @override
+  String get errorSyncNotProvisioned =>
+      'Device is not provisioned yet for invoices or barcodes';
 }

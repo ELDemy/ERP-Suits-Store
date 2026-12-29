@@ -1,0 +1,160 @@
+import 'package:get_it/get_it.dart';
+
+import '../../../features/attachments/domain/repositories/attachment_repository.dart';
+import '../../../features/attachments/domain/usecases/get_pending_attachment_uploads_usecase.dart';
+import '../../../features/attachments/domain/usecases/record_attachment_usecase.dart';
+import '../../../features/attachments/domain/usecases/update_attachment_upload_status_usecase.dart';
+import '../../../features/cashbox/domain/repositories/cash_session_repository.dart';
+import '../../../features/cashbox/domain/usecases/approve_cash_difference_usecase.dart';
+import '../../../features/cashbox/domain/usecases/close_cash_session_usecase.dart';
+import '../../../features/cashbox/domain/usecases/compute_expected_cash_usecase.dart';
+import '../../../features/cashbox/domain/usecases/open_cash_session_usecase.dart';
+import '../../../features/catalog/domain/repositories/catalog_repository.dart';
+import '../../../features/catalog/domain/usecases/change_unit_status_usecase.dart';
+import '../../../features/catalog/domain/usecases/create_category_usecase.dart';
+import '../../../features/catalog/domain/usecases/create_physical_unit_usecase.dart';
+import '../../../features/catalog/domain/usecases/create_product_usecase.dart';
+import '../../../features/catalog/domain/usecases/create_variant_usecase.dart';
+import '../../../features/catalog/domain/usecases/find_unit_by_barcode_usecase.dart';
+import '../../../features/catalog/domain/usecases/get_available_units_for_variant_usecase.dart';
+import '../../../features/customers/domain/repositories/customer_repository.dart';
+import '../../../features/customers/domain/usecases/archive_customer_usecase.dart';
+import '../../../features/customers/domain/usecases/create_customer_usecase.dart';
+import '../../../features/customers/domain/usecases/find_customers_by_phone_usecase.dart';
+import '../../../features/customers/domain/usecases/search_customers_usecase.dart';
+import '../../../features/customers/domain/usecases/update_customer_usecase.dart';
+import '../../../features/orders/domain/repositories/order_repository.dart';
+import '../../../features/orders/domain/usecases/cancel_order_usecase.dart';
+import '../../../features/orders/domain/usecases/create_order_usecase.dart';
+import '../../../features/orders/domain/usecases/get_lines_needing_handover_review_usecase.dart';
+import '../../../features/orders/domain/usecases/hand_over_line_atomic_usecase.dart';
+import '../../../features/orders/domain/usecases/recalculate_line_blocking_interval_usecase.dart';
+import '../../../features/orders/domain/usecases/return_rental_line_usecase.dart';
+import '../../../features/payments/domain/repositories/payment_repository.dart';
+import '../../../features/payments/domain/usecases/get_line_deposit_held_usecase.dart';
+import '../../../features/payments/domain/usecases/get_order_financial_summary_usecase.dart';
+import '../../../features/payments/domain/usecases/get_order_payments_usecase.dart';
+import '../../../features/payments/domain/usecases/record_payment_usecase.dart';
+import '../../../features/workshop/domain/repositories/workshop_job_repository.dart';
+import '../../../features/workshop/domain/usecases/create_laundry_job_usecase.dart';
+import '../../../features/workshop/domain/usecases/create_tailoring_job_usecase.dart';
+import '../../../features/workshop/domain/usecases/mark_laundry_returned_usecase.dart';
+import '../../../features/workshop/domain/usecases/mark_tailoring_returned_usecase.dart';
+
+/// Registers single-method UseCases (Cubits import only UseCases).
+void registerUseCaseModule(GetIt container) {
+  // Customers
+  container.registerFactory(
+    () => CreateCustomerUseCase(container<CustomerRepository>()),
+  );
+  container.registerFactory(
+    () => UpdateCustomerUseCase(container<CustomerRepository>()),
+  );
+  container.registerFactory(
+    () => ArchiveCustomerUseCase(container<CustomerRepository>()),
+  );
+  container.registerFactory(
+    () => FindCustomersByPhoneUseCase(container<CustomerRepository>()),
+  );
+  container.registerFactory(
+    () => SearchCustomersUseCase(container<CustomerRepository>()),
+  );
+
+  // Catalog
+  container.registerFactory(
+    () => CreateCategoryUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => CreateProductUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => CreateVariantUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => CreatePhysicalUnitUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => ChangeUnitStatusUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => FindUnitByBarcodeUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => GetAvailableUnitsForVariantUseCase(container<CatalogRepository>()),
+  );
+
+  // Payments
+  container.registerFactory(
+    () => RecordPaymentUseCase(container<PaymentRepository>()),
+  );
+  container.registerFactory(
+    () => GetOrderPaymentsUseCase(container<PaymentRepository>()),
+  );
+  container.registerFactory(
+    () => GetOrderFinancialSummaryUseCase(container<PaymentRepository>()),
+  );
+  container.registerFactory(
+    () => GetLineDepositHeldUseCase(container<PaymentRepository>()),
+  );
+
+  // Orders
+  container.registerFactory(
+    () => CreateOrderUseCase(container<OrderRepository>()),
+  );
+  container.registerFactory(
+    () => HandOverLineAtomicUseCase(container<OrderRepository>()),
+  );
+  container.registerFactory(
+    () => ReturnRentalLineUseCase(container<OrderRepository>()),
+  );
+  container.registerFactory(
+    () => CancelOrderUseCase(container<OrderRepository>()),
+  );
+  container.registerFactory(
+    () => RecalculateLineBlockingIntervalUseCase(container<OrderRepository>()),
+  );
+  container.registerFactory(
+    () => GetLinesNeedingHandoverReviewUseCase(container<OrderRepository>()),
+  );
+
+  // Cashbox
+  container.registerFactory(
+    () => OpenCashSessionUseCase(container<CashSessionRepository>()),
+  );
+  container.registerFactory(
+    () => ComputeExpectedCashUseCase(container<CashSessionRepository>()),
+  );
+  container.registerFactory(
+    () => CloseCashSessionUseCase(container<CashSessionRepository>()),
+  );
+  container.registerFactory(
+    () => ApproveCashDifferenceUseCase(container<CashSessionRepository>()),
+  );
+
+  // Workshop
+  container.registerFactory(
+    () => CreateTailoringJobUseCase(container<WorkshopJobRepository>()),
+  );
+  container.registerFactory(
+    () => MarkTailoringReturnedUseCase(container<WorkshopJobRepository>()),
+  );
+  container.registerFactory(
+    () => CreateLaundryJobUseCase(container<WorkshopJobRepository>()),
+  );
+  container.registerFactory(
+    () => MarkLaundryReturnedUseCase(container<WorkshopJobRepository>()),
+  );
+
+  // Attachments
+  container.registerFactory(
+    () => RecordAttachmentUseCase(container<AttachmentRepository>()),
+  );
+  container.registerFactory(
+    () => GetPendingAttachmentUploadsUseCase(container<AttachmentRepository>()),
+  );
+  container.registerFactory(
+    () =>
+        UpdateAttachmentUploadStatusUseCase(container<AttachmentRepository>()),
+  );
+}
+

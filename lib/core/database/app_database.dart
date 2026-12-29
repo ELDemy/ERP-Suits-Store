@@ -5,6 +5,13 @@ import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../../features/attachments/data/daos/attachment_dao.dart';
+import '../../features/cashbox/data/daos/cash_session_dao.dart';
+import '../../features/catalog/data/daos/catalog_dao.dart';
+import '../../features/customers/data/daos/customer_dao.dart';
+import '../../features/orders/data/daos/order_dao.dart';
+import '../../features/payments/data/daos/payment_dao.dart';
+import '../../features/workshop/data/daos/workshop_job_dao.dart';
 import 'tables/catalog_tables.dart';
 import 'tables/finance_and_local_tables.dart';
 import 'tables/foundation_tables.dart';
@@ -47,6 +54,15 @@ part 'app_database.g.dart';
     LocalSyncState,
     LocalAttachmentFiles,
     LocalAuthPins,
+  ],
+  daos: [
+    CustomerDao,
+    CatalogDao,
+    PaymentDao,
+    OrderDao,
+    CashSessionDao,
+    WorkshopJobDao,
+    AttachmentDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {

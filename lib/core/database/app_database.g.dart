@@ -23513,6 +23513,17 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_payments_cash_session_id',
     'CREATE INDEX idx_payments_cash_session_id ON payments (cash_session_id)',
   );
+  late final CustomerDao customerDao = CustomerDao(this as AppDatabase);
+  late final CatalogDao catalogDao = CatalogDao(this as AppDatabase);
+  late final PaymentDao paymentDao = PaymentDao(this as AppDatabase);
+  late final OrderDao orderDao = OrderDao(this as AppDatabase);
+  late final CashSessionDao cashSessionDao = CashSessionDao(
+    this as AppDatabase,
+  );
+  late final WorkshopJobDao workshopJobDao = WorkshopJobDao(
+    this as AppDatabase,
+  );
+  late final AttachmentDao attachmentDao = AttachmentDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();

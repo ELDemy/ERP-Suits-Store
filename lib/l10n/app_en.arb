@@ -139,5 +139,49 @@
   "playgroundEmptyMessage": "This is a sample empty state.",
   "playgroundErrorTitle": "Could not load data",
   "playgroundErrorMessage": "This is a sample error state with retry.",
-  "playgroundReferenceList": "Appointments reference"
+  "playgroundReferenceList": "Appointments reference",
+  "errorGeneric": "Something went wrong, please try again",
+  "errorNotFound": "The requested item was not found",
+  "errorDuplicateBarcode": "Barcode {barcode} is already in use",
+  "@errorDuplicateBarcode": {
+    "placeholders": {
+      "barcode": {
+        "type": "String"
+      }
+    }
+  },
+  "errorRentalOverlap": "This item is already reserved from {from} to {to}",
+  "@errorRentalOverlap": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "errorHandoverGate": "Cannot hand over before paying the remaining {balance} EGP and deposit",
+  "@errorHandoverGate": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "errorInvalidState": "This action cannot be performed in the current state",
+  "errorNoInternet": "No internet connection",
+  "errorTimeout": "Connection timed out, please try again",
+  "errorUnauthorized": "Please sign in to continue",
+  "errorForbidden": "You do not have permission for this action",
+  "errorConflict": "This conflicts with existing data, please review",
+  "errorInvalidAmount": "Invalid amount",
+  "errorInvalidDiscount": "Invalid discount",
+  "errorInvalidInput": "Invalid input",
+  "errorMedia": "Could not read or save the file",
+  "errorDatabaseConstraint": "Local data constraint conflict",
+  "errorDatabaseFull": "Device storage is full",
+  "errorDatabaseCorrupt": "Local database could not be read",
+  "errorDatabaseIo": "Local storage write error",
+  "errorSyncNotProvisioned": "Device is not provisioned yet for invoices or barcodes"
 }
