@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:suits_store/app/app.dart';
 import 'package:suits_store/app/config/app_config.dart';
+import 'package:suits_store/core/database/app_database.dart';
 import 'package:suits_store/core/di/injection.dart';
 import 'package:suits_store/features/catalog/demo_catalog.dart';
 import 'package:suits_store/l10n/formatters.dart';
@@ -39,6 +40,13 @@ Future<void> openApp(
   });
   final container = GetIt.asNewInstance();
   registerDependencies(container);
+  container
+    ..unregister<AppDatabase>()
+    ..registerLazySingleton<AppDatabase>(
+      AppDatabase.inMemory,
+      dispose: (db) => db.close(),
+    );
+  addTearDown(() async => container.reset());
   await tester.pumpWidget(FiveStarApp(config: appConfig, container: container));
   if (appConfig.showDemo) {
     final context = tester.element(find.byType(Navigator).first);

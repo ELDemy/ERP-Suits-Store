@@ -3,6 +3,10 @@ import 'package:get_it/get_it.dart';
 import '../../../features/attachments/data/datasources/attachment_local_datasource.dart';
 import '../../../features/attachments/data/repositories/attachment_repository_impl.dart';
 import '../../../features/attachments/domain/repositories/attachment_repository.dart';
+import '../../../features/auth/data/datasources/auth_local_datasource.dart';
+import '../../../features/auth/data/datasources/auth_remote_datasource.dart';
+import '../../../features/auth/data/repositories/auth_repository_impl.dart';
+import '../../../features/auth/domain/repositories/auth_repository.dart';
 import '../../../features/cashbox/data/datasources/cash_session_local_datasource.dart';
 import '../../../features/cashbox/data/repositories/cash_session_repository_impl.dart';
 import '../../../features/cashbox/domain/repositories/cash_session_repository.dart';
@@ -77,6 +81,15 @@ void registerRepositoryModule(GetIt container) {
       container<TransactionRunner>(),
       container<AttachmentLocalDataSource>(),
       container<OutboxWriter>(),
+    ),
+  );
+  container.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(
+      local: container<AuthLocalDataSource>(),
+      remote: container.isRegistered<AuthRemoteDataSource>()
+          ? container<AuthRemoteDataSource>()
+          : null,
+      outboxWriter: container<OutboxWriter>(),
     ),
   );
 }

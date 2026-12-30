@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../features/attachments/data/daos/attachment_dao.dart';
+import '../../features/auth/data/daos/local_auth_pin_dao.dart';
 import '../../features/cashbox/data/daos/cash_session_dao.dart';
 import '../../features/catalog/data/daos/catalog_dao.dart';
 import '../../features/customers/data/daos/customer_dao.dart';
@@ -63,6 +64,7 @@ part 'app_database.g.dart';
     CashSessionDao,
     WorkshopJobDao,
     AttachmentDao,
+    LocalAuthPinDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -72,11 +74,20 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.inMemory() => AppDatabase(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) async => m.createAll(),
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.addColumn(employees, employees.username);
+          }
+          if (from < 3) {
+            await m.addColumn(employees, employees.pinHash);
+            await m.addColumn(employees, employees.pinSalt);
+          }
+        },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
         },

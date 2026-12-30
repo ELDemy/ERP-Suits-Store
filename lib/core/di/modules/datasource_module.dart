@@ -1,8 +1,15 @@
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../features/attachments/data/daos/attachment_dao.dart';
 import '../../../features/attachments/data/datasources/attachment_local_datasource.dart';
 import '../../../features/attachments/data/datasources/attachment_local_datasource_impl.dart';
+import '../../../features/auth/data/daos/local_auth_pin_dao.dart';
+import '../../../features/auth/data/datasources/auth_local_datasource.dart';
+import '../../../features/auth/data/datasources/auth_local_datasource_impl.dart';
+import '../../../features/auth/data/datasources/auth_remote_datasource.dart';
+import '../../../features/auth/data/datasources/supabase_auth_remote_datasource_impl.dart';
 import '../../../features/cashbox/data/daos/cash_session_dao.dart';
 import '../../../features/cashbox/data/datasources/cash_session_local_datasource.dart';
 import '../../../features/cashbox/data/datasources/cash_session_local_datasource_impl.dart';
@@ -22,7 +29,11 @@ import '../../../features/workshop/data/daos/workshop_job_dao.dart';
 import '../../../features/workshop/data/datasources/workshop_job_local_datasource.dart';
 import '../../../features/workshop/data/datasources/workshop_job_local_datasource_impl.dart';
 
-void registerDataSourceModule(GetIt container) {
+void registerDataSourceModule(
+  GetIt container, {
+  SharedPreferences? prefs,
+  SupabaseClient? supabaseClient,
+}) {
   container.registerLazySingleton<CustomerLocalDataSource>(
     () => CustomerLocalDataSourceImpl(container<CustomerDao>()),
   );
@@ -44,5 +55,16 @@ void registerDataSourceModule(GetIt container) {
   container.registerLazySingleton<AttachmentLocalDataSource>(
     () => AttachmentLocalDataSourceImpl(container<AttachmentDao>()),
   );
+  container.registerLazySingleton<AuthLocalDataSource>(
+    () => AuthLocalDataSourceImpl(
+      dao: container<LocalAuthPinDao>(),
+      prefs: prefs,
+    ),
+  );
+  if (supabaseClient != null) {
+    container.registerLazySingleton<AuthRemoteDataSource>(
+      () => SupabaseAuthRemoteDataSourceImpl(supabaseClient),
+    );
+  }
 }
 

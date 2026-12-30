@@ -3627,10 +3627,43 @@ class $EmployeesTable extends Employees
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _usernameMeta = const VerificationMeta(
+    'username',
+  );
+  @override
+  late final GeneratedColumn<String> username = GeneratedColumn<String>(
+    'username',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _phoneMeta = const VerificationMeta('phone');
   @override
   late final GeneratedColumn<String> phone = GeneratedColumn<String>(
     'phone',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pinHashMeta = const VerificationMeta(
+    'pinHash',
+  );
+  @override
+  late final GeneratedColumn<String> pinHash = GeneratedColumn<String>(
+    'pin_hash',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pinSaltMeta = const VerificationMeta(
+    'pinSalt',
+  );
+  @override
+  late final GeneratedColumn<String> pinSalt = GeneratedColumn<String>(
+    'pin_salt',
     aliasedName,
     true,
     type: DriftSqlType.string,
@@ -3666,7 +3699,10 @@ class $EmployeesTable extends Employees
     branchId,
     roleId,
     name,
+    username,
     phone,
+    pinHash,
+    pinSalt,
     isActive,
   ];
   @override
@@ -3773,10 +3809,28 @@ class $EmployeesTable extends Employees
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
+    if (data.containsKey('username')) {
+      context.handle(
+        _usernameMeta,
+        username.isAcceptableOrUnknown(data['username']!, _usernameMeta),
+      );
+    }
     if (data.containsKey('phone')) {
       context.handle(
         _phoneMeta,
         phone.isAcceptableOrUnknown(data['phone']!, _phoneMeta),
+      );
+    }
+    if (data.containsKey('pin_hash')) {
+      context.handle(
+        _pinHashMeta,
+        pinHash.isAcceptableOrUnknown(data['pin_hash']!, _pinHashMeta),
+      );
+    }
+    if (data.containsKey('pin_salt')) {
+      context.handle(
+        _pinSaltMeta,
+        pinSalt.isAcceptableOrUnknown(data['pin_salt']!, _pinSaltMeta),
       );
     }
     if (data.containsKey('is_active')) {
@@ -3846,9 +3900,21 @@ class $EmployeesTable extends Employees
         DriftSqlType.string,
         data['${effectivePrefix}name'],
       )!,
+      username: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}username'],
+      ),
       phone: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}phone'],
+      ),
+      pinHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pin_hash'],
+      ),
+      pinSalt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pin_salt'],
       ),
       isActive: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
@@ -3877,7 +3943,10 @@ class Employee extends DataClass implements Insertable<Employee> {
   final String branchId;
   final String roleId;
   final String name;
+  final String? username;
   final String? phone;
+  final String? pinHash;
+  final String? pinSalt;
   final bool isActive;
   const Employee({
     required this.orgId,
@@ -3893,7 +3962,10 @@ class Employee extends DataClass implements Insertable<Employee> {
     required this.branchId,
     required this.roleId,
     required this.name,
+    this.username,
     this.phone,
+    this.pinHash,
+    this.pinSalt,
     required this.isActive,
   });
   @override
@@ -3922,8 +3994,17 @@ class Employee extends DataClass implements Insertable<Employee> {
     map['branch_id'] = Variable<String>(branchId);
     map['role_id'] = Variable<String>(roleId);
     map['name'] = Variable<String>(name);
+    if (!nullToAbsent || username != null) {
+      map['username'] = Variable<String>(username);
+    }
     if (!nullToAbsent || phone != null) {
       map['phone'] = Variable<String>(phone);
+    }
+    if (!nullToAbsent || pinHash != null) {
+      map['pin_hash'] = Variable<String>(pinHash);
+    }
+    if (!nullToAbsent || pinSalt != null) {
+      map['pin_salt'] = Variable<String>(pinSalt);
     }
     map['is_active'] = Variable<bool>(isActive);
     return map;
@@ -3954,9 +4035,18 @@ class Employee extends DataClass implements Insertable<Employee> {
       branchId: Value(branchId),
       roleId: Value(roleId),
       name: Value(name),
+      username: username == null && nullToAbsent
+          ? const Value.absent()
+          : Value(username),
       phone: phone == null && nullToAbsent
           ? const Value.absent()
           : Value(phone),
+      pinHash: pinHash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pinHash),
+      pinSalt: pinSalt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pinSalt),
       isActive: Value(isActive),
     );
   }
@@ -3980,7 +4070,10 @@ class Employee extends DataClass implements Insertable<Employee> {
       branchId: serializer.fromJson<String>(json['branchId']),
       roleId: serializer.fromJson<String>(json['roleId']),
       name: serializer.fromJson<String>(json['name']),
+      username: serializer.fromJson<String?>(json['username']),
       phone: serializer.fromJson<String?>(json['phone']),
+      pinHash: serializer.fromJson<String?>(json['pinHash']),
+      pinSalt: serializer.fromJson<String?>(json['pinSalt']),
       isActive: serializer.fromJson<bool>(json['isActive']),
     );
   }
@@ -4001,7 +4094,10 @@ class Employee extends DataClass implements Insertable<Employee> {
       'branchId': serializer.toJson<String>(branchId),
       'roleId': serializer.toJson<String>(roleId),
       'name': serializer.toJson<String>(name),
+      'username': serializer.toJson<String?>(username),
       'phone': serializer.toJson<String?>(phone),
+      'pinHash': serializer.toJson<String?>(pinHash),
+      'pinSalt': serializer.toJson<String?>(pinSalt),
       'isActive': serializer.toJson<bool>(isActive),
     };
   }
@@ -4020,7 +4116,10 @@ class Employee extends DataClass implements Insertable<Employee> {
     String? branchId,
     String? roleId,
     String? name,
+    Value<String?> username = const Value.absent(),
     Value<String?> phone = const Value.absent(),
+    Value<String?> pinHash = const Value.absent(),
+    Value<String?> pinSalt = const Value.absent(),
     bool? isActive,
   }) => Employee(
     orgId: orgId ?? this.orgId,
@@ -4036,7 +4135,10 @@ class Employee extends DataClass implements Insertable<Employee> {
     branchId: branchId ?? this.branchId,
     roleId: roleId ?? this.roleId,
     name: name ?? this.name,
+    username: username.present ? username.value : this.username,
     phone: phone.present ? phone.value : this.phone,
+    pinHash: pinHash.present ? pinHash.value : this.pinHash,
+    pinSalt: pinSalt.present ? pinSalt.value : this.pinSalt,
     isActive: isActive ?? this.isActive,
   );
   Employee copyWithCompanion(EmployeesCompanion data) {
@@ -4058,7 +4160,10 @@ class Employee extends DataClass implements Insertable<Employee> {
       branchId: data.branchId.present ? data.branchId.value : this.branchId,
       roleId: data.roleId.present ? data.roleId.value : this.roleId,
       name: data.name.present ? data.name.value : this.name,
+      username: data.username.present ? data.username.value : this.username,
       phone: data.phone.present ? data.phone.value : this.phone,
+      pinHash: data.pinHash.present ? data.pinHash.value : this.pinHash,
+      pinSalt: data.pinSalt.present ? data.pinSalt.value : this.pinSalt,
       isActive: data.isActive.present ? data.isActive.value : this.isActive,
     );
   }
@@ -4079,7 +4184,10 @@ class Employee extends DataClass implements Insertable<Employee> {
           ..write('branchId: $branchId, ')
           ..write('roleId: $roleId, ')
           ..write('name: $name, ')
+          ..write('username: $username, ')
           ..write('phone: $phone, ')
+          ..write('pinHash: $pinHash, ')
+          ..write('pinSalt: $pinSalt, ')
           ..write('isActive: $isActive')
           ..write(')'))
         .toString();
@@ -4100,7 +4208,10 @@ class Employee extends DataClass implements Insertable<Employee> {
     branchId,
     roleId,
     name,
+    username,
     phone,
+    pinHash,
+    pinSalt,
     isActive,
   );
   @override
@@ -4120,7 +4231,10 @@ class Employee extends DataClass implements Insertable<Employee> {
           other.branchId == this.branchId &&
           other.roleId == this.roleId &&
           other.name == this.name &&
+          other.username == this.username &&
           other.phone == this.phone &&
+          other.pinHash == this.pinHash &&
+          other.pinSalt == this.pinSalt &&
           other.isActive == this.isActive);
 }
 
@@ -4138,7 +4252,10 @@ class EmployeesCompanion extends UpdateCompanion<Employee> {
   final Value<String> branchId;
   final Value<String> roleId;
   final Value<String> name;
+  final Value<String?> username;
   final Value<String?> phone;
+  final Value<String?> pinHash;
+  final Value<String?> pinSalt;
   final Value<bool> isActive;
   final Value<int> rowid;
   const EmployeesCompanion({
@@ -4155,7 +4272,10 @@ class EmployeesCompanion extends UpdateCompanion<Employee> {
     this.branchId = const Value.absent(),
     this.roleId = const Value.absent(),
     this.name = const Value.absent(),
+    this.username = const Value.absent(),
     this.phone = const Value.absent(),
+    this.pinHash = const Value.absent(),
+    this.pinSalt = const Value.absent(),
     this.isActive = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -4173,7 +4293,10 @@ class EmployeesCompanion extends UpdateCompanion<Employee> {
     required String branchId,
     required String roleId,
     required String name,
+    this.username = const Value.absent(),
     this.phone = const Value.absent(),
+    this.pinHash = const Value.absent(),
+    this.pinSalt = const Value.absent(),
     this.isActive = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : orgId = Value(orgId),
@@ -4197,7 +4320,10 @@ class EmployeesCompanion extends UpdateCompanion<Employee> {
     Expression<String>? branchId,
     Expression<String>? roleId,
     Expression<String>? name,
+    Expression<String>? username,
     Expression<String>? phone,
+    Expression<String>? pinHash,
+    Expression<String>? pinSalt,
     Expression<bool>? isActive,
     Expression<int>? rowid,
   }) {
@@ -4215,7 +4341,10 @@ class EmployeesCompanion extends UpdateCompanion<Employee> {
       if (branchId != null) 'branch_id': branchId,
       if (roleId != null) 'role_id': roleId,
       if (name != null) 'name': name,
+      if (username != null) 'username': username,
       if (phone != null) 'phone': phone,
+      if (pinHash != null) 'pin_hash': pinHash,
+      if (pinSalt != null) 'pin_salt': pinSalt,
       if (isActive != null) 'is_active': isActive,
       if (rowid != null) 'rowid': rowid,
     });
@@ -4235,7 +4364,10 @@ class EmployeesCompanion extends UpdateCompanion<Employee> {
     Value<String>? branchId,
     Value<String>? roleId,
     Value<String>? name,
+    Value<String?>? username,
     Value<String?>? phone,
+    Value<String?>? pinHash,
+    Value<String?>? pinSalt,
     Value<bool>? isActive,
     Value<int>? rowid,
   }) {
@@ -4253,7 +4385,10 @@ class EmployeesCompanion extends UpdateCompanion<Employee> {
       branchId: branchId ?? this.branchId,
       roleId: roleId ?? this.roleId,
       name: name ?? this.name,
+      username: username ?? this.username,
       phone: phone ?? this.phone,
+      pinHash: pinHash ?? this.pinHash,
+      pinSalt: pinSalt ?? this.pinSalt,
       isActive: isActive ?? this.isActive,
       rowid: rowid ?? this.rowid,
     );
@@ -4301,8 +4436,17 @@ class EmployeesCompanion extends UpdateCompanion<Employee> {
     if (name.present) {
       map['name'] = Variable<String>(name.value);
     }
+    if (username.present) {
+      map['username'] = Variable<String>(username.value);
+    }
     if (phone.present) {
       map['phone'] = Variable<String>(phone.value);
+    }
+    if (pinHash.present) {
+      map['pin_hash'] = Variable<String>(pinHash.value);
+    }
+    if (pinSalt.present) {
+      map['pin_salt'] = Variable<String>(pinSalt.value);
     }
     if (isActive.present) {
       map['is_active'] = Variable<bool>(isActive.value);
@@ -4329,7 +4473,10 @@ class EmployeesCompanion extends UpdateCompanion<Employee> {
           ..write('branchId: $branchId, ')
           ..write('roleId: $roleId, ')
           ..write('name: $name, ')
+          ..write('username: $username, ')
           ..write('phone: $phone, ')
+          ..write('pinHash: $pinHash, ')
+          ..write('pinSalt: $pinSalt, ')
           ..write('isActive: $isActive, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -23524,6 +23671,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this as AppDatabase,
   );
   late final AttachmentDao attachmentDao = AttachmentDao(this as AppDatabase);
+  late final LocalAuthPinDao localAuthPinDao = LocalAuthPinDao(
+    this as AppDatabase,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -26702,7 +26852,10 @@ typedef $$EmployeesTableCreateCompanionBuilder = EmployeesCompanion Function({
   required String branchId,
   required String roleId,
   required String name,
+  Value<String?> username,
   Value<String?> phone,
+  Value<String?> pinHash,
+  Value<String?> pinSalt,
   Value<bool> isActive,
   Value<int> rowid,
 });
@@ -26720,7 +26873,10 @@ typedef $$EmployeesTableUpdateCompanionBuilder = EmployeesCompanion Function({
   Value<String> branchId,
   Value<String> roleId,
   Value<String> name,
+  Value<String?> username,
   Value<String?> phone,
+  Value<String?> pinHash,
+  Value<String?> pinSalt,
   Value<bool> isActive,
   Value<int> rowid,
 });
@@ -26890,8 +27046,23 @@ class $$EmployeesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get username => $composableBuilder(
+    column: $table.username,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get phone => $composableBuilder(
     column: $table.phone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pinHash => $composableBuilder(
+    column: $table.pinHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pinSalt => $composableBuilder(
+    column: $table.pinSalt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -27090,8 +27261,23 @@ class $$EmployeesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get username => $composableBuilder(
+    column: $table.username,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get phone => $composableBuilder(
     column: $table.phone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pinHash => $composableBuilder(
+    column: $table.pinHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pinSalt => $composableBuilder(
+    column: $table.pinSalt,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -27193,8 +27379,17 @@ class $$EmployeesTableAnnotationComposer
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
 
+  GeneratedColumn<String> get username =>
+      $composableBuilder(column: $table.username, builder: (column) => column);
+
   GeneratedColumn<String> get phone =>
       $composableBuilder(column: $table.phone, builder: (column) => column);
+
+  GeneratedColumn<String> get pinHash =>
+      $composableBuilder(column: $table.pinHash, builder: (column) => column);
+
+  GeneratedColumn<String> get pinSalt =>
+      $composableBuilder(column: $table.pinSalt, builder: (column) => column);
 
   GeneratedColumn<bool> get isActive =>
       $composableBuilder(column: $table.isActive, builder: (column) => column);
@@ -27372,7 +27567,10 @@ class $$EmployeesTableTableManager
                 Value<String> branchId = const Value.absent(),
                 Value<String> roleId = const Value.absent(),
                 Value<String> name = const Value.absent(),
+                Value<String?> username = const Value.absent(),
                 Value<String?> phone = const Value.absent(),
+                Value<String?> pinHash = const Value.absent(),
+                Value<String?> pinSalt = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EmployeesCompanion(
@@ -27389,7 +27587,10 @@ class $$EmployeesTableTableManager
                 branchId: branchId,
                 roleId: roleId,
                 name: name,
+                username: username,
                 phone: phone,
+                pinHash: pinHash,
+                pinSalt: pinSalt,
                 isActive: isActive,
                 rowid: rowid,
               ),
@@ -27408,7 +27609,10 @@ class $$EmployeesTableTableManager
                 required String branchId,
                 required String roleId,
                 required String name,
+                Value<String?> username = const Value.absent(),
                 Value<String?> phone = const Value.absent(),
+                Value<String?> pinHash = const Value.absent(),
+                Value<String?> pinSalt = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EmployeesCompanion.insert(
@@ -27425,7 +27629,10 @@ class $$EmployeesTableTableManager
                 branchId: branchId,
                 roleId: roleId,
                 name: name,
+                username: username,
                 phone: phone,
+                pinHash: pinHash,
+                pinSalt: pinSalt,
                 isActive: isActive,
                 rowid: rowid,
               ),

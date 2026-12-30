@@ -432,4 +432,161 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorDeviceRevoked =>
       'This device has been revoked from syncing; please contact the administrator';
+
+  @override
+  String get errorInvalidCredentials => 'Invalid sign-in credentials';
+
+  @override
+  String get errorEmployeeNotLinked =>
+      'This account is not linked to an active employee';
+
+  @override
+  String get errorPinNotConfigured =>
+      'No local PIN is set for this employee on this device yet';
+
+  @override
+  String errorPinLocked(int seconds) {
+    return 'Too many attempts; try again in ${seconds}s';
+  }
+
+  @override
+  String get errorSyncNotConfigured =>
+      'Cloud sync is not configured in this build';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get signOut => 'Sign Out';
+
+  @override
+  String get signInAgain => 'Sign In Again';
+
+  @override
+  String get signInSubtitle => 'Choose a sign-in method to continue';
+
+  @override
+  String get authTabEmail => 'Email';
+
+  @override
+  String get authTabUsername => 'Username';
+
+  @override
+  String get authMethodPassword => 'Password';
+
+  @override
+  String get authMethodPin => 'PIN';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get usernameLabel => 'Username';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get pinLabel => 'PIN (4–6 digits)';
+
+  @override
+  String get confirmPinLabel => 'Confirm PIN';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get setPinTitle => 'Set quick-unlock PIN';
+
+  @override
+  String get setPinSubtitle =>
+      'Used for quick unlock and offline access, and synced across your devices';
+
+  @override
+  String get setOrChangePin => 'Set / Change PIN';
+
+  @override
+  String get savePin => 'Save PIN';
+
+  @override
+  String get skipForNow => 'Skip for now';
+
+  @override
+  String get pinSaved => 'PIN saved successfully';
+
+  @override
+  String get pinMismatch => 'PINs do not match';
+
+  @override
+  String get pinInvalidLength => 'Enter a 4 to 6 digit PIN';
+
+  @override
+  String get accountAndSync => 'Account & Sync';
+
+  @override
+  String get notSignedIn => 'Not signed in';
+
+  @override
+  String get deviceLabel => 'Device';
+
+  @override
+  String get deviceNameLabel => 'Device name';
+
+  @override
+  String deviceNumberValue(String number) {
+    return 'Device #$number';
+  }
+
+  @override
+  String get deviceNotRegistered => 'Device not registered yet';
+
+  @override
+  String get registerDevice => 'Register Device';
+
+  @override
+  String get syncNow => 'Sync Now';
+
+  @override
+  String get syncing => 'Syncing...';
+
+  @override
+  String lastSyncedAt(String time) {
+    return 'Last synced: $time';
+  }
+
+  @override
+  String get neverSynced => 'Never synced yet';
+
+  @override
+  String pendingChangesCount(int count) {
+    return 'Pending changes: $count';
+  }
+
+  @override
+  String failedChangesCount(int count) {
+    return 'Failed changes: $count';
+  }
+
+  @override
+  String pendingFilesCount(int count) {
+    return 'Pending files: $count';
+  }
+
+  @override
+  String syncSummary(int pushed, int pulled, int files) {
+    return 'Pushed $pushed, pulled $pulled records, uploaded $files files';
+  }
+
+  @override
+  String get syncNeedsReauth =>
+      'Cloud session expired — offline work continues; sign in again to sync';
+
+  @override
+  String get syncUnlockedOffline => 'Unlocked offline';
+
+  @override
+  String get syncRegisteredSuccess => 'Device registered successfully';
 }

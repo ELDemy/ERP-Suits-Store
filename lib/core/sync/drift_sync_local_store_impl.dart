@@ -31,6 +31,36 @@ class DriftSyncLocalStoreImpl implements SyncLocalStore {
   }
 
   @override
+  Future<SyncStatusSnapshot> getSyncSnapshot(String orgId) async {
+    final state = await (_db.select(_db.localSyncState)
+          ..where((t) => t.orgId.equals(orgId)))
+        .getSingleOrNull();
+    final outboxRows = await (_db.select(_db.localOutboxOps)
+          ..where((t) => t.status.isNotValue(OutboxStatus.done.dbValue)))
+        .get();
+    final failedCount = outboxRows
+        .where((r) => r.status == OutboxStatus.failed.dbValue)
+        .length;
+    final pendingFiles = await (_db.select(_db.localAttachmentFiles)
+          ..where(
+            (t) =>
+                t.uploadStatus.equals(AttachmentUploadStatus.pending.dbValue) |
+                t.uploadStatus.equals(AttachmentUploadStatus.failed.dbValue),
+          ))
+        .get();
+    return SyncStatusSnapshot(
+      isDeviceRegistered: state != null,
+      deviceId: state?.deviceId,
+      deviceNum: state?.deviceNum,
+      lastPulledSeq: state?.lastPulledSeq ?? 0,
+      lastSyncedAtIso: state?.lastSyncedAt,
+      pendingOutboxCount: outboxRows.length,
+      failedOutboxCount: failedCount,
+      pendingAttachmentCount: pendingFiles.length,
+    );
+  }
+
+  @override
   Future<void> saveRegisteredDevice(RegisteredDevice device) =>
       _db.transaction(() async {
         await _db.into(_db.devices).insertOnConflictUpdate(

@@ -5,6 +5,8 @@ import 'sync_models.dart';
 abstract interface class SyncLocalStore {
   Future<int> getLastPulledSeq(String orgId);
 
+  Future<SyncStatusSnapshot> getSyncSnapshot(String orgId);
+
   Future<void> saveRegisteredDevice(RegisteredDevice device);
 
   Future<List<OutboxOpRecord>> loadOutboxOps();

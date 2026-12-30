@@ -119,6 +119,28 @@ final class DeviceRevokedError extends RemoteError {
   final String deviceId;
 }
 
+final class InvalidCredentialsError implements AppError {
+  const InvalidCredentialsError();
+}
+
+final class EmployeeNotLinkedError implements AppError {
+  const EmployeeNotLinkedError();
+}
+
+final class PinNotConfiguredError implements AppError {
+  const PinNotConfiguredError();
+}
+
+final class PinLockedError implements AppError {
+  const PinLockedError({required this.retryAfterSeconds});
+
+  final int retryAfterSeconds;
+}
+
+final class SyncNotConfiguredError implements AppError {
+  const SyncNotConfiguredError();
+}
+
 enum ValidationError implements AppError {
   requiredField,
   invalidPhoneNumber,

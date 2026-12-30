@@ -5,6 +5,7 @@ abstract final class AppRoutes {
   static const appointments = '/appointments';
   static const cashier = '/cashier';
   static const more = '/more';
+  static const login = '/login';
   static const settingsRedirect = '/settings';
 
   // Full nested paths (for navigation and redirects)
@@ -24,5 +25,6 @@ abstract final class AppRoutes {
   static const productCodeParam = 'code';
   static const settingsName = 'settings';
   static const playgroundName = 'playground';
+  static const loginName = 'login';
 }
 

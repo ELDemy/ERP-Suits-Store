@@ -429,4 +429,160 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorDeviceRevoked =>
       'تم إيقاف هذا الجهاز من المزامنة، يرجى مراجعة الإدارة';
+
+  @override
+  String get errorInvalidCredentials => 'بيانات الدخول غير صحيحة';
+
+  @override
+  String get errorEmployeeNotLinked => 'هذا الحساب غير مرتبط بموظف نشط';
+
+  @override
+  String get errorPinNotConfigured =>
+      'لم يتم تعيين رمز دخول محلي لهذا الموظف على هذا الجهاز بعد';
+
+  @override
+  String errorPinLocked(int seconds) {
+    return 'تم إيقاف المحاولة مؤقتًا، حاول بعد $seconds ثانية';
+  }
+
+  @override
+  String get errorSyncNotConfigured =>
+      'المزامنة السحابية غير مهيأة في هذا الإصدار';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get signInAgain => 'إعادة تسجيل الدخول';
+
+  @override
+  String get signInSubtitle => 'اختر طريقة الدخول للمتابعة';
+
+  @override
+  String get authTabEmail => 'البريد الإلكتروني';
+
+  @override
+  String get authTabUsername => 'اسم المستخدم';
+
+  @override
+  String get authMethodPassword => 'كلمة المرور';
+
+  @override
+  String get authMethodPin => 'رمز PIN';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get usernameLabel => 'اسم المستخدم';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get pinLabel => 'رمز PIN (من 4 إلى 6 أرقام)';
+
+  @override
+  String get confirmPinLabel => 'تأكيد رمز PIN';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get setPinTitle => 'تعيين رمز دخول سريع';
+
+  @override
+  String get setPinSubtitle =>
+      'يُستخدم للدخول السريع والعمل بدون إنترنت وتتم مزامنته بين أجهزتك';
+
+  @override
+  String get setOrChangePin => 'تعيين / تغيير رمز PIN';
+
+  @override
+  String get savePin => 'حفظ الرمز';
+
+  @override
+  String get skipForNow => 'تخطي الآن';
+
+  @override
+  String get pinSaved => 'تم حفظ رمز الدخول بنجاح';
+
+  @override
+  String get pinMismatch => 'رمزا الدخول غير متطابقين';
+
+  @override
+  String get pinInvalidLength => 'أدخل رمزًا من 4 إلى 6 أرقام';
+
+  @override
+  String get accountAndSync => 'الحساب والمزامنة';
+
+  @override
+  String get notSignedIn => 'غير مسجل الدخول';
+
+  @override
+  String get deviceLabel => 'الجهاز';
+
+  @override
+  String get deviceNameLabel => 'اسم الجهاز';
+
+  @override
+  String deviceNumberValue(String number) {
+    return 'جهاز رقم $number';
+  }
+
+  @override
+  String get deviceNotRegistered => 'الجهاز غير مسجل بعد';
+
+  @override
+  String get registerDevice => 'تسجيل الجهاز';
+
+  @override
+  String get syncNow => 'مزامنة الآن';
+
+  @override
+  String get syncing => 'جارٍ المزامنة...';
+
+  @override
+  String lastSyncedAt(String time) {
+    return 'آخر مزامنة: $time';
+  }
+
+  @override
+  String get neverSynced => 'لم تتم المزامنة بعد';
+
+  @override
+  String pendingChangesCount(int count) {
+    return 'تغييرات معلقة: $count';
+  }
+
+  @override
+  String failedChangesCount(int count) {
+    return 'تغييرات متوقفة: $count';
+  }
+
+  @override
+  String pendingFilesCount(int count) {
+    return 'ملفات بانتظار الرفع: $count';
+  }
+
+  @override
+  String syncSummary(int pushed, int pulled, int files) {
+    return 'تم رفع $pushed وتحديث $pulled سجل ورفع $files ملف';
+  }
+
+  @override
+  String get syncNeedsReauth =>
+      'انتهت جلسة السحابة — يمكنك العمل محليًا، وأعد تسجيل الدخول للمزامنة';
+
+  @override
+  String get syncUnlockedOffline => 'تم فتح التطبيق بدون إنترنت';
+
+  @override
+  String get syncRegisteredSuccess => 'تم تسجيل الجهاز بنجاح';
 }

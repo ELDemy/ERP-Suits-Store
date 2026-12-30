@@ -184,5 +184,106 @@
   "errorDatabaseCorrupt": "Local database could not be read",
   "errorDatabaseIo": "Local storage write error",
   "errorSyncNotProvisioned": "Device is not provisioned yet for invoices or barcodes",
-  "errorDeviceRevoked": "This device has been revoked from syncing; please contact the administrator"
+  "errorDeviceRevoked": "This device has been revoked from syncing; please contact the administrator",
+  "errorInvalidCredentials": "Invalid sign-in credentials",
+  "errorEmployeeNotLinked": "This account is not linked to an active employee",
+  "errorPinNotConfigured": "No local PIN is set for this employee on this device yet",
+  "errorPinLocked": "Too many attempts; try again in {seconds}s",
+  "@errorPinLocked": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "errorSyncNotConfigured": "Cloud sync is not configured in this build",
+  "signIn": "Sign In",
+  "signOut": "Sign Out",
+  "signInAgain": "Sign In Again",
+  "signInSubtitle": "Choose a sign-in method to continue",
+  "authTabEmail": "Email",
+  "authTabUsername": "Username",
+  "authMethodPassword": "Password",
+  "authMethodPin": "PIN",
+  "emailLabel": "Email",
+  "usernameLabel": "Username",
+  "passwordLabel": "Password",
+  "pinLabel": "PIN (4–6 digits)",
+  "confirmPinLabel": "Confirm PIN",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "setPinTitle": "Set quick-unlock PIN",
+  "setPinSubtitle": "Used for quick unlock and offline access, and synced across your devices",
+  "setOrChangePin": "Set / Change PIN",
+  "savePin": "Save PIN",
+  "skipForNow": "Skip for now",
+  "pinSaved": "PIN saved successfully",
+  "pinMismatch": "PINs do not match",
+  "pinInvalidLength": "Enter a 4 to 6 digit PIN",
+  "accountAndSync": "Account & Sync",
+  "notSignedIn": "Not signed in",
+  "deviceLabel": "Device",
+  "deviceNameLabel": "Device name",
+  "deviceNumberValue": "Device #{number}",
+  "@deviceNumberValue": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceNotRegistered": "Device not registered yet",
+  "registerDevice": "Register Device",
+  "syncNow": "Sync Now",
+  "syncing": "Syncing...",
+  "lastSyncedAt": "Last synced: {time}",
+  "@lastSyncedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "neverSynced": "Never synced yet",
+  "pendingChangesCount": "Pending changes: {count}",
+  "@pendingChangesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedChangesCount": "Failed changes: {count}",
+  "@failedChangesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingFilesCount": "Pending files: {count}",
+  "@pendingFilesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncSummary": "Pushed {pushed}, pulled {pulled} records, uploaded {files} files",
+  "@syncSummary": {
+    "placeholders": {
+      "pushed": {
+        "type": "int"
+      },
+      "pulled": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "syncNeedsReauth": "Cloud session expired — offline work continues; sign in again to sync",
+  "syncUnlockedOffline": "Unlocked offline",
+  "syncRegisteredSuccess": "Device registered successfully"
 }

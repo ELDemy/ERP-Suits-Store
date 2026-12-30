@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/auth/presentation/cubit/auth_cubit.dart';
+import '../features/sync/presentation/cubit/sync_status_cubit.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../shared/design_system/app_theme.dart';
 import '../shared/design_system/brand_config.dart';
@@ -36,6 +38,10 @@ class _FiveStarAppState extends State<FiveStarApp> {
     providers: [
       BlocProvider(create: (_) => widget.container<LocaleCubit>()),
       BlocProvider(create: (_) => widget.container<DisplayDensityCubit>()),
+      BlocProvider(
+        create: (_) => widget.container<AuthCubit>()..restoreSession(),
+      ),
+      BlocProvider(create: (_) => widget.container<SyncStatusCubit>()),
     ],
     child: BlocBuilder<LocaleCubit, Locale>(
       builder: (context, locale) => BlocBuilder<DisplayDensityCubit, DisplayDensity>(

@@ -4,6 +4,13 @@ import '../../../features/attachments/domain/repositories/attachment_repository.
 import '../../../features/attachments/domain/usecases/get_pending_attachment_uploads_usecase.dart';
 import '../../../features/attachments/domain/usecases/record_attachment_usecase.dart';
 import '../../../features/attachments/domain/usecases/update_attachment_upload_status_usecase.dart';
+import '../../../features/auth/domain/repositories/auth_repository.dart';
+import '../../../features/auth/domain/usecases/restore_session_usecase.dart';
+import '../../../features/auth/domain/usecases/set_pin_usecase.dart';
+import '../../../features/auth/domain/usecases/sign_in_with_email_usecase.dart';
+import '../../../features/auth/domain/usecases/sign_in_with_username_usecase.dart';
+import '../../../features/auth/domain/usecases/sign_out_usecase.dart';
+import '../../../features/auth/domain/usecases/unlock_with_pin_usecase.dart';
 import '../../../features/cashbox/domain/repositories/cash_session_repository.dart';
 import '../../../features/cashbox/domain/usecases/approve_cash_difference_usecase.dart';
 import '../../../features/cashbox/domain/usecases/close_cash_session_usecase.dart';
@@ -40,6 +47,12 @@ import '../../../features/workshop/domain/usecases/create_laundry_job_usecase.da
 import '../../../features/workshop/domain/usecases/create_tailoring_job_usecase.dart';
 import '../../../features/workshop/domain/usecases/mark_laundry_returned_usecase.dart';
 import '../../../features/workshop/domain/usecases/mark_tailoring_returned_usecase.dart';
+import '../../../features/sync/domain/usecases/get_sync_status_usecase.dart';
+import '../../../features/sync/domain/usecases/register_device_usecase.dart';
+import '../../../features/sync/domain/usecases/run_full_sync_usecase.dart';
+import '../../storage/attachment_sync_service.dart';
+import '../../sync/sync_engine.dart';
+import '../../sync/sync_local_store.dart';
 
 /// Registers single-method UseCases (Cubits import only UseCases).
 void registerUseCaseModule(GetIt container) {
@@ -155,6 +168,45 @@ void registerUseCaseModule(GetIt container) {
   container.registerFactory(
     () =>
         UpdateAttachmentUploadStatusUseCase(container<AttachmentRepository>()),
+  );
+
+  // Auth
+  container.registerFactory(
+    () => RestoreSessionUseCase(container<AuthRepository>()),
+  );
+  container.registerFactory(
+    () => SignInWithEmailUseCase(container<AuthRepository>()),
+  );
+  container.registerFactory(
+    () => SignInWithUsernameUseCase(container<AuthRepository>()),
+  );
+  container.registerFactory(
+    () => UnlockWithPinUseCase(container<AuthRepository>()),
+  );
+  container.registerFactory(
+    () => SetPinUseCase(container<AuthRepository>()),
+  );
+  container.registerFactory(
+    () => SignOutUseCase(container<AuthRepository>()),
+  );
+
+  // Sync
+  container.registerFactory(
+    () => GetSyncStatusUseCase(container<SyncLocalStore>()),
+  );
+  container.registerFactory(
+    () => RegisterDeviceUseCase(
+      container.isRegistered<SyncEngine>() ? container<SyncEngine>() : null,
+    ),
+  );
+  container.registerFactory(
+    () => RunFullSyncUseCase(
+      syncEngine:
+          container.isRegistered<SyncEngine>() ? container<SyncEngine>() : null,
+      attachmentSyncService: container.isRegistered<AttachmentSyncService>()
+          ? container<AttachmentSyncService>()
+          : null,
+    ),
   );
 }
 

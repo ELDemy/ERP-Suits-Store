@@ -17,9 +17,13 @@ void registerDependencies(
 }) {
   registerDatabaseModule(container);
   registerDaoModule(container);
-  registerDataSourceModule(container);
+  registerDataSourceModule(
+    container,
+    prefs: prefs,
+    supabaseClient: supabaseClient,
+  );
   registerRepositoryModule(container);
-  registerUseCaseModule(container);
   registerSyncModule(container, supabaseClient: supabaseClient);
+  registerUseCaseModule(container);
   registerCubitModule(container, prefs: prefs);
 }

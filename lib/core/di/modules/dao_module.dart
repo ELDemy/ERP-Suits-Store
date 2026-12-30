@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 
 import '../../../features/attachments/data/daos/attachment_dao.dart';
+import '../../../features/auth/data/daos/local_auth_pin_dao.dart';
 import '../../../features/cashbox/data/daos/cash_session_dao.dart';
 import '../../../features/catalog/data/daos/catalog_dao.dart';
 import '../../../features/customers/data/daos/customer_dao.dart';
@@ -30,6 +31,9 @@ void registerDaoModule(GetIt container) {
   );
   container.registerLazySingleton<AttachmentDao>(
     () => container<AppDatabase>().attachmentDao,
+  );
+  container.registerLazySingleton<LocalAuthPinDao>(
+    () => container<AppDatabase>().localAuthPinDao,
   );
 }
 

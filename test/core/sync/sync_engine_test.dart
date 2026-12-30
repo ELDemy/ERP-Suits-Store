@@ -54,6 +54,22 @@ class _FakeLocal implements SyncLocalStore {
   Future<int> getLastPulledSeq(String orgId) async => cursor;
 
   @override
+  Future<SyncStatusSnapshot> getSyncSnapshot(String orgId) async =>
+      SyncStatusSnapshot(
+        isDeviceRegistered: savedDevices.isNotEmpty,
+        deviceId: savedDevices.isEmpty ? null : savedDevices.last.id,
+        deviceNum: savedDevices.isEmpty ? null : savedDevices.last.deviceNum,
+        lastPulledSeq: cursor,
+        pendingOutboxCount: ops
+            .where((o) => statuses[o.operationId] != OutboxStatus.done)
+            .length,
+        failedOutboxCount: ops
+            .where((o) => statuses[o.operationId] == OutboxStatus.failed)
+            .length,
+        pendingAttachmentCount: 0,
+      );
+
+  @override
   Future<void> saveRegisteredDevice(RegisteredDevice device) async {
     savedDevices.add(device);
   }

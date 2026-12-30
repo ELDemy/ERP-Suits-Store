@@ -1,0 +1,190 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../../core/errors/app_error.dart';
+import '../../domain/entities/auth_entities.dart';
+import 'auth_remote_datasource.dart';
+
+final class SupabaseAuthRemoteDataSourceImpl implements AuthRemoteDataSource {
+  const SupabaseAuthRemoteDataSourceImpl(this._client);
+
+  static const _usernameLoginFunction = 'username-login';
+  final SupabaseClient _client;
+
+  @override
+  bool get hasSession => _client.auth.currentSession != null;
+
+  @override
+  String? get currentUserId => _client.auth.currentUser?.id;
+
+  @override
+  String? get currentUserEmail => _client.auth.currentUser?.email;
+
+  @override
+  Future<RemoteAuthResult> signInWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final response = await _client.auth.signInWithPassword(
+        email: email,
+        password: password,
+      );
+      final user = response.user;
+      if (user == null) {
+        throw const InvalidCredentialsError();
+      }
+      final employee = await fetchEmployeeByAuthUserId(user.id);
+      if (employee == null) {
+        await _client.auth.signOut();
+        throw const EmployeeNotLinkedError();
+      }
+      return RemoteAuthResult(
+        employee: employee,
+        email: user.email ?? email,
+      );
+    } on AuthException catch (error) {
+      throw _mapAuthException(error);
+    }
+  }
+
+  @override
+  Future<RemoteAuthResult> signInWithUsername({
+    required String username,
+    required String password,
+  }) async {
+    try {
+      final response = await _client.functions.invoke(
+        _usernameLoginFunction,
+        body: {
+          'username': username,
+          'password': password,
+        },
+      );
+      if (response.status == 401) {
+        throw const InvalidCredentialsError();
+      }
+      if (response.status < 200 || response.status >= 300) {
+        throw HttpStatusError(
+          statusCode: response.status,
+          serverMessage: response.data?.toString(),
+        );
+      }
+      final data = response.data;
+      if (data is! Map) {
+        throw const SerializationError();
+      }
+      final refreshToken = data['refresh_token'];
+      final email = data['email'];
+      final rawEmployee = data['employee'];
+      if (refreshToken is! String ||
+          refreshToken.isEmpty ||
+          email is! String ||
+          rawEmployee is! Map) {
+        throw const SerializationError();
+      }
+      await _client.auth.setSession(refreshToken);
+      final employee = _mapEmployee(
+        rawEmployee.map((k, v) => MapEntry(k.toString(), v)),
+      );
+      return RemoteAuthResult(employee: employee, email: email);
+    } on FunctionException catch (error) {
+      if (error.status == 401) {
+        throw const InvalidCredentialsError();
+      }
+      throw HttpStatusError(
+        statusCode: error.status,
+        serverMessage: error.details?.toString() ?? error.reasonPhrase,
+      );
+    } on AuthException catch (error) {
+      throw _mapAuthException(error);
+    }
+  }
+
+  @override
+  Future<ActiveEmployeeEntity?> fetchEmployeeByAuthUserId(
+    String authUserId,
+  ) async {
+    final row = await _client
+        .from('employees')
+        .select(
+          'id, org_id, branch_id, role_id, name, username, phone, auth_user_id',
+        )
+        .eq('auth_user_id', authUserId)
+        .eq('is_active', true)
+        .isFilter('archived_at', null)
+        .maybeSingle();
+    if (row == null) return null;
+    return _mapEmployee(row);
+  }
+
+  @override
+  Future<SessionRefreshOutcome> refreshSession() async {
+    if (_client.auth.currentSession == null) {
+      return SessionRefreshOutcome.noSession;
+    }
+    try {
+      final response = await _client.auth.refreshSession();
+      return response.session != null
+          ? SessionRefreshOutcome.refreshed
+          : SessionRefreshOutcome.reauthRequired;
+    } on AuthException catch (error) {
+      final status = error.statusCode;
+      if (status == '400' || status == '401' || status == '403') {
+        return SessionRefreshOutcome.reauthRequired;
+      }
+      final msg = error.message.toLowerCase();
+      if (msg.contains('socket') ||
+          msg.contains('network') ||
+          msg.contains('failed host lookup') ||
+          msg.contains('connection')) {
+        return SessionRefreshOutcome.offline;
+      }
+      return SessionRefreshOutcome.reauthRequired;
+    } on SocketException {
+      return SessionRefreshOutcome.offline;
+    } on TimeoutException {
+      return SessionRefreshOutcome.offline;
+    } catch (_) {
+      return SessionRefreshOutcome.offline;
+    }
+  }
+
+  @override
+  Future<void> signOut() async {
+    await _client.auth.signOut();
+  }
+
+  ActiveEmployeeEntity _mapEmployee(Map<String, dynamic> row) =>
+      ActiveEmployeeEntity(
+        id: row['id'] as String,
+        orgId: row['org_id'] as String,
+        branchId: row['branch_id'] as String,
+        roleId: row['role_id'] as String,
+        name: row['name'] as String,
+        username: row['username'] as String?,
+        phone: row['phone'] as String?,
+        authUserId: row['auth_user_id'] as String?,
+      );
+
+  AppError _mapAuthException(AuthException error) {
+    final msg = error.message.toLowerCase();
+    if (error.statusCode == '400' ||
+        error.statusCode == '401' ||
+        msg.contains('invalid login credentials') ||
+        msg.contains('invalid_credentials')) {
+      return const InvalidCredentialsError();
+    }
+    final parsedStatus = int.tryParse(error.statusCode ?? '');
+    if (parsedStatus != null) {
+      return HttpStatusError(
+        statusCode: parsedStatus,
+        serverMessage: error.message,
+      );
+    }
+    return const NoInternetError();
+  }
+}
+

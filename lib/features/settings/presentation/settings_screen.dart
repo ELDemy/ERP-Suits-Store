@@ -10,6 +10,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/design_system/components/app_button.dart';
 import '../../../shared/design_system/loading_skeleton.dart';
 import '../../../shared/design_system/page_content.dart';
+import 'components/account_sync_section.dart';
 import 'components/density_selector.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -64,6 +65,10 @@ class SettingsScreen extends StatelessWidget {
         const Divider(),
         const SizedBox(height: 24),
         const DensitySelector(),
+        const SizedBox(height: 24),
+        const Divider(),
+        const SizedBox(height: 24),
+        const AccountSyncSection(),
         if (kDebugMode) ...[
           const SizedBox(height: 24),
           const Divider(),

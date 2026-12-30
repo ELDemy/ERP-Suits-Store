@@ -86,3 +86,26 @@ final class SyncCycleReport {
   /// can show a localized message without losing pending ops.
   final AppError? stoppedByError;
 }
+
+/// Read-only snapshot of local sync state & pending queue counts.
+final class SyncStatusSnapshot {
+  const SyncStatusSnapshot({
+    required this.isDeviceRegistered,
+    this.deviceId,
+    this.deviceNum,
+    required this.lastPulledSeq,
+    this.lastSyncedAtIso,
+    required this.pendingOutboxCount,
+    required this.failedOutboxCount,
+    required this.pendingAttachmentCount,
+  });
+
+  final bool isDeviceRegistered;
+  final String? deviceId;
+  final int? deviceNum;
+  final int lastPulledSeq;
+  final String? lastSyncedAtIso;
+  final int pendingOutboxCount;
+  final int failedOutboxCount;
+  final int pendingAttachmentCount;
+}

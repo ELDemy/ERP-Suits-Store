@@ -898,6 +898,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This device has been revoked from syncing; please contact the administrator'**
   String get errorDeviceRevoked;
+
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid sign-in credentials'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorEmployeeNotLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is not linked to an active employee'**
+  String get errorEmployeeNotLinked;
+
+  /// No description provided for @errorPinNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'No local PIN is set for this employee on this device yet'**
+  String get errorPinNotConfigured;
+
+  /// No description provided for @errorPinLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts; try again in {seconds}s'**
+  String errorPinLocked(int seconds);
+
+  /// No description provided for @errorSyncNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync is not configured in this build'**
+  String get errorSyncNotConfigured;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get signOut;
+
+  /// No description provided for @signInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In Again'**
+  String get signInAgain;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sign-in method to continue'**
+  String get signInSubtitle;
+
+  /// No description provided for @authTabEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authTabEmail;
+
+  /// No description provided for @authTabUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get authTabUsername;
+
+  /// No description provided for @authMethodPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authMethodPassword;
+
+  /// No description provided for @authMethodPin.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN'**
+  String get authMethodPin;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @usernameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get usernameLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @pinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN (4–6 digits)'**
+  String get pinLabel;
+
+  /// No description provided for @confirmPinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm PIN'**
+  String get confirmPinLabel;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @setPinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set quick-unlock PIN'**
+  String get setPinTitle;
+
+  /// No description provided for @setPinSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for quick unlock and offline access, and synced across your devices'**
+  String get setPinSubtitle;
+
+  /// No description provided for @setOrChangePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Set / Change PIN'**
+  String get setOrChangePin;
+
+  /// No description provided for @savePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Save PIN'**
+  String get savePin;
+
+  /// No description provided for @skipForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get skipForNow;
+
+  /// No description provided for @pinSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN saved successfully'**
+  String get pinSaved;
+
+  /// No description provided for @pinMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'PINs do not match'**
+  String get pinMismatch;
+
+  /// No description provided for @pinInvalidLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 4 to 6 digit PIN'**
+  String get pinInvalidLength;
+
+  /// No description provided for @accountAndSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & Sync'**
+  String get accountAndSync;
+
+  /// No description provided for @notSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in'**
+  String get notSignedIn;
+
+  /// No description provided for @deviceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get deviceLabel;
+
+  /// No description provided for @deviceNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Device name'**
+  String get deviceNameLabel;
+
+  /// No description provided for @deviceNumberValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Device #{number}'**
+  String deviceNumberValue(String number);
+
+  /// No description provided for @deviceNotRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Device not registered yet'**
+  String get deviceNotRegistered;
+
+  /// No description provided for @registerDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Register Device'**
+  String get registerDevice;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync Now'**
+  String get syncNow;
+
+  /// No description provided for @syncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing...'**
+  String get syncing;
+
+  /// No description provided for @lastSyncedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced: {time}'**
+  String lastSyncedAt(String time);
+
+  /// No description provided for @neverSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Never synced yet'**
+  String get neverSynced;
+
+  /// No description provided for @pendingChangesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending changes: {count}'**
+  String pendingChangesCount(int count);
+
+  /// No description provided for @failedChangesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed changes: {count}'**
+  String failedChangesCount(int count);
+
+  /// No description provided for @pendingFilesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending files: {count}'**
+  String pendingFilesCount(int count);
+
+  /// No description provided for @syncSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Pushed {pushed}, pulled {pulled} records, uploaded {files} files'**
+  String syncSummary(int pushed, int pulled, int files);
+
+  /// No description provided for @syncNeedsReauth.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud session expired — offline work continues; sign in again to sync'**
+  String get syncNeedsReauth;
+
+  /// No description provided for @syncUnlockedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked offline'**
+  String get syncUnlockedOffline;
+
+  /// No description provided for @syncRegisteredSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Device registered successfully'**
+  String get syncRegisteredSuccess;
 }
 
 class _AppLocalizationsDelegate

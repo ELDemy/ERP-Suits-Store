@@ -5,6 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/appointments/presentation/appointments_screen.dart';
+import '../../features/auth/presentation/cubit/auth_cubit.dart';
+import '../../features/auth/presentation/cubit/auth_state.dart';
+import '../../features/auth/presentation/login_screen.dart';
 import '../../features/cashier/presentation/cubit/cashier_cubit.dart';
 import '../../features/cashier/presentation/cashier_screen.dart';
 import '../../features/cashier/presentation/product_picker_screen.dart';
@@ -22,7 +25,16 @@ import 'app_routes.dart';
 GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
   initialLocation: AppRoutes.home,
   errorBuilder: (_, _) => const _UnavailablePage(),
-  routes: config.showDemo
+  routes: [
+    GoRoute(
+      name: AppRoutes.loginName,
+      path: AppRoutes.login,
+      builder: (_, _) => LoginScreen(
+        config: config,
+        returnOnSuccess: config.showDemo,
+      ),
+    ),
+    ...(config.showDemo
       ? [
           GoRoute(
             path: AppRoutes.settingsRedirect,
@@ -115,7 +127,8 @@ GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
             path: AppRoutes.home,
             builder: (_, _) => _ReleaseLanding(config: config),
           ),
-        ],
+        ]),
+  ],
 );
 
 class _ReleaseLanding extends StatelessWidget {
@@ -123,8 +136,14 @@ class _ReleaseLanding extends StatelessWidget {
   final AppConfig config;
 
   @override
-  Widget build(BuildContext context) =>
-      Scaffold(body: Center(child: Text(config.brandName)));
+  Widget build(BuildContext context) => BlocBuilder<AuthCubit, AuthState>(
+    builder: (context, state) {
+      if (state is AuthAuthenticatedState) {
+        return Scaffold(body: Center(child: Text(config.brandName)));
+      }
+      return LoginScreen(config: config);
+    },
+  );
 }
 
 class _UnavailablePage extends StatelessWidget {

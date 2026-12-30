@@ -28,7 +28,7 @@ Linux desktop is also supported and is the platform the owner tests on this Linu
 Required packages and SDKs (Ubuntu/Debian):
 
 - **Flutter SDK** (`stable`, compatible with 3.50.4 / Dart `^3.14.4` per [pubspec.yaml](../../pubspec.yaml))
-- **System build dependencies**: `curl`, `git`, `unzip`, `xz-utils`, `zip`, `libglu1-mesa`, `clang`, `cmake`, `ninja-build`, `pkg-config`, `libgtk-3-dev`, `libstdc++-12-dev` (or current GCC C++ standard library dev package), and `liblzma-dev`
+- **System build dependencies**: `curl`, `git`, `unzip`, `xz-utils`, `zip`, `libglu1-mesa`, `clang`, `cmake`, `ninja-build`, `pkg-config`, `libgtk-3-dev`, `libsecret-1-dev` (required by `flutter_secure_storage_linux`), `libstdc++-12-dev` (or current GCC C++ standard library dev package), and `liblzma-dev`
 - **Display session** to launch the GUI app (X11/Wayland, X11 forwarding, VNC or `xvfb-run` on headless VMs)
 
 Typical owner commands on Linux:
