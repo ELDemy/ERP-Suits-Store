@@ -23,9 +23,10 @@ import '../../sync/sync_remote_datasource.dart';
 void registerSyncModule(
   GetIt container, {
   SupabaseClient? supabaseClient,
+  SecureTokenStorage? tokenStorage,
 }) {
   container.registerLazySingleton<SecureTokenStorage>(
-    FlutterSecureTokenStorage.new,
+    () => tokenStorage ?? const FlutterSecureTokenStorage(),
   );
   container.registerLazySingleton<SyncLocalStore>(
     () => DriftSyncLocalStoreImpl(container<AppDatabase>()),

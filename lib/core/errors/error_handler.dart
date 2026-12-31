@@ -42,7 +42,14 @@ AppError _mapSqliteException(SqliteException error) {
 Future<Result<T>> safeCall<T>(Future<T> Function() action) async {
   try {
     return Success(await action());
-  } catch (error) {
+  } catch (error, stackTrace) {
+    assert(() {
+      if (error is! AppError) {
+        // ignore: avoid_print
+        print('[safeCall] Unexpected error: $error\n$stackTrace');
+      }
+      return true;
+    }());
     return Failure(mapExceptionToAppError(error));
   }
 }

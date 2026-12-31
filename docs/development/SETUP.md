@@ -43,6 +43,8 @@ flutter test
 flutter run -d linux
 ```
 
+> **Linux dev session storage:** In **debug/profile** runs on Linux (`!kReleaseMode && Platform.isLinux`), cloud session tokens use `LinuxDevTokenStorage` (scoped `SharedPreferences` keys prefixed with `dev_linux_token.`) to avoid native `LibsecretError` aborts from `flutter_secure_storage_linux`. **Windows, Android, and all release builds** always use OS-backed `FlutterSecureTokenStorage`.
+
 ## Data and credentials
 
 - The Phase 1 preview starts offline with bundled fictional data. Debug and profile runs enable the demo by default. Set `FIVE_STAR_DEMO=false` in `.env` (or pass `--dart-define=FIVE_STAR_DEMO=false`) to open the branded landing. Release builds use the branded landing.

@@ -52,7 +52,7 @@ Lean Phase 2 before Phase 3 covers:
 - Baseline keyboard behavior (Tab/Shift+Tab, gold focus ring, Escape on overlays, Enter on safe forms).
 - Dev-only `/playground` route guarded by `kDebugMode` with a link inside Settings (hidden in release builds).
 
-Deferred until their owning phases: `AppDataTable`, attachment capture/preview, offline banner/sync indicator, and global desktop hotkeys.
+Deferred until their owning phases: `AppDataTable`, attachment capture/preview, offline banner/sync indicator, global desktop hotkeys, and a desktop-friendly notification toast replacing plain bottom `SnackBar`s on wide/Windows layouts (exact placement — e.g., top-center or top-end corner — pause-on-hover, dismiss button, stacking limit, reduced-motion fade, and RTL/LTR alignment to be confirmed before implementation).
 
 ## Playground acceptance
 

@@ -32,6 +32,10 @@ The first [Phase 1 review](../plans/phase-1-foundation.md) uses fictional data i
 
 Which controls belong in the first playground review? What minimum widths, compact and spacious row heights and keyboard bindings should we test?
 
+## Deferred enhancements (to revisit)
+
+- **Desktop notification toast / popup (replace plain bottom `SnackBar` on wide/Windows layouts):** Requested for later review following desktop best practices (e.g., top-end or top-center non-blocking toast, icon + semantic tone, explicit dismiss button, pause-on-hover, auto-dismiss timer, stacking limit, keyboard/screen-reader announcement, reduced motion, and RTL/LTR-aware placement). Exact placement and styling are still open to confirm before implementation; compact/Android layouts may keep bottom `SnackBar` or a compact toast.
+
 ## Example to validate with the owner
 
 Resize a selected booking to a narrow layout, adjust density and enlarge text. Selection and unsaved values survive without clipping.

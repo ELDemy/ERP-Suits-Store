@@ -47,6 +47,8 @@ final class SupabaseAuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
     } on AuthException catch (error) {
       throw _mapAuthException(error);
+    } on PostgrestException catch (error) {
+      throw _mapPostgrestException(error);
     }
   }
 
@@ -100,6 +102,8 @@ final class SupabaseAuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
     } on AuthException catch (error) {
       throw _mapAuthException(error);
+    } on PostgrestException catch (error) {
+      throw _mapPostgrestException(error);
     }
   }
 
@@ -169,7 +173,32 @@ final class SupabaseAuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         authUserId: row['auth_user_id'] as String?,
       );
 
+  AppError _mapPostgrestException(PostgrestException error) {
+    assert(() {
+      // ignore: avoid_print
+      print(
+        '[SupabaseAuth] PostgrestException code=${error.code} '
+        'message=${error.message} details=${error.details} hint=${error.hint}',
+      );
+      return true;
+    }());
+    final status = switch (error.code) {
+      '401' => 401,
+      'PGRST301' || '42501' || '403' => 403,
+      _ => 400,
+    };
+    return HttpStatusError(statusCode: status, serverMessage: error.message);
+  }
+
   AppError _mapAuthException(AuthException error) {
+    assert(() {
+      // ignore: avoid_print
+      print(
+        '[SupabaseAuth] AuthException status=${error.statusCode} '
+        'message=${error.message}',
+      );
+      return true;
+    }());
     final msg = error.message.toLowerCase();
     if (error.statusCode == '400' ||
         error.statusCode == '401' ||

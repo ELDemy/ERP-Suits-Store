@@ -110,7 +110,8 @@ class SupabaseSyncRemoteDataSourceImpl implements SyncRemoteDataSource {
       return HttpStatusError(statusCode: 403, serverMessage: message);
     }
     final status = switch (error.code) {
-      'PGRST301' || '42501' => 403,
+      '401' => 401,
+      'PGRST301' || '42501' || '403' => 403,
       '23505' => 409,
       '22P02' || '23503' || '23514' => 422,
       _ => 400,
