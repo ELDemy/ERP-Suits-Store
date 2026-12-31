@@ -66,9 +66,22 @@ final class SupabaseAuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         },
       );
       if (response.status == 401) {
+        assert(() {
+          // ignore: avoid_print
+          print('[SupabaseAuth] username-login 401 data=${response.data}');
+          return true;
+        }());
         throw const InvalidCredentialsError();
       }
       if (response.status < 200 || response.status >= 300) {
+        assert(() {
+          // ignore: avoid_print
+          print(
+            '[SupabaseAuth] username-login status=${response.status} '
+            'data=${response.data}',
+          );
+          return true;
+        }());
         throw HttpStatusError(
           statusCode: response.status,
           serverMessage: response.data?.toString(),
@@ -76,6 +89,14 @@ final class SupabaseAuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       }
       final data = response.data;
       if (data is! Map) {
+        assert(() {
+          // ignore: avoid_print
+          print(
+            '[SupabaseAuth] username-login unexpected data type='
+            '${data.runtimeType} value=$data',
+          );
+          return true;
+        }());
         throw const SerializationError();
       }
       final refreshToken = data['refresh_token'];
@@ -85,6 +106,13 @@ final class SupabaseAuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           refreshToken.isEmpty ||
           email is! String ||
           rawEmployee is! Map) {
+        assert(() {
+          // ignore: avoid_print
+          print(
+            '[SupabaseAuth] username-login missing fields keys=${data.keys}',
+          );
+          return true;
+        }());
         throw const SerializationError();
       }
       await _client.auth.setSession(refreshToken);
@@ -93,6 +121,15 @@ final class SupabaseAuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
       return RemoteAuthResult(employee: employee, email: email);
     } on FunctionException catch (error) {
+      assert(() {
+        // ignore: avoid_print
+        print(
+          '[SupabaseAuth] username-login FunctionException '
+          'status=${error.status} reason=${error.reasonPhrase} '
+          'details=${error.details}',
+        );
+        return true;
+      }());
       if (error.status == 401) {
         throw const InvalidCredentialsError();
       }

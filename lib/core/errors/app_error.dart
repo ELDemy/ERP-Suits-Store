@@ -127,12 +127,12 @@ final class EmployeeNotLinkedError implements AppError {
   const EmployeeNotLinkedError();
 }
 
-final class PinNotConfiguredError implements AppError {
-  const PinNotConfiguredError();
+final class OfflineLoginNotAvailableError implements AppError {
+  const OfflineLoginNotAvailableError();
 }
 
-final class PinLockedError implements AppError {
-  const PinLockedError({required this.retryAfterSeconds});
+final class AuthLockedError implements AppError {
+  const AuthLockedError({required this.retryAfterSeconds});
 
   final int retryAfterSeconds;
 }

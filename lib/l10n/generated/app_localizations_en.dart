@@ -441,11 +441,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'This account is not linked to an active employee';
 
   @override
-  String get errorPinNotConfigured =>
-      'No local PIN is set for this employee on this device yet';
+  String get errorOfflineLoginNotAvailable =>
+      'Sign in online once on this device to enable offline sign-in';
 
   @override
-  String errorPinLocked(int seconds) {
+  String errorAuthLocked(int seconds) {
     return 'Too many attempts; try again in ${seconds}s';
   }
 
@@ -472,12 +472,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authTabUsername => 'Username';
 
   @override
-  String get authMethodPassword => 'Password';
-
-  @override
-  String get authMethodPin => 'PIN';
-
-  @override
   String get emailLabel => 'Email';
 
   @override
@@ -487,41 +481,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordLabel => 'Password';
 
   @override
-  String get pinLabel => 'PIN (4–6 digits)';
-
-  @override
-  String get confirmPinLabel => 'Confirm PIN';
-
-  @override
   String get showPassword => 'Show password';
 
   @override
   String get hidePassword => 'Hide password';
-
-  @override
-  String get setPinTitle => 'Set quick-unlock PIN';
-
-  @override
-  String get setPinSubtitle =>
-      'Used for quick unlock and offline access, and synced across your devices';
-
-  @override
-  String get setOrChangePin => 'Set / Change PIN';
-
-  @override
-  String get savePin => 'Save PIN';
-
-  @override
-  String get skipForNow => 'Skip for now';
-
-  @override
-  String get pinSaved => 'PIN saved successfully';
-
-  @override
-  String get pinMismatch => 'PINs do not match';
-
-  @override
-  String get pinInvalidLength => 'Enter a 4 to 6 digit PIN';
 
   @override
   String get accountAndSync => 'Account & Sync';
@@ -582,10 +545,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncNeedsReauth =>
-      'Cloud session expired — offline work continues; sign in again to sync';
+      'Cloud session inactive — you can work locally; sign in with your password to sync';
 
   @override
-  String get syncUnlockedOffline => 'Unlocked offline';
+  String get syncUnlockedOffline => 'Local mode (not connected to cloud)';
 
   @override
   String get syncRegisteredSuccess => 'Device registered successfully';

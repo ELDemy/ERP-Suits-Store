@@ -437,11 +437,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorEmployeeNotLinked => 'هذا الحساب غير مرتبط بموظف نشط';
 
   @override
-  String get errorPinNotConfigured =>
-      'لم يتم تعيين رمز دخول محلي لهذا الموظف على هذا الجهاز بعد';
+  String get errorOfflineLoginNotAvailable =>
+      'يلزم تسجيل الدخول مع وجود إنترنت مرة واحدة على هذا الجهاز لتفعيل الدخول المحلي';
 
   @override
-  String errorPinLocked(int seconds) {
+  String errorAuthLocked(int seconds) {
     return 'تم إيقاف المحاولة مؤقتًا، حاول بعد $seconds ثانية';
   }
 
@@ -468,12 +468,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authTabUsername => 'اسم المستخدم';
 
   @override
-  String get authMethodPassword => 'كلمة المرور';
-
-  @override
-  String get authMethodPin => 'رمز PIN';
-
-  @override
   String get emailLabel => 'البريد الإلكتروني';
 
   @override
@@ -483,41 +477,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get passwordLabel => 'كلمة المرور';
 
   @override
-  String get pinLabel => 'رمز PIN (من 4 إلى 6 أرقام)';
-
-  @override
-  String get confirmPinLabel => 'تأكيد رمز PIN';
-
-  @override
   String get showPassword => 'إظهار كلمة المرور';
 
   @override
   String get hidePassword => 'إخفاء كلمة المرور';
-
-  @override
-  String get setPinTitle => 'تعيين رمز دخول سريع';
-
-  @override
-  String get setPinSubtitle =>
-      'يُستخدم للدخول السريع والعمل بدون إنترنت وتتم مزامنته بين أجهزتك';
-
-  @override
-  String get setOrChangePin => 'تعيين / تغيير رمز PIN';
-
-  @override
-  String get savePin => 'حفظ الرمز';
-
-  @override
-  String get skipForNow => 'تخطي الآن';
-
-  @override
-  String get pinSaved => 'تم حفظ رمز الدخول بنجاح';
-
-  @override
-  String get pinMismatch => 'رمزا الدخول غير متطابقين';
-
-  @override
-  String get pinInvalidLength => 'أدخل رمزًا من 4 إلى 6 أرقام';
 
   @override
   String get accountAndSync => 'الحساب والمزامنة';
@@ -578,10 +541,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get syncNeedsReauth =>
-      'انتهت جلسة السحابة — يمكنك العمل محليًا، وأعد تسجيل الدخول للمزامنة';
+      'جلسة السحابة غير نشطة — يمكنك العمل محليًا، وأعد تسجيل الدخول بكلمة المرور للمزامنة';
 
   @override
-  String get syncUnlockedOffline => 'تم فتح التطبيق بدون إنترنت';
+  String get syncUnlockedOffline => 'وضع محلي (غير متصل بالسحابة)';
 
   @override
   String get syncRegisteredSuccess => 'تم تسجيل الجهاز بنجاح';

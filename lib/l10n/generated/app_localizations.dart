@@ -911,17 +911,17 @@ abstract class AppLocalizations {
   /// **'This account is not linked to an active employee'**
   String get errorEmployeeNotLinked;
 
-  /// No description provided for @errorPinNotConfigured.
+  /// No description provided for @errorOfflineLoginNotAvailable.
   ///
   /// In en, this message translates to:
-  /// **'No local PIN is set for this employee on this device yet'**
-  String get errorPinNotConfigured;
+  /// **'Sign in online once on this device to enable offline sign-in'**
+  String get errorOfflineLoginNotAvailable;
 
-  /// No description provided for @errorPinLocked.
+  /// No description provided for @errorAuthLocked.
   ///
   /// In en, this message translates to:
   /// **'Too many attempts; try again in {seconds}s'**
-  String errorPinLocked(int seconds);
+  String errorAuthLocked(int seconds);
 
   /// No description provided for @errorSyncNotConfigured.
   ///
@@ -965,18 +965,6 @@ abstract class AppLocalizations {
   /// **'Username'**
   String get authTabUsername;
 
-  /// No description provided for @authMethodPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Password'**
-  String get authMethodPassword;
-
-  /// No description provided for @authMethodPin.
-  ///
-  /// In en, this message translates to:
-  /// **'PIN'**
-  String get authMethodPin;
-
   /// No description provided for @emailLabel.
   ///
   /// In en, this message translates to:
@@ -995,18 +983,6 @@ abstract class AppLocalizations {
   /// **'Password'**
   String get passwordLabel;
 
-  /// No description provided for @pinLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'PIN (4–6 digits)'**
-  String get pinLabel;
-
-  /// No description provided for @confirmPinLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm PIN'**
-  String get confirmPinLabel;
-
   /// No description provided for @showPassword.
   ///
   /// In en, this message translates to:
@@ -1018,54 +994,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide password'**
   String get hidePassword;
-
-  /// No description provided for @setPinTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Set quick-unlock PIN'**
-  String get setPinTitle;
-
-  /// No description provided for @setPinSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Used for quick unlock and offline access, and synced across your devices'**
-  String get setPinSubtitle;
-
-  /// No description provided for @setOrChangePin.
-  ///
-  /// In en, this message translates to:
-  /// **'Set / Change PIN'**
-  String get setOrChangePin;
-
-  /// No description provided for @savePin.
-  ///
-  /// In en, this message translates to:
-  /// **'Save PIN'**
-  String get savePin;
-
-  /// No description provided for @skipForNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip for now'**
-  String get skipForNow;
-
-  /// No description provided for @pinSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'PIN saved successfully'**
-  String get pinSaved;
-
-  /// No description provided for @pinMismatch.
-  ///
-  /// In en, this message translates to:
-  /// **'PINs do not match'**
-  String get pinMismatch;
-
-  /// No description provided for @pinInvalidLength.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a 4 to 6 digit PIN'**
-  String get pinInvalidLength;
 
   /// No description provided for @accountAndSync.
   ///
@@ -1160,13 +1088,13 @@ abstract class AppLocalizations {
   /// No description provided for @syncNeedsReauth.
   ///
   /// In en, this message translates to:
-  /// **'Cloud session expired — offline work continues; sign in again to sync'**
+  /// **'Cloud session inactive — you can work locally; sign in with your password to sync'**
   String get syncNeedsReauth;
 
   /// No description provided for @syncUnlockedOffline.
   ///
   /// In en, this message translates to:
-  /// **'Unlocked offline'**
+  /// **'Local mode (not connected to cloud)'**
   String get syncUnlockedOffline;
 
   /// No description provided for @syncRegisteredSuccess.

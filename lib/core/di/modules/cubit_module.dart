@@ -3,11 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app/locale/cubit/locale_cubit.dart';
 import '../../../features/auth/domain/usecases/restore_session_usecase.dart';
-import '../../../features/auth/domain/usecases/set_pin_usecase.dart';
 import '../../../features/auth/domain/usecases/sign_in_with_email_usecase.dart';
 import '../../../features/auth/domain/usecases/sign_in_with_username_usecase.dart';
 import '../../../features/auth/domain/usecases/sign_out_usecase.dart';
-import '../../../features/auth/domain/usecases/unlock_with_pin_usecase.dart';
 import '../../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../../features/cashier/presentation/cubit/cashier_cubit.dart';
 import '../../../features/sync/domain/usecases/get_sync_status_usecase.dart';
@@ -35,8 +33,6 @@ void registerCubitModule(GetIt container, {SharedPreferences? prefs}) {
       restoreSession: container<RestoreSessionUseCase>(),
       signInWithEmail: container<SignInWithEmailUseCase>(),
       signInWithUsername: container<SignInWithUsernameUseCase>(),
-      unlockWithPin: container<UnlockWithPinUseCase>(),
-      setPin: container<SetPinUseCase>(),
       signOut: container<SignOutUseCase>(),
     ),
   );

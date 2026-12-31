@@ -11,7 +11,7 @@ class LocalAuthPinDao extends DatabaseAccessor<AppDatabase>
     with _$LocalAuthPinDaoMixin {
   LocalAuthPinDao(super.db);
 
-  Future<LocalAuthPin?> findPin({
+  Future<LocalAuthPin?> findVerifier({
     required String employeeId,
     required String deviceId,
   }) =>
@@ -23,33 +23,8 @@ class LocalAuthPinDao extends DatabaseAccessor<AppDatabase>
             ))
           .getSingleOrNull();
 
-  Future<void> upsertPin(LocalAuthPinsCompanion pin) =>
-      into(localAuthPins).insertOnConflictUpdate(pin);
-
-  Future<void> updateEmployeePinIfPresent({
-    required String orgId,
-    required String employeeId,
-    required String? pinHash,
-    required String? pinSalt,
-    required String editedAtIso,
-  }) =>
-      (update(employees)
-            ..where(
-              (t) => t.orgId.equals(orgId) & t.id.equals(employeeId),
-            ))
-          .write(
-        EmployeesCompanion(
-          pinHash: Value(pinHash),
-          pinSalt: Value(pinSalt),
-          editedAt: Value(editedAtIso),
-        ),
-      );
-
-  Future<Employee?> findEmployeeRowById(String employeeId) =>
-      (select(employees)
-            ..where((t) => t.id.equals(employeeId) & t.archivedAt.isNull())
-            ..limit(1))
-          .getSingleOrNull();
+  Future<void> upsertVerifier(LocalAuthPinsCompanion verifier) =>
+      into(localAuthPins).insertOnConflictUpdate(verifier);
 
   Future<Employee?> findEmployeeByUsername(String normalizedUsername) =>
       (select(employees)
@@ -77,4 +52,3 @@ class LocalAuthPinDao extends DatabaseAccessor<AppDatabase>
       (select(localSyncState)..where((t) => t.orgId.equals(orgId)))
           .getSingleOrNull();
 }
-

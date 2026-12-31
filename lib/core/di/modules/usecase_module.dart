@@ -6,11 +6,9 @@ import '../../../features/attachments/domain/usecases/record_attachment_usecase.
 import '../../../features/attachments/domain/usecases/update_attachment_upload_status_usecase.dart';
 import '../../../features/auth/domain/repositories/auth_repository.dart';
 import '../../../features/auth/domain/usecases/restore_session_usecase.dart';
-import '../../../features/auth/domain/usecases/set_pin_usecase.dart';
 import '../../../features/auth/domain/usecases/sign_in_with_email_usecase.dart';
 import '../../../features/auth/domain/usecases/sign_in_with_username_usecase.dart';
 import '../../../features/auth/domain/usecases/sign_out_usecase.dart';
-import '../../../features/auth/domain/usecases/unlock_with_pin_usecase.dart';
 import '../../../features/cashbox/domain/repositories/cash_session_repository.dart';
 import '../../../features/cashbox/domain/usecases/approve_cash_difference_usecase.dart';
 import '../../../features/cashbox/domain/usecases/close_cash_session_usecase.dart';
@@ -179,12 +177,6 @@ void registerUseCaseModule(GetIt container) {
   );
   container.registerFactory(
     () => SignInWithUsernameUseCase(container<AuthRepository>()),
-  );
-  container.registerFactory(
-    () => UnlockWithPinUseCase(container<AuthRepository>()),
-  );
-  container.registerFactory(
-    () => SetPinUseCase(container<AuthRepository>()),
   );
   container.registerFactory(
     () => SignOutUseCase(container<AuthRepository>()),

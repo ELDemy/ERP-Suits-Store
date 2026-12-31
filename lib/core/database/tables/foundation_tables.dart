@@ -91,8 +91,6 @@ class Employees extends Table with TenantSyncColumns {
   TextColumn get name => text()();
   TextColumn get username => text().nullable()();
   TextColumn get phone => text().nullable()();
-  TextColumn get pinHash => text().nullable()();
-  TextColumn get pinSalt => text().nullable()();
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
 
   @override

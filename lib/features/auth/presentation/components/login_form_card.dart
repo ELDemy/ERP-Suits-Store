@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,11 +6,10 @@ import '../../../../shared/design_system/components/app_button.dart';
 import '../../../../shared/design_system/components/app_text_field.dart';
 import '../../../../shared/design_system/theme_extensions.dart';
 
-enum LoginIdentifierMode { email, username }
+enum LoginIdentifierMode { username, email }
 
-enum UsernameSecretMode { password, pin }
-
-/// Reusable sign-in form supporting Email + password and Username + password/PIN.
+/// Password-only sign-in card defaulting to Username + password with an
+/// Email + password toggle (works online and offline via local verifier hash).
 class LoginFormCard extends StatefulWidget {
   const LoginFormCard({
     super.key,
@@ -19,19 +17,17 @@ class LoginFormCard extends StatefulWidget {
     required this.logoAsset,
     required this.isLoading,
     this.errorMessage,
+    required this.onUsernameSubmit,
     required this.onEmailSubmit,
-    required this.onUsernamePasswordSubmit,
-    required this.onUsernamePinSubmit,
   });
 
   final String brandName;
   final String logoAsset;
   final bool isLoading;
   final String? errorMessage;
-  final Future<void> Function(String email, String password) onEmailSubmit;
   final Future<void> Function(String username, String password)
-      onUsernamePasswordSubmit;
-  final Future<void> Function(String username, String pin) onUsernamePinSubmit;
+      onUsernameSubmit;
+  final Future<void> Function(String email, String password) onEmailSubmit;
 
   @override
   State<LoginFormCard> createState() => _LoginFormCardState();
@@ -39,32 +35,25 @@ class LoginFormCard extends StatefulWidget {
 
 class _LoginFormCardState extends State<LoginFormCard> {
   final _identifierController = TextEditingController();
-  final _secretController = TextEditingController();
-  LoginIdentifierMode _identifierMode = LoginIdentifierMode.email;
-  UsernameSecretMode _secretMode = UsernameSecretMode.password;
-  bool _obscureSecret = true;
+  final _passwordController = TextEditingController();
+  LoginIdentifierMode _identifierMode = LoginIdentifierMode.username;
+  bool _obscurePassword = true;
 
   @override
   void dispose() {
     _identifierController.dispose();
-    _secretController.dispose();
+    _passwordController.dispose();
     super.dispose();
   }
-
-  bool get _isPinMode =>
-      _identifierMode == LoginIdentifierMode.username &&
-      _secretMode == UsernameSecretMode.pin;
 
   Future<void> _submit() async {
     if (widget.isLoading) return;
     final identifier = _identifierController.text.trim();
-    final secret = _secretController.text;
-    if (_identifierMode == LoginIdentifierMode.email) {
-      await widget.onEmailSubmit(identifier, secret);
-    } else if (_secretMode == UsernameSecretMode.password) {
-      await widget.onUsernamePasswordSubmit(identifier, secret);
+    final password = _passwordController.text;
+    if (_identifierMode == LoginIdentifierMode.username) {
+      await widget.onUsernameSubmit(identifier, password);
     } else {
-      await widget.onUsernamePinSubmit(identifier, secret);
+      await widget.onEmailSubmit(identifier, password);
     }
   }
 
@@ -101,9 +90,7 @@ class _LoginFormCardState extends State<LoginFormCard> {
             Text(
               l10n.signInSubtitle,
               textAlign: TextAlign.center,
-              style: textTheme.bodyMedium?.copyWith(
-                color: semantic.subdued,
-              ),
+              style: textTheme.bodyMedium?.copyWith(color: semantic.subdued),
             ),
             const SizedBox(height: 20),
             Wrap(
@@ -112,49 +99,21 @@ class _LoginFormCardState extends State<LoginFormCard> {
               alignment: WrapAlignment.center,
               children: [
                 ChoiceChip(
-                  label: Text(l10n.authTabEmail),
-                  selected: _identifierMode == LoginIdentifierMode.email,
-                  onSelected: (_) => setState(() {
-                    _identifierMode = LoginIdentifierMode.email;
-                    _secretController.clear();
-                  }),
-                ),
-                ChoiceChip(
                   label: Text(l10n.authTabUsername),
                   selected: _identifierMode == LoginIdentifierMode.username,
                   onSelected: (_) => setState(() {
                     _identifierMode = LoginIdentifierMode.username;
-                    _secretController.clear();
+                  }),
+                ),
+                ChoiceChip(
+                  label: Text(l10n.authTabEmail),
+                  selected: _identifierMode == LoginIdentifierMode.email,
+                  onSelected: (_) => setState(() {
+                    _identifierMode = LoginIdentifierMode.email;
                   }),
                 ),
               ],
             ),
-            if (_identifierMode == LoginIdentifierMode.username) ...[
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                alignment: WrapAlignment.center,
-                children: [
-                  ChoiceChip(
-                    label: Text(l10n.authMethodPassword),
-                    selected: _secretMode == UsernameSecretMode.password,
-                    onSelected: (_) => setState(() {
-                      _secretMode = UsernameSecretMode.password;
-                      _secretController.clear();
-                    }),
-                  ),
-                  ChoiceChip(
-                    label: Text(l10n.authMethodPin),
-                    selected: _secretMode == UsernameSecretMode.pin,
-                    onSelected: (_) => setState(() {
-                      _secretMode = UsernameSecretMode.pin;
-                      _secretController.clear();
-                    }),
-                  ),
-                ],
-              ),
-            ],
             const SizedBox(height: 20),
             AppTextField(
               label: _identifierMode == LoginIdentifierMode.email
@@ -175,31 +134,20 @@ class _LoginFormCardState extends State<LoginFormCard> {
             ),
             const SizedBox(height: 14),
             AppTextField(
-              label: _isPinMode ? l10n.pinLabel : l10n.passwordLabel,
-              controller: _secretController,
+              label: l10n.passwordLabel,
+              controller: _passwordController,
               enabled: !widget.isLoading,
-              obscureText: _obscureSecret,
-              keyboardType:
-                  _isPinMode ? TextInputType.number : TextInputType.text,
+              obscureText: _obscurePassword,
+              keyboardType: TextInputType.text,
               textInputAction: TextInputAction.done,
-              inputFormatters: _isPinMode
-                  ? [
-                      FilteringTextInputFormatter.digitsOnly,
-                      LengthLimitingTextInputFormatter(6),
-                    ]
-                  : null,
-              prefixIcon: Icon(
-                _isPinMode ? LucideIcons.keyRound : LucideIcons.lock,
-                size: 18,
-              ),
+              prefixIcon: const Icon(LucideIcons.lock, size: 18),
               suffixIcon: IconButton(
-                tooltip: _obscureSecret
-                    ? l10n.showPassword
-                    : l10n.hidePassword,
+                tooltip:
+                    _obscurePassword ? l10n.showPassword : l10n.hidePassword,
                 onPressed: () =>
-                    setState(() => _obscureSecret = !_obscureSecret),
+                    setState(() => _obscurePassword = !_obscurePassword),
                 icon: Icon(
-                  _obscureSecret ? LucideIcons.eye : LucideIcons.eyeOff,
+                  _obscurePassword ? LucideIcons.eye : LucideIcons.eyeOff,
                   size: 18,
                 ),
               ),

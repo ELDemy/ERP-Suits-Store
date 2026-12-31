@@ -4,23 +4,21 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
-/// Salted PBKDF2-HMAC-SHA256 hasher for cross-device synced employee PINs.
+/// One-way salted PBKDF2-HMAC-SHA256 hasher for device-only offline password
+/// verification.
 ///
-/// Bound to `(orgId, employeeId, saltHex)` — NOT `deviceId` — so the same
-/// salted hash syncs safely across all authenticated org devices.
+/// Bound to `(orgId, employeeId, saltHex)`. Produces non-reversible verifier
+/// hashes only — plaintext passwords are never persisted or decryptable.
 /// Format: `pbkdf2_sha256$<iterations>$<hex-derived-key>`.
-final class PinHasher {
-  const PinHasher({this.iterations = defaultIterations});
+final class SecretHasher {
+  const SecretHasher({this.iterations = defaultIterations});
 
   static const int defaultIterations = 100000;
   static const int saltByteLength = 16;
   static const int derivedKeyLength = 32;
   static const String _algorithmPrefix = 'pbkdf2_sha256';
-  static final RegExp _pinPattern = RegExp(r'^\d{4,6}$');
 
   final int iterations;
-
-  static bool isValidPin(String pin) => _pinPattern.hasMatch(pin.trim());
 
   /// Generates a cryptographically secure random hex salt.
   String generateSaltHex([Random? random]) {
@@ -31,15 +29,15 @@ final class PinHasher {
     return _bytesToHex(bytes);
   }
 
-  /// Hashes [pin] bound to [orgId], [employeeId], and [saltHex].
-  String hashPin({
-    required String pin,
+  /// Hashes [secret] bound to [orgId], [employeeId], and [saltHex].
+  String hashSecret({
+    required String secret,
     required String orgId,
     required String employeeId,
     required String saltHex,
   }) {
     final saltBytes = _hexToBytes(saltHex);
-    final secretBytes = utf8.encode('$orgId|$employeeId|${pin.trim()}');
+    final secretBytes = utf8.encode('$orgId|$employeeId|$secret');
     final derived = _pbkdf2HmacSha256(
       secretBytes,
       saltBytes,
@@ -49,9 +47,9 @@ final class PinHasher {
     return '$_algorithmPrefix\$$iterations\$${_bytesToHex(derived)}';
   }
 
-  /// Constant-time verification against a stored hash produced by [hashPin].
-  bool verifyPin({
-    required String pin,
+  /// Constant-time verification against a stored hash produced by [hashSecret].
+  bool verifySecret({
+    required String secret,
     required String orgId,
     required String employeeId,
     required String saltHex,
@@ -63,7 +61,7 @@ final class PinHasher {
     if (parsedIterations == null || parsedIterations <= 0) return false;
     final expectedBytes = _hexToBytes(parts[2]);
     final saltBytes = _hexToBytes(saltHex);
-    final secretBytes = utf8.encode('$orgId|$employeeId|${pin.trim()}');
+    final secretBytes = utf8.encode('$orgId|$employeeId|$secret');
     final actualBytes = _pbkdf2HmacSha256(
       secretBytes,
       saltBytes,
@@ -136,3 +134,4 @@ final class PinHasher {
     return result;
   }
 }
+

@@ -74,7 +74,7 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.inMemory() => AppDatabase(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -83,9 +83,15 @@ class AppDatabase extends _$AppDatabase {
           if (from < 2) {
             await m.addColumn(employees, employees.username);
           }
-          if (from < 3) {
-            await m.addColumn(employees, employees.pinHash);
-            await m.addColumn(employees, employees.pinSalt);
+          if (from < 4) {
+            // Drop legacy PIN columns from local employees (v3 -> v4) using
+            // TableMigration so older Android SQLite versions are supported.
+            // Ignore v3's intermediate pin_hash/pin_salt additions when
+            // upgrading straight from v1/v2.
+            await m.alterTable(TableMigration(employees));
+            // Clear legacy 4-6 digit PIN hashes so they can never be mistaken
+            // for offline password verifiers.
+            await delete(localAuthPins).go();
           }
         },
         beforeOpen: (details) async {

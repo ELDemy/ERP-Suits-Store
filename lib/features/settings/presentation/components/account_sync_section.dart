@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/domain/erp_enums.dart';
+import '../../../../l10n/formatters.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/design_system/components/app_button.dart';
 import '../../../../shared/design_system/components/app_status_badge.dart';
@@ -14,7 +15,6 @@ import '../../../../shared/design_system/components/app_text_field.dart';
 import '../../../../shared/design_system/theme_extensions.dart';
 import '../../../../shared/errors/error_mapper.dart';
 import '../../../auth/domain/entities/auth_entities.dart';
-import '../../../auth/presentation/components/set_pin_dialog.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../../auth/presentation/cubit/auth_state.dart';
 import '../../../sync/presentation/cubit/sync_status_cubit.dart';
@@ -85,12 +85,6 @@ class _AccountSyncSectionState extends State<AccountSyncSection> {
           listener: (context, authState) {
             if (authState is AuthAuthenticatedState) {
               _ensureSyncLoaded(authState.session.employee.orgId);
-              if (authState.pinUpdated) {
-                context.read<AuthCubit>().acknowledgePostSignInPrompt();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.pinSaved)),
-                );
-              }
             } else if (authState is AuthUnauthenticatedState) {
               _loadedOrgId = null;
               context.read<SyncStatusCubit>().reset();
@@ -130,7 +124,6 @@ class _AccountSyncSectionState extends State<AccountSyncSection> {
                     orgId: session.employee.orgId,
                     branchId: session.employee.branchId,
                   ),
-              onSetPin: () => SetPinDialog.show(context),
               onSignInAgain: () => context.push(AppRoutes.login),
               onSignOut: () => context.read<AuthCubit>().signOut(),
             );
@@ -180,7 +173,6 @@ class _SignedInPanel extends StatelessWidget {
     required this.deviceNameController,
     required this.onRegisterDevice,
     required this.onSyncNow,
-    required this.onSetPin,
     required this.onSignInAgain,
     required this.onSignOut,
   });
@@ -189,7 +181,6 @@ class _SignedInPanel extends StatelessWidget {
   final TextEditingController deviceNameController;
   final VoidCallback onRegisterDevice;
   final VoidCallback onSyncNow;
-  final VoidCallback onSetPin;
   final VoidCallback onSignInAgain;
   final VoidCallback onSignOut;
 
@@ -334,7 +325,12 @@ class _SignedInPanel extends StatelessWidget {
                     Text(
                       snapshot.lastSyncedAtIso == null
                           ? l10n.neverSynced
-                          : l10n.lastSyncedAt(snapshot.lastSyncedAtIso!),
+                          : l10n.lastSyncedAt(
+                              formatIsoDateTime(
+                                snapshot.lastSyncedAtIso!,
+                                Localizations.localeOf(context).languageCode,
+                              ),
+                            ),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: semantic.subdued,
                           ),
@@ -372,12 +368,6 @@ class _SignedInPanel extends StatelessWidget {
                           isLoading: isSyncing,
                           onPressed:
                               snapshot.isDeviceRegistered ? onSyncNow : null,
-                        ),
-                        AppButton(
-                          label: l10n.setOrChangePin,
-                          icon: LucideIcons.keyRound,
-                          variant: AppButtonVariant.secondary,
-                          onPressed: onSetPin,
                         ),
                         AppButton(
                           label: l10n.signOut,

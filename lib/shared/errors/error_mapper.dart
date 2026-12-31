@@ -33,9 +33,9 @@ extension AppErrorMessageX on AppError {
         DeviceRevokedError() => l10n.errorDeviceRevoked,
         InvalidCredentialsError() => l10n.errorInvalidCredentials,
         EmployeeNotLinkedError() => l10n.errorEmployeeNotLinked,
-        PinNotConfiguredError() => l10n.errorPinNotConfigured,
-        PinLockedError(:final retryAfterSeconds) =>
-          l10n.errorPinLocked(retryAfterSeconds),
+        OfflineLoginNotAvailableError() => l10n.errorOfflineLoginNotAvailable,
+        AuthLockedError(:final retryAfterSeconds) =>
+          l10n.errorAuthLocked(retryAfterSeconds),
         SyncNotConfiguredError() => l10n.errorSyncNotConfigured,
 
         // Validation errors

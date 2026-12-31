@@ -33,3 +33,16 @@ String formatDate(DateTime date, String language) =>
 String formatTime(int hour, int minute, String language) => westernDigits(
   DateFormat.jm(language).format(DateTime(2026, 12, 23, hour, minute)),
 );
+
+String formatDateTime(DateTime dateTime, String language) {
+  final local = dateTime.toLocal();
+  final datePart = DateFormat.yMMMd(language).format(local);
+  final timePart = DateFormat.jm(language).format(local);
+  return westernDigits('$datePart · $timePart');
+}
+
+String formatIsoDateTime(String iso, String language) {
+  final parsed = DateTime.tryParse(iso);
+  if (parsed == null) return iso;
+  return formatDateTime(parsed, language);
+}

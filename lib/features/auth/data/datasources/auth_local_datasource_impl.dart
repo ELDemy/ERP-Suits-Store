@@ -20,8 +20,8 @@ final class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   static const _activeEmployeeIdKey = 'auth.active_employee_id';
   static const _cachedEmployeesKey = 'auth.cached_employees_v1';
   static const _cachedEmailsKey = 'auth.cached_emails_v1';
-  static const _pinAttemptsPrefix = 'auth.pin_attempts.';
-  static const _pinCooldownPrefix = 'auth.pin_cooldown.';
+  static const _attemptsPrefix = 'auth.failed_attempts.';
+  static const _cooldownPrefix = 'auth.lockout_cooldown.';
 
   final LocalAuthPinDao _dao;
   final SharedPreferences? _prefs;
@@ -120,6 +120,21 @@ final class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   }
 
   @override
+  Future<ActiveEmployeeEntity?> findEmployeeByEmail(String email) async {
+    final normalized = email.trim().toLowerCase();
+    if (normalized.isEmpty) return null;
+
+    final emails = _readJsonMap(_cachedEmailsKey);
+    for (final entry in emails.entries) {
+      final value = entry.value;
+      if (value is String && value.trim().toLowerCase() == normalized) {
+        return getCachedEmployeeById(entry.key);
+      }
+    }
+    return null;
+  }
+
+  @override
   Future<ActiveEmployeeEntity?> findEmployeeByAuthUserId(
     String authUserId,
   ) async {
@@ -168,96 +183,70 @@ final class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   }
 
   @override
-  Future<StoredPinRecord?> getPin({
+  Future<StoredVerifierRecord?> getVerifier({
     required String employeeId,
     required String deviceId,
   }) async {
-    // Prefer synced server-pulled PIN hash on `employees` so cross-device
-    // updates/resets win immediately over an older local entry.
-    final empRow = await _dao.findEmployeeRowById(employeeId);
-    if (empRow != null &&
-        empRow.pinHash != null &&
-        empRow.pinHash!.isNotEmpty &&
-        empRow.pinSalt != null &&
-        empRow.pinSalt!.isNotEmpty) {
-      return StoredPinRecord(
-        employeeId: empRow.id,
-        deviceId: deviceId,
-        pinHash: empRow.pinHash!,
-        saltHex: empRow.pinSalt!,
-        updatedAtIso: empRow.editedAt,
-      );
-    }
-
-    final row = await _dao.findPin(employeeId: employeeId, deviceId: deviceId);
+    final row = await _dao.findVerifier(
+      employeeId: employeeId,
+      deviceId: deviceId,
+    );
     if (row == null) return null;
-    return StoredPinRecord(
+    return StoredVerifierRecord(
       employeeId: row.employeeId,
       deviceId: row.deviceId,
-      pinHash: row.pinHash,
+      secretHash: row.pinHash,
       saltHex: row.salt,
       updatedAtIso: row.updatedAt,
     );
   }
 
   @override
-  Future<void> savePin(
-    StoredPinRecord record, {
-    required String orgId,
-  }) async {
-    await _dao.upsertPin(
-      LocalAuthPinsCompanion(
-        employeeId: Value(record.employeeId),
-        deviceId: Value(record.deviceId),
-        pinHash: Value(record.pinHash),
-        salt: Value(record.saltHex),
-        updatedAt: Value(record.updatedAtIso),
-      ),
-    );
-    await _dao.updateEmployeePinIfPresent(
-      orgId: orgId,
-      employeeId: record.employeeId,
-      pinHash: record.pinHash,
-      pinSalt: record.saltHex,
-      editedAtIso: record.updatedAtIso,
-    );
-  }
+  Future<void> saveVerifier(StoredVerifierRecord record) => _dao.upsertVerifier(
+        LocalAuthPinsCompanion(
+          employeeId: Value(record.employeeId),
+          deviceId: Value(record.deviceId),
+          pinHash: Value(record.secretHash),
+          salt: Value(record.saltHex),
+          updatedAt: Value(record.updatedAtIso),
+        ),
+      );
 
   @override
-  Future<int> getFailedPinAttempts(String username) async {
-    final key = '$_pinAttemptsPrefix${username.trim().toLowerCase()}';
+  Future<int> getFailedAttempts(String identifier) async {
+    final key = '$_attemptsPrefix${identifier.trim().toLowerCase()}';
     final raw = _readString(key);
     return raw == null ? 0 : (int.tryParse(raw) ?? 0);
   }
 
   @override
-  Future<DateTime?> getPinCooldownUntil(String username) async {
-    final key = '$_pinCooldownPrefix${username.trim().toLowerCase()}';
+  Future<DateTime?> getCooldownUntil(String identifier) async {
+    final key = '$_cooldownPrefix${identifier.trim().toLowerCase()}';
     final raw = _readString(key);
     return raw == null ? null : DateTime.tryParse(raw);
   }
 
   @override
-  Future<void> recordFailedPinAttempt({
-    required String username,
+  Future<void> recordFailedAttempt({
+    required String identifier,
     required int count,
     DateTime? cooldownUntil,
   }) async {
-    final normalized = username.trim().toLowerCase();
-    await _writeString('$_pinAttemptsPrefix$normalized', '$count');
+    final normalized = identifier.trim().toLowerCase();
+    await _writeString('$_attemptsPrefix$normalized', '$count');
     if (cooldownUntil != null) {
       await _writeString(
-        '$_pinCooldownPrefix$normalized',
+        '$_cooldownPrefix$normalized',
         cooldownUntil.toUtc().toIso8601String(),
       );
     }
   }
 
   @override
-  Future<void> clearPinLockout(String username) async {
-    final normalized = username.trim().toLowerCase();
-    await _removeKey('$_pinAttemptsPrefix$normalized');
-    await _removeKey('$_pinCooldownPrefix$normalized');
+  Future<void> clearLockout(String identifier) async {
+    final normalized = identifier.trim().toLowerCase();
+    await _removeKey('$_attemptsPrefix$normalized');
+    await _removeKey('$_cooldownPrefix$normalized');
   }
 
   Map<String, Object?> _readJsonMap(String key) {

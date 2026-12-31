@@ -24,17 +24,9 @@ final class AuthUnauthenticatedState extends AuthState {
 final class AuthAuthenticatedState extends AuthState {
   const AuthAuthenticatedState({
     required this.session,
-    this.justSignedInViaCloud = false,
-    this.pinUpdated = false,
     this.error,
   });
 
   final AuthSessionEntity session;
-
-  /// Triggers an optional "Set offline PIN" prompt right after cloud login when
-  /// the employee does not yet have a PIN on this device.
-  final bool justSignedInViaCloud;
-  final bool pinUpdated;
   final AppError? error;
 }
-

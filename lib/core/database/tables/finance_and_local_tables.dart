@@ -129,6 +129,8 @@ class LocalAttachmentFiles extends Table {
       ];
 }
 
+/// Device-only one-way PBKDF2-HMAC-SHA256 offline password verifier hashes
+/// (never plaintext, never decryptable, never synced).
 class LocalAuthPins extends Table {
   TextColumn get employeeId => text()();
   TextColumn get deviceId => text()();

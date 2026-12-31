@@ -1,17 +1,17 @@
 import '../../domain/entities/auth_entities.dart';
 
-final class StoredPinRecord {
-  const StoredPinRecord({
+final class StoredVerifierRecord {
+  const StoredVerifierRecord({
     required this.employeeId,
     required this.deviceId,
-    required this.pinHash,
+    required this.secretHash,
     required this.saltHex,
     required this.updatedAtIso,
   });
 
   final String employeeId;
   final String deviceId;
-  final String pinHash;
+  final String secretHash;
   final String saltHex;
   final String updatedAtIso;
 }
@@ -25,6 +25,8 @@ abstract interface class AuthLocalDataSource {
 
   Future<ActiveEmployeeEntity?> findEmployeeByUsername(String username);
 
+  Future<ActiveEmployeeEntity?> findEmployeeByEmail(String email);
+
   Future<ActiveEmployeeEntity?> findEmployeeByAuthUserId(String authUserId);
 
   Future<String?> getActiveEmployeeId();
@@ -33,26 +35,22 @@ abstract interface class AuthLocalDataSource {
 
   Future<String?> getCachedEmailForEmployee(String employeeId);
 
-  Future<StoredPinRecord?> getPin({
+  Future<StoredVerifierRecord?> getVerifier({
     required String employeeId,
     required String deviceId,
   });
 
-  Future<void> savePin(
-    StoredPinRecord record, {
-    required String orgId,
-  });
+  Future<void> saveVerifier(StoredVerifierRecord record);
 
-  Future<int> getFailedPinAttempts(String username);
+  Future<int> getFailedAttempts(String identifier);
 
-  Future<DateTime?> getPinCooldownUntil(String username);
+  Future<DateTime?> getCooldownUntil(String identifier);
 
-  Future<void> recordFailedPinAttempt({
-    required String username,
+  Future<void> recordFailedAttempt({
+    required String identifier,
     required int count,
     DateTime? cooldownUntil,
   });
 
-  Future<void> clearPinLockout(String username);
+  Future<void> clearLockout(String identifier);
 }
-

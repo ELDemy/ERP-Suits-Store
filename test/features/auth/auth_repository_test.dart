@@ -1,19 +1,28 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:suits_store/core/errors/app_error.dart';
-import 'package:suits_store/core/errors/result.dart';
 import 'package:suits_store/features/auth/data/datasources/auth_local_datasource.dart';
 import 'package:suits_store/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:suits_store/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:suits_store/features/auth/domain/entities/auth_entities.dart';
 import 'package:suits_store/features/auth/domain/params/auth_params.dart';
-import 'package:suits_store/features/auth/domain/services/pin_hasher.dart';
+import 'package:suits_store/features/auth/domain/services/secret_hasher.dart';
 
-class _MemoryAuthLocal implements AuthLocalDataSource {
+const _employee = ActiveEmployeeEntity(
+  id: 'emp-1',
+  orgId: 'org-1',
+  branchId: 'br-1',
+  roleId: 'role-owner',
+  name: 'Demo Owner',
+  username: 'owner',
+  authUserId: 'auth-1',
+);
+
+final class _FakeLocalAuthDataSource implements AuthLocalDataSource {
   String deviceId = 'dev-1';
   String? activeEmployeeId;
   final Map<String, ActiveEmployeeEntity> employees = {};
   final Map<String, String> emails = {};
-  final Map<String, StoredPinRecord> pins = {};
+  final Map<String, StoredVerifierRecord> verifiers = {};
   final Map<String, int> attempts = {};
   final Map<String, DateTime> cooldowns = {};
 
@@ -26,7 +35,9 @@ class _MemoryAuthLocal implements AuthLocalDataSource {
     String? email,
   }) async {
     employees[employee.id] = employee;
-    if (email != null) emails[employee.id] = email;
+    if (email != null) {
+      emails[employee.id] = email;
+    }
   }
 
   @override
@@ -38,6 +49,17 @@ class _MemoryAuthLocal implements AuthLocalDataSource {
     final norm = username.trim().toLowerCase();
     for (final emp in employees.values) {
       if (emp.username?.toLowerCase() == norm) return emp;
+    }
+    return null;
+  }
+
+  @override
+  Future<ActiveEmployeeEntity?> findEmployeeByEmail(String email) async {
+    final norm = email.trim().toLowerCase();
+    for (final entry in emails.entries) {
+      if (entry.value.trim().toLowerCase() == norm) {
+        return employees[entry.key];
+      }
     }
     return null;
   }
@@ -65,89 +87,58 @@ class _MemoryAuthLocal implements AuthLocalDataSource {
       emails[employeeId];
 
   @override
-  Future<StoredPinRecord?> getPin({
+  Future<StoredVerifierRecord?> getVerifier({
     required String employeeId,
     required String deviceId,
   }) async =>
-      pins['$employeeId|$deviceId'];
+      verifiers['$employeeId|$deviceId'];
 
   @override
-  Future<void> savePin(
-    StoredPinRecord record, {
-    required String orgId,
-  }) async {
-    pins['${record.employeeId}|${record.deviceId}'] = record;
+  Future<void> saveVerifier(StoredVerifierRecord record) async {
+    verifiers['${record.employeeId}|${record.deviceId}'] = record;
   }
 
   @override
-  Future<int> getFailedPinAttempts(String username) async =>
-      attempts[username.toLowerCase()] ?? 0;
+  Future<int> getFailedAttempts(String identifier) async =>
+      attempts[identifier.toLowerCase()] ?? 0;
 
   @override
-  Future<DateTime?> getPinCooldownUntil(String username) async =>
-      cooldowns[username.toLowerCase()];
+  Future<DateTime?> getCooldownUntil(String identifier) async =>
+      cooldowns[identifier.toLowerCase()];
 
   @override
-  Future<void> recordFailedPinAttempt({
-    required String username,
+  Future<void> recordFailedAttempt({
+    required String identifier,
     required int count,
     DateTime? cooldownUntil,
   }) async {
-    final key = username.toLowerCase();
+    final key = identifier.toLowerCase();
     attempts[key] = count;
-    if (cooldownUntil != null) cooldowns[key] = cooldownUntil;
+    if (cooldownUntil != null) {
+      cooldowns[key] = cooldownUntil;
+    }
   }
 
   @override
-  Future<void> clearPinLockout(String username) async {
-    final key = username.toLowerCase();
+  Future<void> clearLockout(String identifier) async {
+    final key = identifier.toLowerCase();
     attempts.remove(key);
     cooldowns.remove(key);
   }
 }
 
-class _FakeAuthRemote implements AuthRemoteDataSource {
-  SessionRefreshOutcome refreshOutcome = SessionRefreshOutcome.refreshed;
-  int refreshCalls = 0;
-
-  static const _employee = ActiveEmployeeEntity(
-    id: 'emp-1',
-    orgId: 'org-1',
-    branchId: 'br-1',
-    roleId: 'role-owner',
-    name: 'Ahmed Owner',
-    username: 'ahmed',
-    authUserId: 'auth-1',
-  );
+final class _FakeRemoteAuthDataSource implements AuthRemoteDataSource {
+  Object? nextError;
+  bool signedIn = false;
 
   @override
-  bool hasSession = true;
+  bool get hasSession => signedIn;
 
   @override
-  String? get currentUserId => hasSession ? 'auth-1' : null;
+  String? get currentUserId => signedIn ? _employee.authUserId : null;
 
   @override
-  String? get currentUserEmail => hasSession ? 'ahmed@example.com' : null;
-
-  @override
-  Future<RemoteAuthResult> signInWithEmail({
-    required String email,
-    required String password,
-  }) async =>
-      const RemoteAuthResult(
-        employee: _employee,
-        email: 'ahmed@example.com',
-      );
-
-  @override
-  Future<RemoteAuthResult> signInWithUsername({
-    required String username,
-    required String password,
-  }) async =>
-      const RemoteAuthResult(
-        employee: _employee,
-        email: 'ahmed@example.com',
-      );
+  String? get currentUserEmail => signedIn ? 'owner@example.test' : null;
 
   @override
   Future<ActiveEmployeeEntity?> fetchEmployeeByAuthUserId(
@@ -156,127 +147,166 @@ class _FakeAuthRemote implements AuthRemoteDataSource {
       _employee;
 
   @override
-  Future<SessionRefreshOutcome> refreshSession() async {
-    refreshCalls++;
-    return refreshOutcome;
+  Future<SessionRefreshOutcome> refreshSession() async =>
+      signedIn ? SessionRefreshOutcome.refreshed : SessionRefreshOutcome.noSession;
+
+  @override
+  Future<RemoteAuthResult> signInWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    if (nextError != null) throw nextError!;
+    signedIn = true;
+    return RemoteAuthResult(employee: _employee, email: email);
+  }
+
+  @override
+  Future<RemoteAuthResult> signInWithUsername({
+    required String username,
+    required String password,
+  }) async {
+    if (nextError != null) throw nextError!;
+    signedIn = true;
+    return const RemoteAuthResult(
+      employee: _employee,
+      email: 'owner@example.test',
+    );
   }
 
   @override
   Future<void> signOut() async {
-    hasSession = false;
+    signedIn = false;
   }
 }
 
 void main() {
-  late _MemoryAuthLocal local;
-  late _FakeAuthRemote remote;
-  late DateTime now;
-  late AuthRepositoryImpl repo;
+  const hasher = SecretHasher(iterations: 100);
+  var now = DateTime.utc(2026, 12, 31, 12, 0);
 
-  setUp(() {
-    local = _MemoryAuthLocal();
-    remote = _FakeAuthRemote();
-    now = DateTime.utc(2026, 12, 30, 10, 0);
-    repo = AuthRepositoryImpl(
-      local: local,
-      remote: remote,
-      pinHasher: const PinHasher(iterations: 100),
-      clock: () => now,
-    );
-  });
+  AuthRepositoryImpl createRepo({
+    required _FakeLocalAuthDataSource local,
+    required _FakeRemoteAuthDataSource remote,
+  }) =>
+      AuthRepositoryImpl(
+        local: local,
+        remote: remote,
+        secretHasher: hasher,
+        clock: () => now,
+      );
 
-  test('PIN unlock refreshes Supabase token when online', () async {
-    await repo.signInWithUsername(
-      const UsernameSignInParams(username: 'ahmed', password: 'secret'),
-    );
-    await repo.setPin(
-      const SetPinParams(
-        orgId: 'org-1',
-        employeeId: 'emp-1',
-        branchId: 'br-1',
-        deviceId: 'dev-1',
-        pin: '1234',
-      ),
-    );
-    remote.refreshOutcome = SessionRefreshOutcome.refreshed;
-
-    final result = await repo.unlockWithPin(
-      const PinUnlockParams(username: 'AHMED', pin: '1234'),
-    );
-    expect(result, isA<Success<AuthSessionEntity>>());
-    final session = (result as Success<AuthSessionEntity>).data;
-    expect(remote.refreshCalls, 1);
-    expect(session.needsCloudReauth, isFalse);
-    expect(session.unlockedOffline, isFalse);
-  });
-
-  test('PIN unlock stays open offline and flags reauth when token expired',
+  test('online login saves one-way verifier enabling offline login later',
       () async {
-    await repo.signInWithEmail(
-      const EmailSignInParams(email: 'ahmed@example.com', password: 'secret'),
-    );
-    await repo.setPin(
-      const SetPinParams(
-        orgId: 'org-1',
-        employeeId: 'emp-1',
-        branchId: 'br-1',
-        deviceId: 'dev-1',
-        pin: '1234',
+    final local = _FakeLocalAuthDataSource();
+    final remote = _FakeRemoteAuthDataSource();
+    final repo = createRepo(local: local, remote: remote);
+
+    final online = await repo.signInWithUsername(
+      const UsernameSignInParams(
+        username: 'owner',
+        password: 'MyStrongPassword!1',
       ),
     );
+    expect(online.isSuccess, isTrue);
+    expect(online.dataOrNull!.unlockedOffline, isFalse);
+    expect(online.dataOrNull!.needsCloudReauth, isFalse);
 
-    remote.refreshOutcome = SessionRefreshOutcome.offline;
-    final offlineResult = await repo.unlockWithPin(
-      const PinUnlockParams(username: 'ahmed', pin: '1234'),
-    );
-    final offlineSession = (offlineResult as Success<AuthSessionEntity>).data;
-    expect(offlineSession.unlockedOffline, isTrue);
-    expect(offlineSession.needsCloudReauth, isFalse);
+    final stored = local.verifiers['emp-1|dev-1'];
+    expect(stored, isNotNull);
+    expect(stored!.secretHash, isNot(contains('MyStrongPassword!1')));
 
-    remote.refreshOutcome = SessionRefreshOutcome.reauthRequired;
-    final expiredResult = await repo.unlockWithPin(
-      const PinUnlockParams(username: 'ahmed', pin: '1234'),
+    await repo.signOut();
+
+    // Simulate offline network error: correct password unlocks offline.
+    remote.nextError = const NoInternetError();
+    final offlineOk = await repo.signInWithUsername(
+      const UsernameSignInParams(
+        username: 'owner',
+        password: 'MyStrongPassword!1',
+      ),
     );
-    final expiredSession = (expiredResult as Success<AuthSessionEntity>).data;
-    expect(expiredSession.unlockedOffline, isTrue);
-    expect(expiredSession.needsCloudReauth, isTrue);
+    expect(offlineOk.isSuccess, isTrue);
+    expect(offlineOk.dataOrNull!.unlockedOffline, isTrue);
+    expect(offlineOk.dataOrNull!.needsCloudReauth, isTrue);
+
+    // Offline email sign-in also resolves via cached email.
+    final offlineEmail = await repo.signInWithEmail(
+      const EmailSignInParams(
+        email: 'owner@example.test',
+        password: 'MyStrongPassword!1',
+      ),
+    );
+    expect(offlineEmail.isSuccess, isTrue);
+    expect(offlineEmail.dataOrNull!.unlockedOffline, isTrue);
   });
 
-  test('locks PIN for 30s after 5 failed attempts', () async {
-    await repo.signInWithEmail(
-      const EmailSignInParams(email: 'ahmed@example.com', password: 'secret'),
-    );
-    await repo.setPin(
-      const SetPinParams(
-        orgId: 'org-1',
-        employeeId: 'emp-1',
-        branchId: 'br-1',
-        deviceId: 'dev-1',
-        pin: '1234',
+  test('online wrong password never falls back to offline verifier', () async {
+    final local = _FakeLocalAuthDataSource();
+    final remote = _FakeRemoteAuthDataSource();
+    final repo = createRepo(local: local, remote: remote);
+
+    await repo.signInWithUsername(
+      const UsernameSignInParams(
+        username: 'owner',
+        password: 'MyStrongPassword!1',
       ),
     );
+    await repo.signOut();
+
+    remote.nextError = const InvalidCredentialsError();
+    final wrong = await repo.signInWithUsername(
+      const UsernameSignInParams(
+        username: 'owner',
+        password: 'MyStrongPassword!1',
+      ),
+    );
+    expect(wrong.isFailure, isTrue);
+    expect(wrong.errorOrNull, isA<InvalidCredentialsError>());
+  });
+
+  test('locks offline password attempts for 30s after 5 failures', () async {
+    final local = _FakeLocalAuthDataSource();
+    final remote = _FakeRemoteAuthDataSource();
+    final repo = createRepo(local: local, remote: remote);
+
+    await repo.signInWithUsername(
+      const UsernameSignInParams(
+        username: 'owner',
+        password: 'MyStrongPassword!1',
+      ),
+    );
+    await repo.signOut();
+    remote.nextError = const NoInternetError();
 
     for (var i = 0; i < 4; i++) {
-      final res = await repo.unlockWithPin(
-        const PinUnlockParams(username: 'ahmed', pin: '9999'),
+      final res = await repo.signInWithUsername(
+        const UsernameSignInParams(username: 'owner', password: 'wrong'),
       );
-      expect((res as Failure).error, isA<InvalidCredentialsError>());
+      expect(res.errorOrNull, isA<InvalidCredentialsError>());
     }
-    final fifth = await repo.unlockWithPin(
-      const PinUnlockParams(username: 'ahmed', pin: '9999'),
+    final fifth = await repo.signInWithUsername(
+      const UsernameSignInParams(username: 'owner', password: 'wrong'),
     );
-    expect((fifth as Failure).error, isA<PinLockedError>());
+    expect(fifth.errorOrNull, isA<AuthLockedError>());
 
-    final duringCooldown = await repo.unlockWithPin(
-      const PinUnlockParams(username: 'ahmed', pin: '1234'),
+    final blocked = await repo.signInWithUsername(
+      const UsernameSignInParams(
+        username: 'owner',
+        password: 'MyStrongPassword!1',
+      ),
     );
-    expect((duringCooldown as Failure).error, isA<PinLockedError>());
+    expect(blocked.errorOrNull, isA<AuthLockedError>());
+  });
 
-    now = now.add(const Duration(seconds: 31));
-    final afterCooldown = await repo.unlockWithPin(
-      const PinUnlockParams(username: 'ahmed', pin: '1234'),
+  test('offline login fails clearly before first online login', () async {
+    final local = _FakeLocalAuthDataSource();
+    final remote = _FakeRemoteAuthDataSource()
+      ..nextError = const NoInternetError();
+    final repo = createRepo(local: local, remote: remote);
+
+    final res = await repo.signInWithUsername(
+      const UsernameSignInParams(username: 'owner', password: 'any'),
     );
-    expect(afterCooldown, isA<Success<AuthSessionEntity>>());
+    expect(res.isFailure, isTrue);
+    expect(res.errorOrNull, isA<OfflineLoginNotAvailableError>());
   });
 }
-

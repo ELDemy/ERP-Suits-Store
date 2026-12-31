@@ -54,7 +54,6 @@ abstract final class SyncRpcNames {
   static const completeLaundryJob = 'complete_laundry_job';
 
   static const upsertAttachmentMetadata = 'upsert_attachment_metadata';
-  static const setEmployeePin = 'set_employee_pin';
 
   // Sync control RPCs (not enqueued in local_outbox_ops)
   static const registerDevice = 'register_device';
@@ -242,9 +241,5 @@ abstract final class SyncPayloadKeys {
   static const purpose = 'purpose';
   static const mimeType = 'mime_type';
   static const byteSize = 'byte_size';
-
-  // Employee PIN sync
-  static const pinHash = 'pin_hash';
-  static const pinSalt = 'pin_salt';
 }
 

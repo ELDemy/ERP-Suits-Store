@@ -89,7 +89,6 @@ void registerRepositoryModule(GetIt container) {
       remote: container.isRegistered<AuthRemoteDataSource>()
           ? container<AuthRemoteDataSource>()
           : null,
-      outboxWriter: container<OutboxWriter>(),
     ),
   );
 }
