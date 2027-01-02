@@ -1409,6 +1409,264 @@ abstract class AppLocalizations {
   /// **'Could not check other branches right now. Check your internet connection.'**
   String get catalogErrorOtherBranchesOffline;
 
+  /// No description provided for @mediaCropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop and confirm photo'**
+  String get mediaCropTitle;
+
+  /// No description provided for @mediaCropConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop & confirm'**
+  String get mediaCropConfirm;
+
+  /// No description provided for @mediaCropFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not crop the image. Please try again.'**
+  String get mediaCropFailed;
+
+  /// No description provided for @mediaPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read or save the image. Please try again.'**
+  String get mediaPickFailed;
+
+  /// No description provided for @mediaChooseSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photo source'**
+  String get mediaChooseSourceTitle;
+
+  /// No description provided for @mediaCameraOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get mediaCameraOption;
+
+  /// No description provided for @mediaGalleryOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from device'**
+  String get mediaGalleryOption;
+
+  /// No description provided for @invAddCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get invAddCategory;
+
+  /// No description provided for @invAddProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add product'**
+  String get invAddProduct;
+
+  /// No description provided for @invAddVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Add variant'**
+  String get invAddVariant;
+
+  /// No description provided for @invEditProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit product'**
+  String get invEditProduct;
+
+  /// No description provided for @invArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get invArchive;
+
+  /// No description provided for @invArchiveConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive item?'**
+  String get invArchiveConfirmTitle;
+
+  /// No description provided for @invArchiveConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This hides the item from the catalog while preserving past history.'**
+  String get invArchiveConfirmMessage;
+
+  /// No description provided for @invNameAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic name'**
+  String get invNameAr;
+
+  /// No description provided for @invNameEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English name'**
+  String get invNameEn;
+
+  /// No description provided for @invCodePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Code prefix (e.g. SUIT)'**
+  String get invCodePrefix;
+
+  /// No description provided for @invProductName.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name'**
+  String get invProductName;
+
+  /// No description provided for @invBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand (optional)'**
+  String get invBrand;
+
+  /// No description provided for @invPurchasePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase price (EGP)'**
+  String get invPurchasePrice;
+
+  /// No description provided for @invSalePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale price (EGP)'**
+  String get invSalePrice;
+
+  /// No description provided for @invWholesalePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Wholesale price (optional)'**
+  String get invWholesalePrice;
+
+  /// No description provided for @invIsRentable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available for rent'**
+  String get invIsRentable;
+
+  /// No description provided for @invRentalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental price (EGP)'**
+  String get invRentalPrice;
+
+  /// No description provided for @invDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Default deposit (EGP)'**
+  String get invDeposit;
+
+  /// No description provided for @invSku.
+  ///
+  /// In en, this message translates to:
+  /// **'SKU code (optional)'**
+  String get invSku;
+
+  /// No description provided for @invLowStockThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-stock threshold'**
+  String get invLowStockThreshold;
+
+  /// No description provided for @invSearchOrAddColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or add color'**
+  String get invSearchOrAddColor;
+
+  /// No description provided for @invAddNewColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add color \"{name}\"'**
+  String invAddNewColor(String name);
+
+  /// No description provided for @invColorCodeOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode color code (optional, e.g. BK)'**
+  String get invColorCodeOptional;
+
+  /// No description provided for @invPhotoButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get invPhotoButton;
+
+  /// No description provided for @invPhotoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo saved and queued for cloud upload.'**
+  String get invPhotoSaved;
+
+  /// No description provided for @invUnitsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get invUnitsButton;
+
+  /// No description provided for @invAddAutoUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-generate barcodes'**
+  String get invAddAutoUnits;
+
+  /// No description provided for @invAutoCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit count'**
+  String get invAutoCountLabel;
+
+  /// No description provided for @invManualBarcodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual / scanner barcode (optional)'**
+  String get invManualBarcodeLabel;
+
+  /// No description provided for @invAddUnitsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add units'**
+  String get invAddUnitsAction;
+
+  /// No description provided for @invUnitsAddedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} units.'**
+  String invUnitsAddedMessage(int count);
+
+  /// No description provided for @invChangeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Change status'**
+  String get invChangeStatus;
+
+  /// No description provided for @invHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement history'**
+  String get invHistoryTitle;
+
+  /// No description provided for @invNoMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'No movements recorded for this unit.'**
+  String get invNoMovements;
+
+  /// No description provided for @invSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get invSave;
+
+  /// No description provided for @invEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get invEdit;
+
   /// No description provided for @catalogAllSizes.
   ///
   /// In en, this message translates to:

@@ -163,6 +163,7 @@ final class CatalogLocalDataSourceImpl implements CatalogLocalDataSource {
       orgId: orgId,
       branchId: branchId,
     );
+    final photoPaths = await _dao.listLatestVariantPhotoPaths(orgId);
 
     final categoryById = {for (final c in categories) c.id: c.toEntity()};
     final productById = {for (final p in products) p.id: p.toEntity()};
@@ -190,6 +191,7 @@ final class CatalogLocalDataSourceImpl implements CatalogLocalDataSource {
           category: category,
           availableCount: availableCounts[variant.id] ?? 0,
           totalUnitCount: totalCounts[variant.id] ?? 0,
+          photoLocalPath: photoPaths[variant.id],
         ),
       );
     }
@@ -222,6 +224,7 @@ final class CatalogLocalDataSourceImpl implements CatalogLocalDataSource {
       variantId: variantId,
       branchId: branchId,
     );
+    final photoPaths = await _dao.listLatestVariantPhotoPaths(orgId);
     final units = unitRows.map((r) => r.toEntity()).toList();
     final rentedUnitIds = await _dao.listCurrentlyRentedUnitIds(
       orgId: orgId,
@@ -242,6 +245,7 @@ final class CatalogLocalDataSourceImpl implements CatalogLocalDataSource {
         category: categoryRow.toEntity(),
         availableCount: availableCount,
         totalUnitCount: units.length,
+        photoLocalPath: photoPaths[variantId],
       ),
       units: units,
       rentedUnitIds: rentedUnitIds,

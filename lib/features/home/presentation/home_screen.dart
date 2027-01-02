@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router/app_routes.dart';
@@ -210,11 +211,18 @@ class _HomeScreenState extends State<HomeScreen> {
                 loading: isLoading,
                 loadingLayout: LoadingLayout.catalog,
                 actions: [
-                  if (loaded != null)
+                  if (loaded != null) ...[
                     Text(
                       l10n.productCount(matches.length.toString()),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
+                    IconButton(
+                      tooltip: l10n.catalogRetry,
+                      icon: const Icon(LucideIcons.rotateCw, size: 18),
+                      onPressed: () =>
+                          context.read<CatalogBrowserCubit>().refresh(),
+                    ),
+                  ],
                 ],
                 children: [
                   if (errorState != null)

@@ -8,12 +8,25 @@ import '../../../features/auth/domain/usecases/sign_in_with_username_usecase.dar
 import '../../../features/auth/domain/usecases/sign_out_usecase.dart';
 import '../../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../../features/cashier/presentation/cubit/cashier_cubit.dart';
+import '../../../features/catalog/domain/usecases/archive_product_usecase.dart';
+import '../../../features/catalog/domain/usecases/archive_variant_usecase.dart';
+import '../../../features/catalog/domain/usecases/change_unit_status_usecase.dart';
+import '../../../features/catalog/domain/usecases/create_category_usecase.dart';
+import '../../../features/catalog/domain/usecases/create_color_usecase.dart';
+import '../../../features/catalog/domain/usecases/create_physical_unit_usecase.dart';
+import '../../../features/catalog/domain/usecases/create_product_usecase.dart';
+import '../../../features/catalog/domain/usecases/create_variant_usecase.dart';
 import '../../../features/catalog/domain/usecases/get_other_branch_unit_counts_usecase.dart';
+import '../../../features/catalog/domain/usecases/get_unit_movements_usecase.dart';
 import '../../../features/catalog/domain/usecases/get_variant_details_usecase.dart';
 import '../../../features/catalog/domain/usecases/list_categories_usecase.dart';
+import '../../../features/catalog/domain/usecases/list_colors_usecase.dart';
 import '../../../features/catalog/domain/usecases/list_variant_cards_usecase.dart';
 import '../../../features/catalog/domain/usecases/seed_starter_catalog_usecase.dart';
+import '../../../features/catalog/domain/usecases/update_product_usecase.dart';
+import '../../../features/catalog/domain/usecases/update_variant_usecase.dart';
 import '../../../features/catalog/presentation/cubit/catalog_browser_cubit.dart';
+import '../../../features/catalog/presentation/cubit/inventory_cubit.dart';
 import '../../../features/catalog/presentation/cubit/product_details_cubit.dart';
 import '../../../features/sync/domain/usecases/get_sync_status_usecase.dart';
 import '../../../features/sync/domain/usecases/register_device_usecase.dart';
@@ -46,6 +59,25 @@ void registerCubitModule(GetIt container, {SharedPreferences? prefs}) {
     () => ProductDetailsCubit(
       getVariantDetails: container<GetVariantDetailsUseCase>(),
       getOtherBranchUnitCounts: container<GetOtherBranchUnitCountsUseCase>(),
+    ),
+  );
+  container.registerFactory<InventoryCubit>(
+    () => InventoryCubit(
+      listCategories: container<ListCategoriesUseCase>(),
+      listColors: container<ListColorsUseCase>(),
+      listVariantCards: container<ListVariantCardsUseCase>(),
+      getVariantDetails: container<GetVariantDetailsUseCase>(),
+      createCategory: container<CreateCategoryUseCase>(),
+      createColor: container<CreateColorUseCase>(),
+      createProduct: container<CreateProductUseCase>(),
+      updateProduct: container<UpdateProductUseCase>(),
+      archiveProduct: container<ArchiveProductUseCase>(),
+      createVariant: container<CreateVariantUseCase>(),
+      updateVariant: container<UpdateVariantUseCase>(),
+      archiveVariant: container<ArchiveVariantUseCase>(),
+      createPhysicalUnit: container<CreatePhysicalUnitUseCase>(),
+      changeUnitStatus: container<ChangeUnitStatusUseCase>(),
+      getUnitMovements: container<GetUnitMovementsUseCase>(),
     ),
   );
   container.registerFactory<AuthCubit>(

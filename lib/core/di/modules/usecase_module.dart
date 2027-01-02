@@ -61,6 +61,8 @@ import '../../../features/sync/domain/usecases/get_sync_status_usecase.dart';
 import '../../../features/sync/domain/usecases/register_device_usecase.dart';
 import '../../../features/sync/domain/usecases/run_full_sync_usecase.dart';
 import '../../storage/attachment_sync_service.dart';
+import '../../storage/media_capture_service.dart';
+import '../../storage/media_capture_service_impl.dart';
 import '../../sync/sync_engine.dart';
 import '../../sync/sync_local_store.dart';
 
@@ -214,6 +216,11 @@ void registerUseCaseModule(GetIt container) {
   container.registerFactory(
     () =>
         UpdateAttachmentUploadStatusUseCase(container<AttachmentRepository>()),
+  );
+  container.registerLazySingleton<MediaCaptureService>(
+    () => MediaCaptureServiceImpl(
+      recordAttachment: container<RecordAttachmentUseCase>(),
+    ),
   );
 
   // Auth

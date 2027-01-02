@@ -745,6 +745,141 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not check other branches right now. Check your internet connection.';
 
   @override
+  String get mediaCropTitle => 'Crop and confirm photo';
+
+  @override
+  String get mediaCropConfirm => 'Crop & confirm';
+
+  @override
+  String get mediaCropFailed => 'Could not crop the image. Please try again.';
+
+  @override
+  String get mediaPickFailed =>
+      'Could not read or save the image. Please try again.';
+
+  @override
+  String get mediaChooseSourceTitle => 'Choose photo source';
+
+  @override
+  String get mediaCameraOption => 'Take photo';
+
+  @override
+  String get mediaGalleryOption => 'Choose from device';
+
+  @override
+  String get invAddCategory => 'Add category';
+
+  @override
+  String get invAddProduct => 'Add product';
+
+  @override
+  String get invAddVariant => 'Add variant';
+
+  @override
+  String get invEditProduct => 'Edit product';
+
+  @override
+  String get invArchive => 'Archive';
+
+  @override
+  String get invArchiveConfirmTitle => 'Archive item?';
+
+  @override
+  String get invArchiveConfirmMessage =>
+      'This hides the item from the catalog while preserving past history.';
+
+  @override
+  String get invNameAr => 'Arabic name';
+
+  @override
+  String get invNameEn => 'English name';
+
+  @override
+  String get invCodePrefix => 'Code prefix (e.g. SUIT)';
+
+  @override
+  String get invProductName => 'Product name';
+
+  @override
+  String get invBrand => 'Brand (optional)';
+
+  @override
+  String get invPurchasePrice => 'Purchase price (EGP)';
+
+  @override
+  String get invSalePrice => 'Sale price (EGP)';
+
+  @override
+  String get invWholesalePrice => 'Wholesale price (optional)';
+
+  @override
+  String get invIsRentable => 'Available for rent';
+
+  @override
+  String get invRentalPrice => 'Rental price (EGP)';
+
+  @override
+  String get invDeposit => 'Default deposit (EGP)';
+
+  @override
+  String get invSku => 'SKU code (optional)';
+
+  @override
+  String get invLowStockThreshold => 'Low-stock threshold';
+
+  @override
+  String get invSearchOrAddColor => 'Search or add color';
+
+  @override
+  String invAddNewColor(String name) {
+    return 'Add color \"$name\"';
+  }
+
+  @override
+  String get invColorCodeOptional => 'Barcode color code (optional, e.g. BK)';
+
+  @override
+  String get invPhotoButton => 'Photo';
+
+  @override
+  String get invPhotoSaved => 'Photo saved and queued for cloud upload.';
+
+  @override
+  String get invUnitsButton => 'Units';
+
+  @override
+  String get invAddAutoUnits => 'Auto-generate barcodes';
+
+  @override
+  String get invAutoCountLabel => 'Unit count';
+
+  @override
+  String get invManualBarcodeLabel => 'Manual / scanner barcode (optional)';
+
+  @override
+  String get invAddUnitsAction => 'Add units';
+
+  @override
+  String invUnitsAddedMessage(int count) {
+    return 'Added $count units.';
+  }
+
+  @override
+  String get invChangeStatus => 'Change status';
+
+  @override
+  String get invHistoryTitle => 'Movement history';
+
+  @override
+  String get invNoMovements => 'No movements recorded for this unit.';
+
+  @override
+  String get invSave => 'Save';
+
+  @override
+  String get invEdit => 'Edit';
+
+  @override
   String get catalogAllSizes => 'All sizes';
 
   @override

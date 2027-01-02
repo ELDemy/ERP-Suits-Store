@@ -11,8 +11,11 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/cashier/presentation/cubit/cashier_cubit.dart';
 import '../../features/cashier/presentation/cashier_screen.dart';
 import '../../features/cashier/presentation/product_picker_screen.dart';
+import '../../core/storage/media_capture_service.dart';
 import '../../features/catalog/presentation/cubit/catalog_browser_cubit.dart';
+import '../../features/catalog/presentation/cubit/inventory_cubit.dart';
 import '../../features/catalog/presentation/cubit/product_details_cubit.dart';
+import '../../features/catalog/presentation/inventory_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/home/presentation/product_details_screen.dart';
 import '../../features/playground/presentation/playground_screen.dart';
@@ -113,6 +116,17 @@ GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
                         name: AppRoutes.settingsName,
                         path: AppRoutes.settingsSegment,
                         builder: (_, _) => const SettingsScreen(),
+                      ),
+                      GoRoute(
+                        name: AppRoutes.inventoryName,
+                        path: AppRoutes.inventorySegment,
+                        builder: (_, _) => BlocProvider(
+                          create: (_) => container<InventoryCubit>(),
+                          child: InventoryScreen(
+                            mediaCaptureService:
+                                container<MediaCaptureService>(),
+                          ),
+                        ),
                       ),
                       if (kDebugMode)
                         GoRoute(

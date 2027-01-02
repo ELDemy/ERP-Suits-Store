@@ -740,6 +740,140 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر فحص الفروع الأخرى حاليًا. تحقق من الاتصال بالإنترنت.';
 
   @override
+  String get mediaCropTitle => 'قص الصورة وتأكيدها';
+
+  @override
+  String get mediaCropConfirm => 'قص وتأكيد';
+
+  @override
+  String get mediaCropFailed => 'تعذر قص الصورة، حاول مرة أخرى.';
+
+  @override
+  String get mediaPickFailed => 'تعذر قراءة أو حفظ الصورة، حاول مرة أخرى.';
+
+  @override
+  String get mediaChooseSourceTitle => 'اختر مصدر الصورة';
+
+  @override
+  String get mediaCameraOption => 'التقاط بالكاميرا';
+
+  @override
+  String get mediaGalleryOption => 'اختيار من الجهاز';
+
+  @override
+  String get invAddCategory => 'إضافة قسم';
+
+  @override
+  String get invAddProduct => 'إضافة منتج';
+
+  @override
+  String get invAddVariant => 'إضافة مقاس/لون';
+
+  @override
+  String get invEditProduct => 'تعديل المنتج';
+
+  @override
+  String get invArchive => 'أرشفة';
+
+  @override
+  String get invArchiveConfirmTitle => 'أرشفة الصنف؟';
+
+  @override
+  String get invArchiveConfirmMessage =>
+      'سيتم إخفاء هذا الصنف من الكتالوج مع الاحتفاظ بسجله السابق.';
+
+  @override
+  String get invNameAr => 'الاسم بالعربية';
+
+  @override
+  String get invNameEn => 'الاسم بالإنجليزية';
+
+  @override
+  String get invCodePrefix => 'بادئة الكود (مثال: SUIT)';
+
+  @override
+  String get invProductName => 'اسم المنتج';
+
+  @override
+  String get invBrand => 'الماركة (اختياري)';
+
+  @override
+  String get invPurchasePrice => 'سعر الشراء (جنيه)';
+
+  @override
+  String get invSalePrice => 'سعر البيع (جنيه)';
+
+  @override
+  String get invWholesalePrice => 'سعر الجملة (اختياري)';
+
+  @override
+  String get invIsRentable => 'متاح للإيجار';
+
+  @override
+  String get invRentalPrice => 'سعر الإيجار (جنيه)';
+
+  @override
+  String get invDeposit => 'التأمين الافتراضي (جنيه)';
+
+  @override
+  String get invSku => 'كود الصنف SKU (اختياري)';
+
+  @override
+  String get invLowStockThreshold => 'حد التنبيه للمخزون المنخفض';
+
+  @override
+  String get invSearchOrAddColor => 'ابحث عن لون أو أضف جديد';
+
+  @override
+  String invAddNewColor(String name) {
+    return 'إضافة اللون \"$name\"';
+  }
+
+  @override
+  String get invColorCodeOptional => 'رمز اللون للباركود (اختياري، مثال: BK)';
+
+  @override
+  String get invPhotoButton => 'صورة';
+
+  @override
+  String get invPhotoSaved => 'تم حفظ الصورة وإضافتها لقائمة الرفع للسحابة.';
+
+  @override
+  String get invUnitsButton => 'القطع';
+
+  @override
+  String get invAddAutoUnits => 'توليد باركود تلقائي';
+
+  @override
+  String get invAutoCountLabel => 'عدد القطع';
+
+  @override
+  String get invManualBarcodeLabel => 'باركود يدوي / قارئ (اختياري)';
+
+  @override
+  String get invAddUnitsAction => 'إضافة القطع';
+
+  @override
+  String invUnitsAddedMessage(int count) {
+    return 'تمت إضافة $count قطعة بنجاح.';
+  }
+
+  @override
+  String get invChangeStatus => 'تغيير الحالة';
+
+  @override
+  String get invHistoryTitle => 'سجل الحركات';
+
+  @override
+  String get invNoMovements => 'لا توجد حركات مسجلة لهذه القطعة.';
+
+  @override
+  String get invSave => 'حفظ';
+
+  @override
+  String get invEdit => 'تعديل';
+
+  @override
   String get catalogAllSizes => 'كل المقاسات';
 
   @override

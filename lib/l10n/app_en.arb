@@ -346,6 +346,63 @@
   "catalogCheckingOtherBranches": "Checking...",
   "catalogNoOtherBranches": "No other active branches found.",
   "catalogErrorOtherBranchesOffline": "Could not check other branches right now. Check your internet connection.",
+  "mediaCropTitle": "Crop and confirm photo",
+  "mediaCropConfirm": "Crop & confirm",
+  "mediaCropFailed": "Could not crop the image. Please try again.",
+  "mediaPickFailed": "Could not read or save the image. Please try again.",
+  "mediaChooseSourceTitle": "Choose photo source",
+  "mediaCameraOption": "Take photo",
+  "mediaGalleryOption": "Choose from device",
+  "invAddCategory": "Add category",
+  "invAddProduct": "Add product",
+  "invAddVariant": "Add variant",
+  "invEditProduct": "Edit product",
+  "invArchive": "Archive",
+  "invArchiveConfirmTitle": "Archive item?",
+  "invArchiveConfirmMessage": "This hides the item from the catalog while preserving past history.",
+  "invNameAr": "Arabic name",
+  "invNameEn": "English name",
+  "invCodePrefix": "Code prefix (e.g. SUIT)",
+  "invProductName": "Product name",
+  "invBrand": "Brand (optional)",
+  "invPurchasePrice": "Purchase price (EGP)",
+  "invSalePrice": "Sale price (EGP)",
+  "invWholesalePrice": "Wholesale price (optional)",
+  "invIsRentable": "Available for rent",
+  "invRentalPrice": "Rental price (EGP)",
+  "invDeposit": "Default deposit (EGP)",
+  "invSku": "SKU code (optional)",
+  "invLowStockThreshold": "Low-stock threshold",
+  "invSearchOrAddColor": "Search or add color",
+  "invAddNewColor": "Add color \"{name}\"",
+  "@invAddNewColor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invColorCodeOptional": "Barcode color code (optional, e.g. BK)",
+  "invPhotoButton": "Photo",
+  "invPhotoSaved": "Photo saved and queued for cloud upload.",
+  "invUnitsButton": "Units",
+  "invAddAutoUnits": "Auto-generate barcodes",
+  "invAutoCountLabel": "Unit count",
+  "invManualBarcodeLabel": "Manual / scanner barcode (optional)",
+  "invAddUnitsAction": "Add units",
+  "invUnitsAddedMessage": "Added {count} units.",
+  "@invUnitsAddedMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invChangeStatus": "Change status",
+  "invHistoryTitle": "Movement history",
+  "invNoMovements": "No movements recorded for this unit.",
+  "invSave": "Save",
+  "invEdit": "Edit",
   "catalogAllSizes": "All sizes",
   "catalogRentableOnly": "Rentable only",
   "catalogColors": "Colors",

@@ -231,6 +231,29 @@ class CatalogDao extends DatabaseAccessor<AppDatabase> with _$CatalogDaoMixin {
     return rows.map((r) => r.read<String>('unit_id')).toSet();
   }
 
+  /// Latest local file path per `product_variant` ID (`product_photo`).
+  Future<Map<String, String>> listLatestVariantPhotoPaths(String orgId) async {
+    final rows = await customSelect(
+      '''
+      SELECT a.owner_id AS variant_id, f.local_path AS local_path, a.created_at
+      FROM attachments a
+      JOIN local_attachment_files f ON f.attachment_id = a.id
+      WHERE a.org_id = ?
+        AND a.owner_type = 'product_variant'
+        AND a.purpose = 'product_photo'
+        AND a.archived_at IS NULL
+      ORDER BY a.created_at DESC
+      ''',
+      variables: [Variable.withString(orgId)],
+    ).get();
+    final map = <String, String>{};
+    for (final row in rows) {
+      final variantId = row.read<String>('variant_id');
+      map.putIfAbsent(variantId, () => row.read<String>('local_path'));
+    }
+    return map;
+  }
+
   /// Local Drift fallback for other-branch available counts (complete for
   /// staff with `can_view_all_branches`).
   Future<List<QueryRow>> getLocalOtherBranchUnitCounts({
