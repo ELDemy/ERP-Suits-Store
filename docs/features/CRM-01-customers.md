@@ -18,13 +18,15 @@ Own customer identity and consent. [BKG-01 Booking entry](BKG-01-booking-entry.m
 
 Other briefs referencing this feature include [CRM-02 Customer accounts](CRM-02-customer-accounts.md), [BKG-01 Booking entry](BKG-01-booking-entry.md), [OPS-02 Tailoring](OPS-02-tailoring.md), [MSG-01 WhatsApp](MSG-01-whatsapp.md), [MIG-01 AppSheet](MIG-01-appsheet.md).
 
-## Confirmed decisions (December 2026)
+## Confirmed decisions (December 2026 – January 2027)
 
 - **Required fields & phone uniqueness:** require **name** and **primary phone** (stored as text to preserve leading zeroes). **No hard `UNIQUE` constraint** on phone number — warn staff on matching numbers so they can pick an existing customer or create a separate profile (e.g., family members sharing a phone).
+- **Optional second phone:** customer form includes a primary phone (required) and a secondary phone (optional).
+- **Optional ID images (Phase 4):** customer ID photos have **optional front and back slots** (`national_id_front`, `national_id_back`), picked from the device or captured from the phone camera, routed through the existing Backblaze B2 `attachments` queue (`five-star-ids`, `owner_type = 'customer'`, gated by `can_view_customer_ids`).
 
 ## Questions for the implementation discussion
 
-Which documents are required and who may view, change or merge profiles?
+Who may edit/archive customer profiles or merge duplicates?
 
 ## Example to validate with the owner
 

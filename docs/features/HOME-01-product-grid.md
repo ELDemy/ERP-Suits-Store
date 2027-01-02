@@ -36,12 +36,16 @@ Home owns grid presentation and current search and filter selections. Reuse inve
 
 Home and product details are for browsing. [POS-01 Cashier](POS-01-checkout.md) opens a separate search and selection screen when adding products. [DAY-01](DAY-01-today.md) is the appointments destination.
 
+## Phase 4 decisions (January 2027)
+
+- **Drift-backed screens:** Home and product details will load from local Drift (with starter seeded products) instead of the hardcoded `demoCatalog` fixture.
+
 ## Questions for the implementation discussion
 
-- Should each card represent a product, size and color variant, or individual rental piece?
+- Each card represents a variant with its derived available unit count (confirmed in [INV-01](INV-01-catalog.md)).
 - Which fields belong on the card and dedicated details screen?
-- The preview searches names and codes and filters by category and size. Which additional filters belong in the production catalog?
-- Should filters and scroll position survive navigation? Use fictional products in the Windows proposal preview.
+- Which additional filters beyond search, category, size, and rental belong in the production catalog?
+- Should filters and scroll position survive navigation?
 
 ## Example to validate with the owner
 

@@ -26,7 +26,7 @@ Use the approved gold selection treatment for the sidebar and compact bar. Keep 
 
 ## Questions for the implementation discussion
 
-**Approved navigation.** Both layouts share الرئيسية, المواعيد, كاشير and المزيد. More lists the available secondary screens, starting with الإعدادات. Details and pickers stay inside their parent workflows. The selected destination has a full gold background with a dark Lucide icon and bold label. See the [navigation and readability plan](../plans/phase-1-navigation-readability.md).
+**Approved navigation.** Both layouts share الرئيسية, المواعيد, كاشير and المزيد. For Phase 4, add dedicated sidebar entries (**Option A**) for **العملاء** (Customers) and **المخزون** (Inventory / Catalog management) alongside the compact navigation / المزيد grouping. More lists the available secondary screens, starting with الإعدادات. Details and pickers stay inside their parent workflows. The selected destination has a full gold background with a dark Lucide icon and bold label. See the [navigation and readability plan](../plans/phase-1-navigation-readability.md).
 
 The first [Phase 1 review](../plans/phase-1-foundation.md) uses fictional data in a Windows shell with sidebar, top bar and Home. Home uses a [product grid](HOME-01-product-grid.md) with a dedicated details screen. Use the sidebar for destinations including المواعيد and كاشير. Group related screens in a horizontal tab bar within their parent destination. Open the appointment calendar from the date above the five daily groups. The component playground follows in Phase 2.
 

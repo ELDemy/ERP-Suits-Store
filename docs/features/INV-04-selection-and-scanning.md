@@ -22,10 +22,12 @@ Other briefs referencing this feature include [BKG-01 Booking entry](BKG-01-book
 
 The dedicated picker shares Home's [product cards, quick category and rental chips and filter dialog](HOME-01-product-grid.md). Allow multiple categories and sizes. The chips reflect applied dialog categories. Each screen keeps its own search and filters. The picker toggles products and returns the confirmed choices to Cashier. Changing filters or copying a code preserves the current product selection.
 
-## Confirmed decisions (December 2026)
+## Confirmed decisions (December 2026 – January 2027)
 
 - Selecting a catalog card (which shows total available quantity for that variant) displays the **available unique unit codes** so staff select the exact physical unit(s) being sold or booked.
 - Unit codes use a barcode-compatible format so a barcode scanner can be added seamlessly later.
+- **Camera scanning deferred (January 2027):** Android camera barcode/QR scanning is deferred to a later phase. Phase 4 keeps text/manual barcode lookup (which also supports USB keyboard-wedge scanners on Windows).
+- **Cashier picker wiring deferred to Phase 5 (January 2027):** wiring the Cashier product picker (`INV-04`) to live Drift is deferred until **Phase 5 (First booking workflow)** alongside checkout/booking entry.
 
 ## Questions for the implementation discussion
 

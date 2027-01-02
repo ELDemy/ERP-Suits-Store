@@ -25,10 +25,11 @@ Other briefs referencing this feature include [SYS-02 Branches](SYS-02-branches.
 - **Offline conflicts (double-sale & rent-vs-sale):** If two offline devices sell the exact same barcoded unit (or rent vs sell it), keep both records on sync and flag a conflict for staff review (never reject a completed record or stall the outbox). Auto-barcodes use fixed-width `{CAT}-{VARIANT}{DD}{SSSSS}` (`UNIQUE (org_id, barcode)` on PostgreSQL) so distinct devices cannot collide.
 - When adding multiple identical units (e.g., 5 blue long ties), staff can **scan** existing barcodes, **enter codes manually**, or **auto-generate** barcode-format codes for each unit (ready for future barcode scanner use).
 - The catalog shows one card per variant with the available unit count; selecting the card lists the available unit codes to pick the exact unit(s).
+- **Low-stock threshold scope (January 2027):** keep `low_stock_threshold` **per variant** (`product_variants.low_stock_threshold`) for v1, compared against the active branch's `available` unit count.
 
 ## Questions for the implementation discussion
 
-Can quantity go negative? Who approves corrections? Are thresholds branch-specific?
+Can quantity go negative? Who approves corrections?
 
 ## Example to validate with the owner
 

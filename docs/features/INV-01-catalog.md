@@ -28,10 +28,14 @@ Other briefs referencing this feature include [INV-04 Selection and scanning](IN
 - Product inputs differ by category.
 - The catalog shows **one card per variant** displaying the available quantity (e.g., 1 card for "Blue Long Tie · Qty 5"). Selecting it reveals the available unique unit codes.
 - Prices must be editable while offline. `purchase_price` is sent to all employees (no cost-hiding / separate cost table needed).
+- **Variant photos & default bundled images (January 2027):** attach product photos **per variant** using real image picking + the existing Backblaze B2 `attachments` queue (`five-star-files`, `owner_type = 'product_variant'`, `purpose = 'product_photo'`). If staff do not pick or capture a photo for a variant, fall back to a **default bundled image matched by category + color** (using the existing images under `assets/demo/products/`, e.g., black suit → black suit image).
+- **Color catalog (January 2027):** add a minimal synced **`product_colors`** table (`id`, `org_id`, `name`, `name_search`, optional `code`, plus standard sync columns; Drift `v4 → v5` + Supabase migration `0008_product_colors.sql`). Provide a searchable dropdown of colors when adding/editing variants, with an option to add a new color directly (saved locally and synced via outbox).
+- **Category fields (January 2027):** keep the current `product_categories` fields as-is for v1; additional category-specific fields will be added later based on customer preferences.
+- **Starter seed data (January 2027):** seed starter categories, colors, products, variants, and sample units **locally on-device through the normal UseCases/outbox** so they immediately appear in Drift and sync to remote Supabase via the existing sync functionality.
 
 ## Questions for the implementation discussion
 
-Which exact fields does each product category need? Are codes unique per business, branch or variant? Which products can be sold and rented? Who changes prices?
+Confirm exact default color list to pre-seed, and which permissions gate creating/archiving catalog items vs. `can_edit_prices`. Which products can be sold and rented?
 
 ## Example to validate with the owner
 
