@@ -8,6 +8,7 @@ library;
 enum AppEntityType {
   customer,
   productCategory,
+  productColor,
   product,
   productVariant,
   physicalUnit,
@@ -51,6 +52,16 @@ final class DuplicateBarcodeError extends BusinessError {
 
   final String barcode;
   final String existingUnitId;
+}
+
+final class DuplicateColorError extends BusinessError {
+  const DuplicateColorError({
+    required this.name,
+    required this.existingColorId,
+  });
+
+  final String name;
+  final String existingColorId;
 }
 
 final class RentalOverlapError extends BusinessError {

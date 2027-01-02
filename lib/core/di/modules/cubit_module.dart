@@ -8,6 +8,13 @@ import '../../../features/auth/domain/usecases/sign_in_with_username_usecase.dar
 import '../../../features/auth/domain/usecases/sign_out_usecase.dart';
 import '../../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../../features/cashier/presentation/cubit/cashier_cubit.dart';
+import '../../../features/catalog/domain/usecases/get_other_branch_unit_counts_usecase.dart';
+import '../../../features/catalog/domain/usecases/get_variant_details_usecase.dart';
+import '../../../features/catalog/domain/usecases/list_categories_usecase.dart';
+import '../../../features/catalog/domain/usecases/list_variant_cards_usecase.dart';
+import '../../../features/catalog/domain/usecases/seed_starter_catalog_usecase.dart';
+import '../../../features/catalog/presentation/cubit/catalog_browser_cubit.dart';
+import '../../../features/catalog/presentation/cubit/product_details_cubit.dart';
 import '../../../features/sync/domain/usecases/get_sync_status_usecase.dart';
 import '../../../features/sync/domain/usecases/register_device_usecase.dart';
 import '../../../features/sync/domain/usecases/run_full_sync_usecase.dart';
@@ -28,6 +35,19 @@ void registerCubitModule(GetIt container, {SharedPreferences? prefs}) {
     () => DisplayDensityCubit(container<DisplayDensityStore>()),
   );
   container.registerFactory<CashierCubit>(CashierCubit.new);
+  container.registerFactory<CatalogBrowserCubit>(
+    () => CatalogBrowserCubit(
+      listCategories: container<ListCategoriesUseCase>(),
+      listVariantCards: container<ListVariantCardsUseCase>(),
+      seedStarterCatalog: container<SeedStarterCatalogUseCase>(),
+    ),
+  );
+  container.registerFactory<ProductDetailsCubit>(
+    () => ProductDetailsCubit(
+      getVariantDetails: container<GetVariantDetailsUseCase>(),
+      getOtherBranchUnitCounts: container<GetOtherBranchUnitCountsUseCase>(),
+    ),
+  );
   container.registerFactory<AuthCubit>(
     () => AuthCubit(
       restoreSession: container<RestoreSessionUseCase>(),

@@ -9,6 +9,7 @@ import '../../domain/entities/catalog_entities.dart';
 import '../../domain/params/catalog_params.dart';
 import '../../domain/repositories/catalog_repository.dart';
 import '../datasources/catalog_local_datasource.dart';
+import '../datasources/catalog_remote_datasource.dart';
 import '../mappers/catalog_mapper.dart';
 
 class CatalogRepositoryImpl implements CatalogRepository {
@@ -16,13 +17,15 @@ class CatalogRepositoryImpl implements CatalogRepository {
     this._transactions,
     this._local,
     this._outbox,
-    this._sequences,
-  );
+    this._sequences, {
+    this._remote,
+  });
 
   final TransactionRunner _transactions;
   final CatalogLocalDataSource _local;
   final OutboxWriter _outbox;
   final LocalSequenceService _sequences;
+  final CatalogRemoteDataSource? _remote;
 
   @override
   Future<Result<ProductCategoryEntity>> createCategory(
@@ -51,6 +54,56 @@ class CatalogRepositoryImpl implements CatalogRepository {
           return saved;
         });
       });
+
+  @override
+  Future<Result<List<ProductCategoryEntity>>> listCategories(String orgId) =>
+      safeCall(() => _local.listCategories(orgId));
+
+  @override
+  Future<Result<ProductColorEntity>> createColor(
+    ActingContext actor,
+    CreateColorParams params,
+  ) =>
+      safeCall(() {
+        final trimmed = params.name.trim();
+        if (trimmed.isEmpty) {
+          throw ValidationError.requiredField;
+        }
+        final now = actor.nowIso();
+        final color = params.toEntity(
+          id: params.id ?? ActingContext.newId(),
+          actor: actor,
+        );
+        return _transactions.run(() async {
+          final duplicate = await _local.findColorByNameSearch(
+            orgId: actor.orgId,
+            nameSearch: color.nameSearch,
+          );
+          if (duplicate != null) {
+            throw DuplicateColorError(
+              name: color.name,
+              existingColorId: duplicate.id,
+            );
+          }
+          final saved = await _local.insertColor(
+            color,
+            actor: actor,
+            now: now,
+          );
+          await _outbox.enqueue(
+            actor: actor,
+            rpcName: SyncRpcNames.upsertProductColor,
+            includeBranch: false,
+            writes: [SyncEntity.color.key(saved.id)],
+            payload: saved.toSyncPayload(actor: actor, editedAt: now),
+          );
+          return saved;
+        });
+      });
+
+  @override
+  Future<Result<List<ProductColorEntity>>> listColors(String orgId) =>
+      safeCall(() => _local.listColors(orgId));
 
   @override
   Future<Result<ProductEntity>> createProduct(
@@ -83,6 +136,64 @@ class CatalogRepositoryImpl implements CatalogRepository {
       });
 
   @override
+  Future<Result<void>> updateProduct(
+    ActingContext actor,
+    UpdateProductParams params,
+  ) =>
+      safeCall(() {
+        if (params.name.trim().isEmpty) {
+          throw ValidationError.requiredField;
+        }
+        final now = actor.nowIso();
+        final updated = params.toEntity(actor: actor);
+        return _transactions.run(() async {
+          final existing = await _local.findProductById(
+            orgId: actor.orgId,
+            id: params.id,
+          );
+          if (existing == null) {
+            throw NotFoundError(entity: AppEntityType.product, id: params.id);
+          }
+          await _local.updateProduct(updated, actor: actor, now: now);
+          await _outbox.enqueue(
+            actor: actor,
+            rpcName: SyncRpcNames.upsertProduct,
+            includeBranch: false,
+            writes: [SyncEntity.product.key(updated.id)],
+            needs: [SyncEntity.category.key(updated.categoryId)],
+            payload: updated.toSyncPayload(editedAt: now),
+          );
+        });
+      });
+
+  @override
+  Future<Result<void>> archiveProduct({
+    required ActingContext actor,
+    required String productId,
+  }) =>
+      safeCall(() {
+        final now = actor.nowIso();
+        return _transactions.run(() async {
+          final existing = await _local.findProductById(
+            orgId: actor.orgId,
+            id: productId,
+          );
+          if (existing == null) {
+            throw NotFoundError(entity: AppEntityType.product, id: productId);
+          }
+          await _local.archiveProduct(id: productId, actor: actor, now: now);
+          await _outbox.enqueue(
+            actor: actor,
+            rpcName: SyncRpcNames.upsertProduct,
+            includeBranch: false,
+            writes: [SyncEntity.product.key(productId)],
+            needs: [SyncEntity.category.key(existing.categoryId)],
+            payload: existing.toSyncPayload(editedAt: now, archivedAt: now),
+          );
+        });
+      });
+
+  @override
   Future<Result<ProductVariantEntity>> createVariant(
     ActingContext actor,
     CreateVariantParams params,
@@ -109,6 +220,125 @@ class CatalogRepositoryImpl implements CatalogRepository {
           );
           return saved;
         });
+      });
+
+  @override
+  Future<Result<void>> updateVariant(
+    ActingContext actor,
+    UpdateVariantParams params,
+  ) =>
+      safeCall(() {
+        if (params.color.trim().isEmpty || params.size.trim().isEmpty) {
+          throw ValidationError.requiredField;
+        }
+        final now = actor.nowIso();
+        return _transactions.run(() async {
+          final existing = await _local.findVariantById(
+            orgId: actor.orgId,
+            id: params.id,
+          );
+          if (existing == null) {
+            throw NotFoundError(
+              entity: AppEntityType.productVariant,
+              id: params.id,
+            );
+          }
+          final updated = params.toEntity(
+            productId: existing.productId,
+            actor: actor,
+          );
+          await _local.updateVariant(updated, actor: actor, now: now);
+          await _outbox.enqueue(
+            actor: actor,
+            rpcName: SyncRpcNames.upsertProductVariant,
+            includeBranch: false,
+            writes: [SyncEntity.variant.key(updated.id)],
+            needs: [SyncEntity.product.key(updated.productId)],
+            payload: updated.toSyncPayload(editedAt: now),
+          );
+        });
+      });
+
+  @override
+  Future<Result<void>> archiveVariant({
+    required ActingContext actor,
+    required String variantId,
+  }) =>
+      safeCall(() {
+        final now = actor.nowIso();
+        return _transactions.run(() async {
+          final existing = await _local.findVariantById(
+            orgId: actor.orgId,
+            id: variantId,
+          );
+          if (existing == null) {
+            throw NotFoundError(
+              entity: AppEntityType.productVariant,
+              id: variantId,
+            );
+          }
+          await _local.archiveVariant(id: variantId, actor: actor, now: now);
+          await _outbox.enqueue(
+            actor: actor,
+            rpcName: SyncRpcNames.upsertProductVariant,
+            includeBranch: false,
+            writes: [SyncEntity.variant.key(variantId)],
+            needs: [SyncEntity.product.key(existing.productId)],
+            payload: existing.toSyncPayload(editedAt: now, archivedAt: now),
+          );
+        });
+      });
+
+  @override
+  Future<Result<List<CatalogVariantCardEntity>>> listVariantCards({
+    required String orgId,
+    required String branchId,
+  }) =>
+      safeCall(
+        () => _local.listVariantCards(orgId: orgId, branchId: branchId),
+      );
+
+  @override
+  Future<Result<CatalogVariantDetailsEntity?>> getVariantDetails({
+    required String orgId,
+    required String branchId,
+    required String variantId,
+  }) =>
+      safeCall(
+        () => _local.getVariantDetails(
+          orgId: orgId,
+          branchId: branchId,
+          variantId: variantId,
+        ),
+      );
+
+  @override
+  Future<Result<List<BranchUnitCountEntity>>> getOtherBranchUnitCounts({
+    required String orgId,
+    required String branchId,
+    required String variantId,
+  }) =>
+      safeCall(() async {
+        final remote = _remote;
+        if (remote != null) {
+          try {
+            return await remote.getOtherBranchUnitCounts(variantId);
+          } catch (_) {
+            // Fall back to local Drift (complete for can_view_all_branches).
+            final local = await _local.getOtherBranchUnitCounts(
+              orgId: orgId,
+              excludeBranchId: branchId,
+              variantId: variantId,
+            );
+            if (local.isNotEmpty) return local;
+            rethrow;
+          }
+        }
+        return _local.getOtherBranchUnitCounts(
+          orgId: orgId,
+          excludeBranchId: branchId,
+          variantId: variantId,
+        );
       });
 
   @override
@@ -247,4 +477,11 @@ class CatalogRepositoryImpl implements CatalogRepository {
           variantId: variantId,
         ),
       );
+
+  @override
+  Future<Result<List<StockMovementEntity>>> getMovementsForUnit({
+    required String orgId,
+    required String unitId,
+  }) =>
+      safeCall(() => _local.getMovementsForUnit(orgId: orgId, unitId: unitId));
 }

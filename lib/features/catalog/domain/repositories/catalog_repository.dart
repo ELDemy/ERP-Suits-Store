@@ -8,16 +8,55 @@ abstract interface class CatalogRepository {
     ActingContext actor,
     CreateCategoryParams params,
   );
+  Future<Result<List<ProductCategoryEntity>>> listCategories(String orgId);
+
+  Future<Result<ProductColorEntity>> createColor(
+    ActingContext actor,
+    CreateColorParams params,
+  );
+  Future<Result<List<ProductColorEntity>>> listColors(String orgId);
 
   Future<Result<ProductEntity>> createProduct(
     ActingContext actor,
     CreateProductParams params,
   );
+  Future<Result<void>> updateProduct(
+    ActingContext actor,
+    UpdateProductParams params,
+  );
+  Future<Result<void>> archiveProduct({
+    required ActingContext actor,
+    required String productId,
+  });
 
   Future<Result<ProductVariantEntity>> createVariant(
     ActingContext actor,
     CreateVariantParams params,
   );
+  Future<Result<void>> updateVariant(
+    ActingContext actor,
+    UpdateVariantParams params,
+  );
+  Future<Result<void>> archiveVariant({
+    required ActingContext actor,
+    required String variantId,
+  });
+
+  Future<Result<List<CatalogVariantCardEntity>>> listVariantCards({
+    required String orgId,
+    required String branchId,
+  });
+  Future<Result<CatalogVariantDetailsEntity?>> getVariantDetails({
+    required String orgId,
+    required String branchId,
+    required String variantId,
+  });
+
+  Future<Result<List<BranchUnitCountEntity>>> getOtherBranchUnitCounts({
+    required String orgId,
+    required String branchId,
+    required String variantId,
+  });
 
   Future<Result<PhysicalUnitEntity>> createPhysicalUnit(
     ActingContext actor,
@@ -38,4 +77,9 @@ abstract interface class CatalogRepository {
     String orgId,
     String variantId,
   );
+
+  Future<Result<List<StockMovementEntity>>> getMovementsForUnit({
+    required String orgId,
+    required String unitId,
+  });
 }

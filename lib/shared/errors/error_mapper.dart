@@ -10,6 +10,8 @@ extension AppErrorMessageX on AppError {
         NotFoundError() => l10n.errorNotFound,
         DuplicateBarcodeError(:final barcode) =>
           l10n.errorDuplicateBarcode(barcode),
+        DuplicateColorError(:final name) =>
+          l10n.catalogErrorDuplicateColor(name),
         RentalOverlapError(:final blockedFrom, :final blockedTo) =>
           l10n.errorRentalOverlap(blockedFrom, blockedTo),
         HandoverGateError(:final orderBalance) =>

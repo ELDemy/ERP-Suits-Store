@@ -311,5 +311,65 @@
   },
   "syncNeedsReauth": "Cloud session inactive — you can work locally; sign in with your password to sync",
   "syncUnlockedOffline": "Local mode (not connected to cloud)",
-  "syncRegisteredSuccess": "Device registered successfully"
+  "syncRegisteredSuccess": "Device registered successfully",
+  "catalogSignInTitle": "Sign in to view catalog",
+  "catalogSignInMessage": "This screen displays products stored in the local database for your active branch.",
+  "catalogEmptyTitle": "No products yet",
+  "catalogEmptyMessage": "Seed starter products locally, then push them to the cloud using Sync Now in Settings.",
+  "catalogSeedStarterAction": "Seed starter catalog",
+  "catalogSeededMessage": "Added {count} units locally. Run Sync Now in Settings to upload them.",
+  "@catalogSeededMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogAvailableCount": "Available: {count}",
+  "@catalogAvailableCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogLowStock": "Low stock",
+  "catalogUnitCodesTitle": "Physical units (barcodes)",
+  "catalogNoUnits": "No units recorded for this variant in the active branch.",
+  "catalogUnitAvailable": "Available",
+  "catalogUnitSold": "Sold",
+  "catalogUnitRetired": "Retired",
+  "catalogUnitLost": "Lost",
+  "catalogUnitDamaged": "Damaged",
+  "catalogUnitRented": "Rented",
+  "catalogCheckOtherBranches": "Check other branches",
+  "catalogCheckingOtherBranches": "Checking...",
+  "catalogNoOtherBranches": "No other active branches found.",
+  "catalogErrorOtherBranchesOffline": "Could not check other branches right now. Check your internet connection.",
+  "catalogAllSizes": "All sizes",
+  "catalogRentableOnly": "Rentable only",
+  "catalogColors": "Colors",
+  "catalogRetry": "Retry",
+  "catalogErrorDuplicateColor": "Color {name} already exists in the catalog.",
+  "@catalogErrorDuplicateColor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogErrorDuplicateBarcode": "Barcode {barcode} is already assigned to another unit.",
+  "@catalogErrorDuplicateBarcode": {
+    "placeholders": {
+      "barcode": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogErrorDeviceNotProvisioned": "Register this device in Settings first before generating barcodes or seeding starter products.",
+  "catalogErrorNotFound": "The requested catalog item was not found.",
+  "catalogErrorRequiredField": "Please complete the required fields.",
+  "catalogErrorStorageFull": "Device storage is full and catalog changes cannot be saved.",
+  "catalogErrorDatabase": "Could not read or save catalog data locally.",
+  "catalogErrorGeneric": "Could not load catalog data. Please try again."
 }

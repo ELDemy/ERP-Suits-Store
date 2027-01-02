@@ -675,4 +675,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncRegisteredSuccess => 'Device registered successfully';
+
+  @override
+  String get catalogSignInTitle => 'Sign in to view catalog';
+
+  @override
+  String get catalogSignInMessage =>
+      'This screen displays products stored in the local database for your active branch.';
+
+  @override
+  String get catalogEmptyTitle => 'No products yet';
+
+  @override
+  String get catalogEmptyMessage =>
+      'Seed starter products locally, then push them to the cloud using Sync Now in Settings.';
+
+  @override
+  String get catalogSeedStarterAction => 'Seed starter catalog';
+
+  @override
+  String catalogSeededMessage(int count) {
+    return 'Added $count units locally. Run Sync Now in Settings to upload them.';
+  }
+
+  @override
+  String catalogAvailableCount(int count) {
+    return 'Available: $count';
+  }
+
+  @override
+  String get catalogLowStock => 'Low stock';
+
+  @override
+  String get catalogUnitCodesTitle => 'Physical units (barcodes)';
+
+  @override
+  String get catalogNoUnits =>
+      'No units recorded for this variant in the active branch.';
+
+  @override
+  String get catalogUnitAvailable => 'Available';
+
+  @override
+  String get catalogUnitSold => 'Sold';
+
+  @override
+  String get catalogUnitRetired => 'Retired';
+
+  @override
+  String get catalogUnitLost => 'Lost';
+
+  @override
+  String get catalogUnitDamaged => 'Damaged';
+
+  @override
+  String get catalogUnitRented => 'Rented';
+
+  @override
+  String get catalogCheckOtherBranches => 'Check other branches';
+
+  @override
+  String get catalogCheckingOtherBranches => 'Checking...';
+
+  @override
+  String get catalogNoOtherBranches => 'No other active branches found.';
+
+  @override
+  String get catalogErrorOtherBranchesOffline =>
+      'Could not check other branches right now. Check your internet connection.';
+
+  @override
+  String get catalogAllSizes => 'All sizes';
+
+  @override
+  String get catalogRentableOnly => 'Rentable only';
+
+  @override
+  String get catalogColors => 'Colors';
+
+  @override
+  String get catalogRetry => 'Retry';
+
+  @override
+  String catalogErrorDuplicateColor(String name) {
+    return 'Color $name already exists in the catalog.';
+  }
+
+  @override
+  String catalogErrorDuplicateBarcode(String barcode) {
+    return 'Barcode $barcode is already assigned to another unit.';
+  }
+
+  @override
+  String get catalogErrorDeviceNotProvisioned =>
+      'Register this device in Settings first before generating barcodes or seeding starter products.';
+
+  @override
+  String get catalogErrorNotFound =>
+      'The requested catalog item was not found.';
+
+  @override
+  String get catalogErrorRequiredField =>
+      'Please complete the required fields.';
+
+  @override
+  String get catalogErrorStorageFull =>
+      'Device storage is full and catalog changes cannot be saved.';
+
+  @override
+  String get catalogErrorDatabase =>
+      'Could not read or save catalog data locally.';
+
+  @override
+  String get catalogErrorGeneric =>
+      'Could not load catalog data. Please try again.';
 }

@@ -11,7 +11,8 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/cashier/presentation/cubit/cashier_cubit.dart';
 import '../../features/cashier/presentation/cashier_screen.dart';
 import '../../features/cashier/presentation/product_picker_screen.dart';
-import '../../features/catalog/demo_catalog.dart';
+import '../../features/catalog/presentation/cubit/catalog_browser_cubit.dart';
+import '../../features/catalog/presentation/cubit/product_details_cubit.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/home/presentation/product_details_screen.dart';
 import '../../features/playground/presentation/playground_screen.dart';
@@ -48,20 +49,24 @@ GoRouter createAppRouter(AppConfig config, GetIt container) => GoRouter(
                 routes: [
                   GoRoute(
                     path: AppRoutes.home,
-                    builder: (_, _) => const HomeScreen(),
+                    builder: (_, _) => BlocProvider(
+                      create: (_) => container<CatalogBrowserCubit>(),
+                      child: const HomeScreen(),
+                    ),
                     routes: [
                       GoRoute(
                         name: AppRoutes.productName,
                         path: AppRoutes.productSegment,
                         builder: (_, state) {
-                          final code =
+                          final variantId =
                               state.pathParameters[AppRoutes.productCodeParam];
-                          final match = demoCatalog
-                              .where((p) => p.code == code)
-                              .firstOrNull;
-                          return match == null
-                              ? const _UnavailablePage()
-                              : ProductDetailsScreen(product: match);
+                          if (variantId == null || variantId.isEmpty) {
+                            return const _UnavailablePage();
+                          }
+                          return BlocProvider(
+                            create: (_) => container<ProductDetailsCubit>(),
+                            child: ProductDetailsScreen(variantId: variantId),
+                          );
                         },
                       ),
                     ],

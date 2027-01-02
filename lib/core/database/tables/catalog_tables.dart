@@ -25,6 +25,22 @@ class ProductCategories extends Table with TenantSyncColumns {
       ];
 }
 
+@TableIndex(name: 'idx_product_colors_org_name_search', columns: {#orgId, #nameSearch})
+class ProductColors extends Table with TenantSyncColumns {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get nameSearch => text()();
+  TextColumn get code => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+        {orgId, nameSearch},
+      ];
+}
+
 @TableIndex(name: 'idx_products_name_search', columns: {#nameSearch})
 @TableIndex(name: 'idx_products_category_id', columns: {#categoryId})
 class Products extends Table with TenantSyncColumns {

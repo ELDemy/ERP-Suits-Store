@@ -1288,6 +1288,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Device registered successfully'**
   String get syncRegisteredSuccess;
+
+  /// No description provided for @catalogSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to view catalog'**
+  String get catalogSignInTitle;
+
+  /// No description provided for @catalogSignInMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen displays products stored in the local database for your active branch.'**
+  String get catalogSignInMessage;
+
+  /// No description provided for @catalogEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No products yet'**
+  String get catalogEmptyTitle;
+
+  /// No description provided for @catalogEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed starter products locally, then push them to the cloud using Sync Now in Settings.'**
+  String get catalogEmptyMessage;
+
+  /// No description provided for @catalogSeedStarterAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed starter catalog'**
+  String get catalogSeedStarterAction;
+
+  /// No description provided for @catalogSeededMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} units locally. Run Sync Now in Settings to upload them.'**
+  String catalogSeededMessage(int count);
+
+  /// No description provided for @catalogAvailableCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Available: {count}'**
+  String catalogAvailableCount(int count);
+
+  /// No description provided for @catalogLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get catalogLowStock;
+
+  /// No description provided for @catalogUnitCodesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical units (barcodes)'**
+  String get catalogUnitCodesTitle;
+
+  /// No description provided for @catalogNoUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'No units recorded for this variant in the active branch.'**
+  String get catalogNoUnits;
+
+  /// No description provided for @catalogUnitAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get catalogUnitAvailable;
+
+  /// No description provided for @catalogUnitSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get catalogUnitSold;
+
+  /// No description provided for @catalogUnitRetired.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get catalogUnitRetired;
+
+  /// No description provided for @catalogUnitLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get catalogUnitLost;
+
+  /// No description provided for @catalogUnitDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged'**
+  String get catalogUnitDamaged;
+
+  /// No description provided for @catalogUnitRented.
+  ///
+  /// In en, this message translates to:
+  /// **'Rented'**
+  String get catalogUnitRented;
+
+  /// No description provided for @catalogCheckOtherBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'Check other branches'**
+  String get catalogCheckOtherBranches;
+
+  /// No description provided for @catalogCheckingOtherBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking...'**
+  String get catalogCheckingOtherBranches;
+
+  /// No description provided for @catalogNoOtherBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'No other active branches found.'**
+  String get catalogNoOtherBranches;
+
+  /// No description provided for @catalogErrorOtherBranchesOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check other branches right now. Check your internet connection.'**
+  String get catalogErrorOtherBranchesOffline;
+
+  /// No description provided for @catalogAllSizes.
+  ///
+  /// In en, this message translates to:
+  /// **'All sizes'**
+  String get catalogAllSizes;
+
+  /// No description provided for @catalogRentableOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Rentable only'**
+  String get catalogRentableOnly;
+
+  /// No description provided for @catalogColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors'**
+  String get catalogColors;
+
+  /// No description provided for @catalogRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get catalogRetry;
+
+  /// No description provided for @catalogErrorDuplicateColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color {name} already exists in the catalog.'**
+  String catalogErrorDuplicateColor(String name);
+
+  /// No description provided for @catalogErrorDuplicateBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode {barcode} is already assigned to another unit.'**
+  String catalogErrorDuplicateBarcode(String barcode);
+
+  /// No description provided for @catalogErrorDeviceNotProvisioned.
+  ///
+  /// In en, this message translates to:
+  /// **'Register this device in Settings first before generating barcodes or seeding starter products.'**
+  String get catalogErrorDeviceNotProvisioned;
+
+  /// No description provided for @catalogErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The requested catalog item was not found.'**
+  String get catalogErrorNotFound;
+
+  /// No description provided for @catalogErrorRequiredField.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete the required fields.'**
+  String get catalogErrorRequiredField;
+
+  /// No description provided for @catalogErrorStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Device storage is full and catalog changes cannot be saved.'**
+  String get catalogErrorStorageFull;
+
+  /// No description provided for @catalogErrorDatabase.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read or save catalog data locally.'**
+  String get catalogErrorDatabase;
+
+  /// No description provided for @catalogErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load catalog data. Please try again.'**
+  String get catalogErrorGeneric;
 }
 
 class _AppLocalizationsDelegate

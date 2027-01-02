@@ -11,6 +11,7 @@ import '../../../features/cashbox/data/datasources/cash_session_local_datasource
 import '../../../features/cashbox/data/repositories/cash_session_repository_impl.dart';
 import '../../../features/cashbox/domain/repositories/cash_session_repository.dart';
 import '../../../features/catalog/data/datasources/catalog_local_datasource.dart';
+import '../../../features/catalog/data/datasources/catalog_remote_datasource.dart';
 import '../../../features/catalog/data/repositories/catalog_repository_impl.dart';
 import '../../../features/catalog/domain/repositories/catalog_repository.dart';
 import '../../../features/customers/data/datasources/customer_local_datasource.dart';
@@ -43,6 +44,9 @@ void registerRepositoryModule(GetIt container) {
       container<CatalogLocalDataSource>(),
       container<OutboxWriter>(),
       container<LocalSequenceService>(),
+      remote: container.isRegistered<CatalogRemoteDataSource>()
+          ? container<CatalogRemoteDataSource>()
+          : null,
     ),
   );
   container.registerLazySingleton<PaymentRepository>(

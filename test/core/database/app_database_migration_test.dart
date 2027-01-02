@@ -134,9 +134,9 @@ class _LegacyV3Db extends GeneratedDatabase {
 }
 
 void main() {
-  test('upgrades v3 SQLite schema to v4 dropping employees PIN columns and clearing old PINs',
+  test('upgrades v3 SQLite schema to v5 dropping employees PIN columns, clearing old PINs, and creating product_colors',
       () async {
-    final tempDir = await Directory.systemTemp.createTemp('erp_v3_v4_test_');
+    final tempDir = await Directory.systemTemp.createTemp('erp_v3_v5_test_');
     addTearDown(() async {
       if (await tempDir.exists()) {
         await tempDir.delete(recursive: true);
@@ -156,6 +156,11 @@ void main() {
     expect(colNames, isNot(contains('pin_hash')));
     expect(colNames, isNot(contains('pin_salt')));
     expect(colNames, contains('username'));
+
+    final colorColumns =
+        await db.customSelect('PRAGMA table_info(product_colors)').get();
+    final colorColNames = colorColumns.map((r) => r.read<String>('name')).toList();
+    expect(colorColNames, containsAll(['id', 'org_id', 'name', 'name_search', 'code']));
 
     final empRows = await db.select(db.employees).get();
     expect(empRows, hasLength(1));

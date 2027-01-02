@@ -16,6 +16,8 @@ import '../../../features/cashbox/data/datasources/cash_session_local_datasource
 import '../../../features/catalog/data/daos/catalog_dao.dart';
 import '../../../features/catalog/data/datasources/catalog_local_datasource.dart';
 import '../../../features/catalog/data/datasources/catalog_local_datasource_impl.dart';
+import '../../../features/catalog/data/datasources/catalog_remote_datasource.dart';
+import '../../../features/catalog/data/datasources/supabase_catalog_remote_datasource_impl.dart';
 import '../../../features/customers/data/daos/customer_dao.dart';
 import '../../../features/customers/data/datasources/customer_local_datasource.dart';
 import '../../../features/customers/data/datasources/customer_local_datasource_impl.dart';
@@ -64,6 +66,9 @@ void registerDataSourceModule(
   if (supabaseClient != null) {
     container.registerLazySingleton<AuthRemoteDataSource>(
       () => SupabaseAuthRemoteDataSourceImpl(supabaseClient),
+    );
+    container.registerLazySingleton<CatalogRemoteDataSource>(
+      () => SupabaseCatalogRemoteDataSourceImpl(supabaseClient),
     );
   }
 }

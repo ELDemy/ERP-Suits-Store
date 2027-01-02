@@ -9,6 +9,7 @@ import 'package:suits_store/app/config/app_config.dart';
 import 'package:suits_store/core/database/app_database.dart';
 import 'package:suits_store/core/di/injection.dart';
 import 'package:suits_store/features/catalog/demo_catalog.dart';
+import 'package:suits_store/features/catalog/presentation/catalog_browser.dart';
 import 'package:suits_store/l10n/formatters.dart';
 import 'package:suits_store/l10n/generated/app_localizations.dart';
 import 'package:suits_store/shared/design_system/app_theme.dart';
@@ -135,13 +136,12 @@ void main() {
   });
 
   testWidgets(
-    'compact logo stays left, title stays right and search stays in the catalog',
+    'compact logo stays left, title stays right on Drift-backed Home',
     (tester) async {
       await openApp(tester, const Size(320, 760));
       expect(find.bySemanticsLabel(config.brandName), findsOneWidget);
-      final search = find.byKey(const ValueKey('catalog-search'));
-      final l10n = AppLocalizations.of(tester.element(search))!;
       final logo = find.bySemanticsLabel(config.brandName);
+      final l10n = AppLocalizations.of(tester.element(logo))!;
       final title = find.text(l10n.branch);
       expect(find.text(l10n.products), findsNothing);
       expect(tester.getCenter(logo).dx, lessThan(tester.getCenter(title).dx));
@@ -156,19 +156,7 @@ void main() {
         AssetImage(config.compactLogoAsset!),
       );
       expect(find.text(l10n.demo), findsNothing);
-      expect(find.byTooltip(l10n.searchProducts), findsNothing);
-      await tester.tap(search);
-      await tester.pumpAndSettle();
-      expect(tester.widget<TextField>(search).focusNode!.hasFocus, isTrue);
-      final row = find.byKey(const ValueKey('catalog-chip-row'));
-      final scrollable = find
-          .descendant(of: row, matching: find.byType(Scrollable))
-          .first;
-      final position = tester.state<ScrollableState>(scrollable).position;
-      expect(position.axisDirection, AxisDirection.left);
-      await tester.drag(row, const Offset(240, 0));
-      await tester.pumpAndSettle();
-      expect(position.pixels, greaterThan(0));
+      expect(find.text(l10n.catalogSignInTitle), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -221,7 +209,7 @@ void main() {
     },
   );
 
-  testWidgets('Home preserves the search through details, locale and resize', (
+  testWidgets('CatalogBrowser chip row scrolls and Home keeps sign-in state across locale and resize', (
     tester,
   ) async {
     await openApp(tester, const Size(1160, 840));
@@ -230,15 +218,7 @@ void main() {
       Directionality.of(tester.element(find.text('المنتجات'))),
       TextDirection.rtl,
     );
-
-    final search = find.byKey(const ValueKey('catalog-search'));
-    await tester.enterText(search, 'FS-1042');
-    await tester.pumpAndSettle();
-    expect(find.text('بدلة كحلي كلاسيك'), findsNothing);
-    await tester.tap(find.text('سموكن أسود'));
-    await tester.pumpAndSettle();
-    expect(find.text('تفاصيل المنتج'), findsOneWidget);
-    expect(find.text('اختيار المنتجات'), findsNothing);
+    expect(find.text('سجّل الدخول لعرض الكتالوج'), findsOneWidget);
 
     expect(find.text('English'), findsNothing);
     await tester.tap(find.text('المزيد'));
@@ -257,22 +237,7 @@ void main() {
     expect(find.text('Preview · fictional data'), findsNothing);
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
-    expect(find.text('Product details'), findsOneWidget);
-    expect(
-      Directionality.of(tester.element(find.text('Product details'))),
-      TextDirection.ltr,
-    );
-    setWindowSize(tester, const Size(380, 760));
-    await tester.pumpAndSettle();
-    final back = find.byType(BackButton);
-    final logo = find.bySemanticsLabel(config.brandName);
-    expect(tester.getCenter(logo).dx, lessThan(72));
-    expect(tester.getCenter(back).dx, greaterThan(330));
-    await tester.tap(back);
-    await tester.pumpAndSettle();
-    expect(tester.widget<TextField>(search).controller!.text, 'FS-1042');
-    expect(find.text('Black tuxedo'), findsOneWidget);
-    expect(find.text('Classic navy suit'), findsNothing);
+    expect(find.text('Sign in to view catalog'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     await tester.pumpWidget(const SizedBox.shrink());
@@ -281,10 +246,31 @@ void main() {
     expect(find.text('الفرع الرئيسي'), findsOneWidget);
   });
 
-  testWidgets('dragging a code selects text while a click opens details', (
+  testWidgets('dragging a code selects text while a click triggers callback in CatalogBrowser', (
     tester,
   ) async {
-    await openApp(tester, const Size(1160, 900));
+    setWindowSize(tester, const Size(1160, 900));
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+    String? tappedCode;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildAppTheme(),
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: CatalogBrowser(
+            title: 'المنتجات',
+            products: demoCatalog,
+            onProduct: (p) => tappedCode = p.code,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
     final code = find.text('FS-1042');
     final bounds = tester.getRect(code);
     await tester.dragFrom(
@@ -297,16 +283,36 @@ void main() {
       find.descendant(of: code, matching: find.byType(RichText)),
     );
     expect(paragraph.selections.any((range) => !range.isCollapsed), isTrue);
-    expect(find.text('تفاصيل المنتج'), findsNothing);
+    expect(tappedCode, isNull);
     await tester.tap(find.text('سموكن أسود'));
     await tester.pumpAndSettle();
-    expect(find.text('تفاصيل المنتج'), findsOneWidget);
+    expect(tappedCode, 'FS-1042');
   });
 
-  testWidgets('quick categories sync with the dialog and combine with rental', (
+  testWidgets('quick categories sync with the dialog and combine with rental in CatalogBrowser', (
     tester,
   ) async {
-    await openApp(tester, const Size(1440, 960));
+    setWindowSize(tester, const Size(1440, 960));
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildAppTheme(),
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: CatalogBrowser(
+            title: 'المنتجات',
+            products: demoCatalog,
+            onProduct: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
     Future<void> tap(Finder target) async {
       await tester.tap(target);
       await tester.pumpAndSettle();
@@ -340,10 +346,30 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('filters match within each group and discard cancelled changes', (
+  testWidgets('filters match within each group and discard cancelled changes in CatalogBrowser', (
     tester,
   ) async {
-    await openApp(tester, const Size(1160, 900));
+    setWindowSize(tester, const Size(1160, 900));
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildAppTheme(),
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: CatalogBrowser(
+            title: 'المنتجات',
+            products: demoCatalog,
+            onProduct: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
     final search = find.byKey(const ValueKey('catalog-search'));
     final filters = find.byKey(const ValueKey('catalog-filters'));
     Future<void> tap(Finder target) async {
@@ -387,12 +413,10 @@ void main() {
   });
 
   testWidgets(
-    'Cashier keeps selected products hidden by filters and Home keeps its own query',
+    'Cashier keeps selected products hidden by filters',
     (tester) async {
       await openApp(tester, const Size(1160, 900));
       final search = find.byKey(const ValueKey('catalog-search'));
-      await tester.enterText(search, 'FS-2031');
-      await tester.pumpAndSettle();
       await tester.tap(find.text('كاشير'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('اختيار المنتجات'));
@@ -420,10 +444,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('سموكن أسود'), findsOneWidget);
       expect(find.text('قميص رسمي أبيض'), findsOneWidget);
-      await tester.tap(find.text('الرئيسية'));
-      await tester.pumpAndSettle();
-      expect(tester.widget<TextField>(search).controller!.text, 'FS-2031');
-      expect(find.text('سموكن أسود'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

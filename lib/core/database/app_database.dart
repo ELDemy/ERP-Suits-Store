@@ -34,6 +34,7 @@ part 'app_database.g.dart';
     EmployeePermissionOverrides,
     // Group B — Catalog, Physical Units & Stock Audit
     ProductCategories,
+    ProductColors,
     Products,
     ProductVariants,
     PhysicalUnits,
@@ -74,7 +75,7 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.inMemory() => AppDatabase(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -92,6 +93,9 @@ class AppDatabase extends _$AppDatabase {
             // Clear legacy 4-6 digit PIN hashes so they can never be mistaken
             // for offline password verifiers.
             await delete(localAuthPins).go();
+          }
+          if (from < 5) {
+            await m.createTable(productColors);
           }
         },
         beforeOpen: (details) async {

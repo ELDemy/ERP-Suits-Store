@@ -6,6 +6,7 @@ part of 'catalog_dao.dart';
 mixin _$CatalogDaoMixin on DatabaseAccessor<AppDatabase> {
   $ProductCategoriesTable get productCategories =>
       attachedDatabase.productCategories;
+  $ProductColorsTable get productColors => attachedDatabase.productColors;
   $ProductsTable get products => attachedDatabase.products;
   $ProductVariantsTable get productVariants => attachedDatabase.productVariants;
   $BranchesTable get branches => attachedDatabase.branches;
@@ -27,6 +28,8 @@ class CatalogDaoManager {
         _db.attachedDatabase,
         _db.productCategories,
       );
+  $$ProductColorsTableTableManager get productColors =>
+      $$ProductColorsTableTableManager(_db.attachedDatabase, _db.productColors);
   $$ProductsTableTableManager get products =>
       $$ProductsTableTableManager(_db.attachedDatabase, _db.products);
   $$ProductVariantsTableTableManager get productVariants =>

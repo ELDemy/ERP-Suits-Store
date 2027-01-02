@@ -23,6 +23,7 @@ Other briefs referencing this feature include [RNT-01 Availability](RNT-01-avail
 - Both rental and sale units (including accessories) share the unique barcode-format unit coding model (manual entry, scan, or auto-generate), while rental-specific history, condition, cleaning, and revenue per piece stay tracked on rental pieces.
 - Products are **sellable by default** and optionally marked `is_rentable` with a rental price. A **rental booking/invoice cannot be converted to a sale invoice** — buying an item requires creating a new sale invoice.
 - **No hard deletes:** business records and physical units use explicit status (`available`, `sold`, `retired`, `lost`, `damaged_out_of_service`) plus `archived_at` soft-archive so `sync_seq` always propagates removals and past history stays intact.
+- **Product details unit list & other branches (January 2027):** show **only `available` units** for the active branch by default (hide `sold`, `retired`, `lost`, `damaged_out_of_service`), flag currently handed-over rental units as **Rented**, and provide a **Check other branches** button available to **all authenticated org staff** via read-only `SECURITY DEFINER` RPC `get_other_branch_unit_counts(p_variant_id UUID)` (`0009_other_branch_unit_counts.sql`, returning only `(branch_id, branch_name, available_count)` — no barcodes, orders, cash, or customer data). Falls back to local Drift for staff with `can_view_all_branches` when offline.
 
 ## Questions for the implementation discussion
 

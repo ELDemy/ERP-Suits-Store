@@ -15,13 +15,25 @@ import '../../../features/cashbox/domain/usecases/close_cash_session_usecase.dar
 import '../../../features/cashbox/domain/usecases/compute_expected_cash_usecase.dart';
 import '../../../features/cashbox/domain/usecases/open_cash_session_usecase.dart';
 import '../../../features/catalog/domain/repositories/catalog_repository.dart';
+import '../../../features/catalog/domain/usecases/archive_product_usecase.dart';
+import '../../../features/catalog/domain/usecases/archive_variant_usecase.dart';
 import '../../../features/catalog/domain/usecases/change_unit_status_usecase.dart';
 import '../../../features/catalog/domain/usecases/create_category_usecase.dart';
+import '../../../features/catalog/domain/usecases/create_color_usecase.dart';
 import '../../../features/catalog/domain/usecases/create_physical_unit_usecase.dart';
 import '../../../features/catalog/domain/usecases/create_product_usecase.dart';
 import '../../../features/catalog/domain/usecases/create_variant_usecase.dart';
 import '../../../features/catalog/domain/usecases/find_unit_by_barcode_usecase.dart';
 import '../../../features/catalog/domain/usecases/get_available_units_for_variant_usecase.dart';
+import '../../../features/catalog/domain/usecases/get_other_branch_unit_counts_usecase.dart';
+import '../../../features/catalog/domain/usecases/get_unit_movements_usecase.dart';
+import '../../../features/catalog/domain/usecases/get_variant_details_usecase.dart';
+import '../../../features/catalog/domain/usecases/list_categories_usecase.dart';
+import '../../../features/catalog/domain/usecases/list_colors_usecase.dart';
+import '../../../features/catalog/domain/usecases/list_variant_cards_usecase.dart';
+import '../../../features/catalog/domain/usecases/seed_starter_catalog_usecase.dart';
+import '../../../features/catalog/domain/usecases/update_product_usecase.dart';
+import '../../../features/catalog/domain/usecases/update_variant_usecase.dart';
 import '../../../features/customers/domain/repositories/customer_repository.dart';
 import '../../../features/customers/domain/usecases/archive_customer_usecase.dart';
 import '../../../features/customers/domain/usecases/create_customer_usecase.dart';
@@ -76,10 +88,37 @@ void registerUseCaseModule(GetIt container) {
     () => CreateCategoryUseCase(container<CatalogRepository>()),
   );
   container.registerFactory(
+    () => ListCategoriesUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => CreateColorUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => ListColorsUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
     () => CreateProductUseCase(container<CatalogRepository>()),
   );
   container.registerFactory(
+    () => UpdateProductUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => ArchiveProductUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
     () => CreateVariantUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => UpdateVariantUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => ArchiveVariantUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => ListVariantCardsUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => GetVariantDetailsUseCase(container<CatalogRepository>()),
   );
   container.registerFactory(
     () => CreatePhysicalUnitUseCase(container<CatalogRepository>()),
@@ -92,6 +131,15 @@ void registerUseCaseModule(GetIt container) {
   );
   container.registerFactory(
     () => GetAvailableUnitsForVariantUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => GetOtherBranchUnitCountsUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => GetUnitMovementsUseCase(container<CatalogRepository>()),
+  );
+  container.registerFactory(
+    () => SeedStarterCatalogUseCase(container<CatalogRepository>()),
   );
 
   // Payments

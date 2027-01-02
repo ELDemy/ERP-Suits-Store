@@ -6,6 +6,7 @@ library;
 enum SyncEntity {
   customer('customer'),
   category('category'),
+  color('color'),
   product('product'),
   variant('variant'),
   unit('unit'),
@@ -32,6 +33,7 @@ abstract final class SyncRpcNames {
   static const archiveCustomer = 'archive_customer';
 
   static const upsertProductCategory = 'upsert_product_category';
+  static const upsertProductColor = 'upsert_product_color';
   static const upsertProduct = 'upsert_product';
   static const upsertProductVariant = 'upsert_product_variant';
   static const createPhysicalUnit = 'create_physical_unit';
@@ -55,9 +57,10 @@ abstract final class SyncRpcNames {
 
   static const upsertAttachmentMetadata = 'upsert_attachment_metadata';
 
-  // Sync control RPCs (not enqueued in local_outbox_ops)
+  // Sync control & read-only cross-branch RPCs (not enqueued in local_outbox_ops)
   static const registerDevice = 'register_device';
   static const pullChanges = 'pull_changes';
+  static const getOtherBranchUnitCounts = 'get_other_branch_unit_counts';
 }
 
 /// Canonical Supabase RPC parameter names.
@@ -69,6 +72,7 @@ abstract final class SyncRpcParams {
   static const platform = 'p_platform';
   static const lastPulledSeq = 'p_last_pulled_seq';
   static const branchId = 'p_branch_id';
+  static const variantId = 'p_variant_id';
 }
 
 /// Parent-before-child table order returned by `pull_changes`.
@@ -79,6 +83,7 @@ abstract final class SyncTableNames {
   static const rolePermissions = 'role_permissions';
   static const employees = 'employees';
   static const productCategories = 'product_categories';
+  static const productColors = 'product_colors';
   static const products = 'products';
   static const productVariants = 'product_variants';
   static const customers = 'customers';
@@ -102,6 +107,7 @@ abstract final class SyncTableNames {
     rolePermissions,
     employees,
     productCategories,
+    productColors,
     products,
     productVariants,
     customers,
@@ -147,7 +153,10 @@ abstract final class SyncPayloadKeys {
   static const nameEn = 'name_en';
   static const codePrefix = 'code_prefix';
   static const pieceChecklistJson = 'piece_checklist_json';
+  static const code = 'code';
   static const categoryId = 'category_id';
+  static const brand = 'brand';
+  static const description = 'description';
   static const isRentable = 'is_rentable';
   static const purchasePrice = 'purchase_price';
   static const wholesalePrice = 'wholesale_price';

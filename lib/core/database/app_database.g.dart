@@ -5891,6 +5891,713 @@ class ProductCategoriesCompanion extends UpdateCompanion<ProductCategory> {
   }
 }
 
+class $ProductColorsTable extends ProductColors
+    with TableInfo<$ProductColorsTable, ProductColor> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProductColorsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _orgIdMeta = const VerificationMeta('orgId');
+  @override
+  late final GeneratedColumn<String> orgId = GeneratedColumn<String>(
+    'org_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _editedAtMeta = const VerificationMeta(
+    'editedAt',
+  );
+  @override
+  late final GeneratedColumn<String> editedAt = GeneratedColumn<String>(
+    'edited_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<String> archivedAt = GeneratedColumn<String>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncSeqMeta = const VerificationMeta(
+    'syncSeq',
+  );
+  @override
+  late final GeneratedColumn<int> syncSeq = GeneratedColumn<int>(
+    'sync_seq',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _createdByMeta = const VerificationMeta(
+    'createdBy',
+  );
+  @override
+  late final GeneratedColumn<String> createdBy = GeneratedColumn<String>(
+    'created_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedByMeta = const VerificationMeta(
+    'updatedBy',
+  );
+  @override
+  late final GeneratedColumn<String> updatedBy = GeneratedColumn<String>(
+    'updated_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameSearchMeta = const VerificationMeta(
+    'nameSearch',
+  );
+  @override
+  late final GeneratedColumn<String> nameSearch = GeneratedColumn<String>(
+    'name_search',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  @override
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+    'code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    orgId,
+    createdAt,
+    editedAt,
+    archivedAt,
+    syncSeq,
+    createdBy,
+    updatedBy,
+    deviceId,
+    id,
+    name,
+    nameSearch,
+    code,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'product_colors';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProductColor> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('org_id')) {
+      context.handle(
+        _orgIdMeta,
+        orgId.isAcceptableOrUnknown(data['org_id']!, _orgIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_orgIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('edited_at')) {
+      context.handle(
+        _editedAtMeta,
+        editedAt.isAcceptableOrUnknown(data['edited_at']!, _editedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_editedAtMeta);
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
+    if (data.containsKey('sync_seq')) {
+      context.handle(
+        _syncSeqMeta,
+        syncSeq.isAcceptableOrUnknown(data['sync_seq']!, _syncSeqMeta),
+      );
+    }
+    if (data.containsKey('created_by')) {
+      context.handle(
+        _createdByMeta,
+        createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta),
+      );
+    }
+    if (data.containsKey('updated_by')) {
+      context.handle(
+        _updatedByMeta,
+        updatedBy.isAcceptableOrUnknown(data['updated_by']!, _updatedByMeta),
+      );
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('name_search')) {
+      context.handle(
+        _nameSearchMeta,
+        nameSearch.isAcceptableOrUnknown(data['name_search']!, _nameSearchMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameSearchMeta);
+    }
+    if (data.containsKey('code')) {
+      context.handle(
+        _codeMeta,
+        code.isAcceptableOrUnknown(data['code']!, _codeMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {orgId, nameSearch},
+  ];
+  @override
+  ProductColor map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProductColor(
+      orgId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}org_id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      editedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}edited_at'],
+      )!,
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}archived_at'],
+      ),
+      syncSeq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sync_seq'],
+      )!,
+      createdBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_by'],
+      ),
+      updatedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_by'],
+      ),
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      nameSearch: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name_search'],
+      )!,
+      code: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}code'],
+      ),
+    );
+  }
+
+  @override
+  $ProductColorsTable createAlias(String alias) {
+    return $ProductColorsTable(attachedDatabase, alias);
+  }
+}
+
+class ProductColor extends DataClass implements Insertable<ProductColor> {
+  final String orgId;
+  final String createdAt;
+  final String editedAt;
+  final String? archivedAt;
+  final int syncSeq;
+  final String? createdBy;
+  final String? updatedBy;
+  final String? deviceId;
+  final String id;
+  final String name;
+  final String nameSearch;
+  final String? code;
+  const ProductColor({
+    required this.orgId,
+    required this.createdAt,
+    required this.editedAt,
+    this.archivedAt,
+    required this.syncSeq,
+    this.createdBy,
+    this.updatedBy,
+    this.deviceId,
+    required this.id,
+    required this.name,
+    required this.nameSearch,
+    this.code,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['org_id'] = Variable<String>(orgId);
+    map['created_at'] = Variable<String>(createdAt);
+    map['edited_at'] = Variable<String>(editedAt);
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<String>(archivedAt);
+    }
+    map['sync_seq'] = Variable<int>(syncSeq);
+    if (!nullToAbsent || createdBy != null) {
+      map['created_by'] = Variable<String>(createdBy);
+    }
+    if (!nullToAbsent || updatedBy != null) {
+      map['updated_by'] = Variable<String>(updatedBy);
+    }
+    if (!nullToAbsent || deviceId != null) {
+      map['device_id'] = Variable<String>(deviceId);
+    }
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['name_search'] = Variable<String>(nameSearch);
+    if (!nullToAbsent || code != null) {
+      map['code'] = Variable<String>(code);
+    }
+    return map;
+  }
+
+  ProductColorsCompanion toCompanion(bool nullToAbsent) {
+    return ProductColorsCompanion(
+      orgId: Value(orgId),
+      createdAt: Value(createdAt),
+      editedAt: Value(editedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
+      syncSeq: Value(syncSeq),
+      createdBy: createdBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdBy),
+      updatedBy: updatedBy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(updatedBy),
+      deviceId: deviceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deviceId),
+      id: Value(id),
+      name: Value(name),
+      nameSearch: Value(nameSearch),
+      code: code == null && nullToAbsent ? const Value.absent() : Value(code),
+    );
+  }
+
+  factory ProductColor.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProductColor(
+      orgId: serializer.fromJson<String>(json['orgId']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      editedAt: serializer.fromJson<String>(json['editedAt']),
+      archivedAt: serializer.fromJson<String?>(json['archivedAt']),
+      syncSeq: serializer.fromJson<int>(json['syncSeq']),
+      createdBy: serializer.fromJson<String?>(json['createdBy']),
+      updatedBy: serializer.fromJson<String?>(json['updatedBy']),
+      deviceId: serializer.fromJson<String?>(json['deviceId']),
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      nameSearch: serializer.fromJson<String>(json['nameSearch']),
+      code: serializer.fromJson<String?>(json['code']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'orgId': serializer.toJson<String>(orgId),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'editedAt': serializer.toJson<String>(editedAt),
+      'archivedAt': serializer.toJson<String?>(archivedAt),
+      'syncSeq': serializer.toJson<int>(syncSeq),
+      'createdBy': serializer.toJson<String?>(createdBy),
+      'updatedBy': serializer.toJson<String?>(updatedBy),
+      'deviceId': serializer.toJson<String?>(deviceId),
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'nameSearch': serializer.toJson<String>(nameSearch),
+      'code': serializer.toJson<String?>(code),
+    };
+  }
+
+  ProductColor copyWith({
+    String? orgId,
+    String? createdAt,
+    String? editedAt,
+    Value<String?> archivedAt = const Value.absent(),
+    int? syncSeq,
+    Value<String?> createdBy = const Value.absent(),
+    Value<String?> updatedBy = const Value.absent(),
+    Value<String?> deviceId = const Value.absent(),
+    String? id,
+    String? name,
+    String? nameSearch,
+    Value<String?> code = const Value.absent(),
+  }) => ProductColor(
+    orgId: orgId ?? this.orgId,
+    createdAt: createdAt ?? this.createdAt,
+    editedAt: editedAt ?? this.editedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
+    syncSeq: syncSeq ?? this.syncSeq,
+    createdBy: createdBy.present ? createdBy.value : this.createdBy,
+    updatedBy: updatedBy.present ? updatedBy.value : this.updatedBy,
+    deviceId: deviceId.present ? deviceId.value : this.deviceId,
+    id: id ?? this.id,
+    name: name ?? this.name,
+    nameSearch: nameSearch ?? this.nameSearch,
+    code: code.present ? code.value : this.code,
+  );
+  ProductColor copyWithCompanion(ProductColorsCompanion data) {
+    return ProductColor(
+      orgId: data.orgId.present ? data.orgId.value : this.orgId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      editedAt: data.editedAt.present ? data.editedAt.value : this.editedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
+      syncSeq: data.syncSeq.present ? data.syncSeq.value : this.syncSeq,
+      createdBy: data.createdBy.present ? data.createdBy.value : this.createdBy,
+      updatedBy: data.updatedBy.present ? data.updatedBy.value : this.updatedBy,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      nameSearch: data.nameSearch.present
+          ? data.nameSearch.value
+          : this.nameSearch,
+      code: data.code.present ? data.code.value : this.code,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProductColor(')
+          ..write('orgId: $orgId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('editedAt: $editedAt, ')
+          ..write('archivedAt: $archivedAt, ')
+          ..write('syncSeq: $syncSeq, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('nameSearch: $nameSearch, ')
+          ..write('code: $code')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    orgId,
+    createdAt,
+    editedAt,
+    archivedAt,
+    syncSeq,
+    createdBy,
+    updatedBy,
+    deviceId,
+    id,
+    name,
+    nameSearch,
+    code,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProductColor &&
+          other.orgId == this.orgId &&
+          other.createdAt == this.createdAt &&
+          other.editedAt == this.editedAt &&
+          other.archivedAt == this.archivedAt &&
+          other.syncSeq == this.syncSeq &&
+          other.createdBy == this.createdBy &&
+          other.updatedBy == this.updatedBy &&
+          other.deviceId == this.deviceId &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.nameSearch == this.nameSearch &&
+          other.code == this.code);
+}
+
+class ProductColorsCompanion extends UpdateCompanion<ProductColor> {
+  final Value<String> orgId;
+  final Value<String> createdAt;
+  final Value<String> editedAt;
+  final Value<String?> archivedAt;
+  final Value<int> syncSeq;
+  final Value<String?> createdBy;
+  final Value<String?> updatedBy;
+  final Value<String?> deviceId;
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String> nameSearch;
+  final Value<String?> code;
+  final Value<int> rowid;
+  const ProductColorsCompanion({
+    this.orgId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.editedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
+    this.syncSeq = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.nameSearch = const Value.absent(),
+    this.code = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProductColorsCompanion.insert({
+    required String orgId,
+    required String createdAt,
+    required String editedAt,
+    this.archivedAt = const Value.absent(),
+    this.syncSeq = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    required String id,
+    required String name,
+    required String nameSearch,
+    this.code = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : orgId = Value(orgId),
+       createdAt = Value(createdAt),
+       editedAt = Value(editedAt),
+       id = Value(id),
+       name = Value(name),
+       nameSearch = Value(nameSearch);
+  static Insertable<ProductColor> custom({
+    Expression<String>? orgId,
+    Expression<String>? createdAt,
+    Expression<String>? editedAt,
+    Expression<String>? archivedAt,
+    Expression<int>? syncSeq,
+    Expression<String>? createdBy,
+    Expression<String>? updatedBy,
+    Expression<String>? deviceId,
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? nameSearch,
+    Expression<String>? code,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (orgId != null) 'org_id': orgId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (editedAt != null) 'edited_at': editedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
+      if (syncSeq != null) 'sync_seq': syncSeq,
+      if (createdBy != null) 'created_by': createdBy,
+      if (updatedBy != null) 'updated_by': updatedBy,
+      if (deviceId != null) 'device_id': deviceId,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (nameSearch != null) 'name_search': nameSearch,
+      if (code != null) 'code': code,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProductColorsCompanion copyWith({
+    Value<String>? orgId,
+    Value<String>? createdAt,
+    Value<String>? editedAt,
+    Value<String?>? archivedAt,
+    Value<int>? syncSeq,
+    Value<String?>? createdBy,
+    Value<String?>? updatedBy,
+    Value<String?>? deviceId,
+    Value<String>? id,
+    Value<String>? name,
+    Value<String>? nameSearch,
+    Value<String?>? code,
+    Value<int>? rowid,
+  }) {
+    return ProductColorsCompanion(
+      orgId: orgId ?? this.orgId,
+      createdAt: createdAt ?? this.createdAt,
+      editedAt: editedAt ?? this.editedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
+      syncSeq: syncSeq ?? this.syncSeq,
+      createdBy: createdBy ?? this.createdBy,
+      updatedBy: updatedBy ?? this.updatedBy,
+      deviceId: deviceId ?? this.deviceId,
+      id: id ?? this.id,
+      name: name ?? this.name,
+      nameSearch: nameSearch ?? this.nameSearch,
+      code: code ?? this.code,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (orgId.present) {
+      map['org_id'] = Variable<String>(orgId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (editedAt.present) {
+      map['edited_at'] = Variable<String>(editedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<String>(archivedAt.value);
+    }
+    if (syncSeq.present) {
+      map['sync_seq'] = Variable<int>(syncSeq.value);
+    }
+    if (createdBy.present) {
+      map['created_by'] = Variable<String>(createdBy.value);
+    }
+    if (updatedBy.present) {
+      map['updated_by'] = Variable<String>(updatedBy.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (nameSearch.present) {
+      map['name_search'] = Variable<String>(nameSearch.value);
+    }
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProductColorsCompanion(')
+          ..write('orgId: $orgId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('editedAt: $editedAt, ')
+          ..write('archivedAt: $archivedAt, ')
+          ..write('syncSeq: $syncSeq, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('nameSearch: $nameSearch, ')
+          ..write('code: $code, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -23448,6 +24155,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $EmployeePermissionOverridesTable(this);
   late final $ProductCategoriesTable productCategories =
       $ProductCategoriesTable(this);
+  late final $ProductColorsTable productColors = $ProductColorsTable(this);
   late final $ProductsTable products = $ProductsTable(this);
   late final $ProductVariantsTable productVariants = $ProductVariantsTable(
     this,
@@ -23470,6 +24178,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $LocalAttachmentFilesTable localAttachmentFiles =
       $LocalAttachmentFilesTable(this);
   late final $LocalAuthPinsTable localAuthPins = $LocalAuthPinsTable(this);
+  late final Index idxProductColorsOrgNameSearch = Index(
+    'idx_product_colors_org_name_search',
+    'CREATE INDEX idx_product_colors_org_name_search ON product_colors (org_id, name_search)',
+  );
   late final Index idxProductsNameSearch = Index(
     'idx_products_name_search',
     'CREATE INDEX idx_products_name_search ON products (name_search)',
@@ -23589,6 +24301,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     employees,
     employeePermissionOverrides,
     productCategories,
+    productColors,
     products,
     productVariants,
     physicalUnits,
@@ -23607,6 +24320,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     localSyncState,
     localAttachmentFiles,
     localAuthPins,
+    idxProductColorsOrgNameSearch,
     idxProductsNameSearch,
     idxProductsCategoryId,
     idxPhysicalUnitsVariantStatus,
@@ -28614,6 +29328,352 @@ typedef $$ProductCategoriesTableProcessedTableManager =
       (ProductCategory, $$ProductCategoriesTableReferences),
       ProductCategory,
       PrefetchHooks Function({bool productsRefs})
+    >;
+typedef $$ProductColorsTableCreateCompanionBuilder =
+    ProductColorsCompanion Function({
+      required String orgId,
+      required String createdAt,
+      required String editedAt,
+      Value<String?> archivedAt,
+      Value<int> syncSeq,
+      Value<String?> createdBy,
+      Value<String?> updatedBy,
+      Value<String?> deviceId,
+      required String id,
+      required String name,
+      required String nameSearch,
+      Value<String?> code,
+      Value<int> rowid,
+    });
+typedef $$ProductColorsTableUpdateCompanionBuilder =
+    ProductColorsCompanion Function({
+      Value<String> orgId,
+      Value<String> createdAt,
+      Value<String> editedAt,
+      Value<String?> archivedAt,
+      Value<int> syncSeq,
+      Value<String?> createdBy,
+      Value<String?> updatedBy,
+      Value<String?> deviceId,
+      Value<String> id,
+      Value<String> name,
+      Value<String> nameSearch,
+      Value<String?> code,
+      Value<int> rowid,
+    });
+
+class $$ProductColorsTableFilterComposer
+    extends Composer<_$AppDatabase, $ProductColorsTable> {
+  $$ProductColorsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get orgId => $composableBuilder(
+    column: $table.orgId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get editedAt => $composableBuilder(
+    column: $table.editedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get syncSeq => $composableBuilder(
+    column: $table.syncSeq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nameSearch => $composableBuilder(
+    column: $table.nameSearch,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ProductColorsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ProductColorsTable> {
+  $$ProductColorsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get orgId => $composableBuilder(
+    column: $table.orgId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get editedAt => $composableBuilder(
+    column: $table.editedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get syncSeq => $composableBuilder(
+    column: $table.syncSeq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nameSearch => $composableBuilder(
+    column: $table.nameSearch,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ProductColorsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ProductColorsTable> {
+  $$ProductColorsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get orgId =>
+      $composableBuilder(column: $table.orgId, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get editedAt =>
+      $composableBuilder(column: $table.editedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get syncSeq =>
+      $composableBuilder(column: $table.syncSeq, builder: (column) => column);
+
+  GeneratedColumn<String> get createdBy =>
+      $composableBuilder(column: $table.createdBy, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedBy =>
+      $composableBuilder(column: $table.updatedBy, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get nameSearch => $composableBuilder(
+    column: $table.nameSearch,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
+}
+
+class $$ProductColorsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ProductColorsTable,
+          ProductColor,
+          $$ProductColorsTableFilterComposer,
+          $$ProductColorsTableOrderingComposer,
+          $$ProductColorsTableAnnotationComposer,
+          $$ProductColorsTableCreateCompanionBuilder,
+          $$ProductColorsTableUpdateCompanionBuilder,
+          (
+            ProductColor,
+            BaseReferences<_$AppDatabase, $ProductColorsTable, ProductColor>,
+          ),
+          ProductColor,
+          PrefetchHooks Function()
+        > {
+  $$ProductColorsTableTableManager(_$AppDatabase db, $ProductColorsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProductColorsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProductColorsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProductColorsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> orgId = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String> editedAt = const Value.absent(),
+                Value<String?> archivedAt = const Value.absent(),
+                Value<int> syncSeq = const Value.absent(),
+                Value<String?> createdBy = const Value.absent(),
+                Value<String?> updatedBy = const Value.absent(),
+                Value<String?> deviceId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> nameSearch = const Value.absent(),
+                Value<String?> code = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProductColorsCompanion(
+                orgId: orgId,
+                createdAt: createdAt,
+                editedAt: editedAt,
+                archivedAt: archivedAt,
+                syncSeq: syncSeq,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+                deviceId: deviceId,
+                id: id,
+                name: name,
+                nameSearch: nameSearch,
+                code: code,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String orgId,
+                required String createdAt,
+                required String editedAt,
+                Value<String?> archivedAt = const Value.absent(),
+                Value<int> syncSeq = const Value.absent(),
+                Value<String?> createdBy = const Value.absent(),
+                Value<String?> updatedBy = const Value.absent(),
+                Value<String?> deviceId = const Value.absent(),
+                required String id,
+                required String name,
+                required String nameSearch,
+                Value<String?> code = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProductColorsCompanion.insert(
+                orgId: orgId,
+                createdAt: createdAt,
+                editedAt: editedAt,
+                archivedAt: archivedAt,
+                syncSeq: syncSeq,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+                deviceId: deviceId,
+                id: id,
+                name: name,
+                nameSearch: nameSearch,
+                code: code,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProductColorsTable, ProductColor>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ProductColorsTable,
+                    ProductColor
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ProductColorsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ProductColorsTable,
+      ProductColor,
+      $$ProductColorsTableFilterComposer,
+      $$ProductColorsTableOrderingComposer,
+      $$ProductColorsTableAnnotationComposer,
+      $$ProductColorsTableCreateCompanionBuilder,
+      $$ProductColorsTableUpdateCompanionBuilder,
+      (
+        ProductColor,
+        BaseReferences<_$AppDatabase, $ProductColorsTable, ProductColor>,
+      ),
+      ProductColor,
+      PrefetchHooks Function()
     >;
 typedef $$ProductsTableCreateCompanionBuilder = ProductsCompanion Function({
   required String orgId,
@@ -42175,6 +43235,8 @@ class $AppDatabaseManager {
       );
   $$ProductCategoriesTableTableManager get productCategories =>
       $$ProductCategoriesTableTableManager(_db, _db.productCategories);
+  $$ProductColorsTableTableManager get productColors =>
+      $$ProductColorsTableTableManager(_db, _db.productColors);
   $$ProductsTableTableManager get products =>
       $$ProductsTableTableManager(_db, _db.products);
   $$ProductVariantsTableTableManager get productVariants =>

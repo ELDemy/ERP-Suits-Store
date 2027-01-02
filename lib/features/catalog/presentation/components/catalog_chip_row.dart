@@ -52,7 +52,7 @@ class CatalogChipRow extends StatelessWidget {
                 CatalogChip(
                   label: category.label(l10n),
                   icon: switch (category) {
-                    ProductCategory.suit => LucideIcons.briefcaseBusiness,
+                    ProductCategory.suit => LucideIcons.jacket,
                     ProductCategory.shirt => LucideIcons.shirt,
                     ProductCategory.shoe => LucideIcons.footprints,
                     ProductCategory.accessory => LucideIcons.watch,

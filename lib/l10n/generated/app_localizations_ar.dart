@@ -671,4 +671,115 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get syncRegisteredSuccess => 'تم تسجيل الجهاز بنجاح';
+
+  @override
+  String get catalogSignInTitle => 'سجّل الدخول لعرض الكتالوج';
+
+  @override
+  String get catalogSignInMessage =>
+      'يعرض هذا القسم المنتجات المحفوظة في قاعدة البيانات المحلية للفرع النشط.';
+
+  @override
+  String get catalogEmptyTitle => 'لا توجد منتجات بعد';
+
+  @override
+  String get catalogEmptyMessage =>
+      'يمكنك إضافة بيانات بداية تجريبية محليًا ثم مزامنتها مع السحابة من شاشة الإعدادات.';
+
+  @override
+  String get catalogSeedStarterAction => 'إضافة بيانات بداية';
+
+  @override
+  String catalogSeededMessage(int count) {
+    return 'تمت إضافة $count قطعة محليًا. يمكنك الآن الضغط على مزامنة الآن لرفعها.';
+  }
+
+  @override
+  String catalogAvailableCount(int count) {
+    return 'المتاح: $count';
+  }
+
+  @override
+  String get catalogLowStock => 'مخزون منخفض';
+
+  @override
+  String get catalogUnitCodesTitle => 'القطع المتوفرة (الباركود)';
+
+  @override
+  String get catalogNoUnits => 'لا توجد قطع مسجلة لهذا الصنف في الفرع النشط.';
+
+  @override
+  String get catalogUnitAvailable => 'متاح';
+
+  @override
+  String get catalogUnitSold => 'مباع';
+
+  @override
+  String get catalogUnitRetired => 'مستبعد';
+
+  @override
+  String get catalogUnitLost => 'مفقود';
+
+  @override
+  String get catalogUnitDamaged => 'تالف';
+
+  @override
+  String get catalogUnitRented => 'مؤجر';
+
+  @override
+  String get catalogCheckOtherBranches => 'فحص الفروع الأخرى';
+
+  @override
+  String get catalogCheckingOtherBranches => 'جارٍ الفحص...';
+
+  @override
+  String get catalogNoOtherBranches => 'لا توجد فروع أخرى نشطة لعرضها.';
+
+  @override
+  String get catalogErrorOtherBranchesOffline =>
+      'تعذر فحص الفروع الأخرى حاليًا. تحقق من الاتصال بالإنترنت.';
+
+  @override
+  String get catalogAllSizes => 'كل المقاسات';
+
+  @override
+  String get catalogRentableOnly => 'إيجار فقط';
+
+  @override
+  String get catalogColors => 'الألوان';
+
+  @override
+  String get catalogRetry => 'إعادة المحاولة';
+
+  @override
+  String catalogErrorDuplicateColor(String name) {
+    return 'اللون $name موجود بالفعل في الكتالوج.';
+  }
+
+  @override
+  String catalogErrorDuplicateBarcode(String barcode) {
+    return 'الباركود $barcode مستخدم بالفعل لقطعة أخرى.';
+  }
+
+  @override
+  String get catalogErrorDeviceNotProvisioned =>
+      'يرجى تسجيل الجهاز من الإعدادات أولًا قبل إنشاء باركودات أو بيانات بداية.';
+
+  @override
+  String get catalogErrorNotFound => 'تعذر العثور على الصنف المطلوب.';
+
+  @override
+  String get catalogErrorRequiredField => 'يرجى إكمال الحقول المطلوبة.';
+
+  @override
+  String get catalogErrorStorageFull =>
+      'مساحة التخزين ممتلئة ولا يمكن حفظ بيانات الكتالوج.';
+
+  @override
+  String get catalogErrorDatabase =>
+      'تعذر قراءة أو حفظ بيانات الكتالوج محليًا.';
+
+  @override
+  String get catalogErrorGeneric =>
+      'تعذر تحميل بيانات الكتالوج، حاول مرة أخرى.';
 }
