@@ -20,7 +20,7 @@ Other briefs referencing this feature include [ACC-02 Employees and permissions]
 
 ## Confirmed decisions (December 2026)
 
-- **Password-only sign-in + local one-way offline verifier hash *(implemented, awaiting owner desktop/Android review)*:**
+- **Password-only sign-in + local one-way offline verifier hash *(Linux online, wrong-password, and session-persistence verified; offline live test & Android review deferred)*:**
   - Single login model: **Username + Password** (default) or **Email + Password**. Removed PIN UI (`SetPinDialog`, PIN tabs), PIN UseCases, and PIN sync.
   - **No plaintext or decryptable passwords:** Never decrypt, download, or store plaintext/reversibly encrypted cloud passwords.
   - On each **online** sign-in (which mints a fresh Supabase JWT strictly for that user's `auth.uid()`), compute and save a **device-only one-way salted slow hash** (`SecretHasher`, PBKDF2-HMAC-SHA256, 100,000 iterations, bound to `(org_id, employee_id, salt)`) of the password locally in `local_auth_pins` so that employee can sign in **offline** on that device when there is no internet (5-attempt / 30s local cooldown).
@@ -30,6 +30,7 @@ Other briefs referencing this feature include [ACC-02 Employees and permissions]
 - **Staff password reset (no plaintext passwords):** Owner / authorized staff (`can_manage_employees`) reset any staff member's password via Edge Function `supabase/functions/admin-reset-staff-password/index.ts` (`auth.admin.updateUserById`). Never store plaintext or reversibly encrypted passwords.
 - **Routing:** Keep the demo shell accessible when `showDemo` is true (with **Sign In** / **Account & Sync** in Settings); open `LoginScreen` directly in release builds.
 - **Manual Sync scope:** **Sync Now** runs both DB sync (`SyncEngine.syncNow(...)`) and pending attachment uploads (`AttachmentSyncService.uploadPending()`).
+- **Feature-scoped auth error messages:** `LoginScreen` maps `AppError` via `lib/features/auth/presentation/errors/auth_error_mapper.dart` (`toAuthMessage(l10n)`) with `authError*` AR/EN keys instead of generic cross-screen messages (including distinct copy for invalid server URL path / `PGRST125` vs unavailable `username-login` Edge Function). Each feature owns its own localized error mapper going forward.
 
 ### Superseded / removed (PIN design)
 

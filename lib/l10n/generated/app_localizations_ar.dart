@@ -441,6 +441,129 @@ class AppLocalizationsAr extends AppLocalizations {
       'يلزم تسجيل الدخول مع وجود إنترنت مرة واحدة على هذا الجهاز لتفعيل الدخول المحلي';
 
   @override
+  String get errorUsernameLoginUnavailable =>
+      'خدمة تسجيل الدخول باسم المستخدم غير متاحة حاليًا، استخدم البريد الإلكتروني أو راجع الإدارة';
+
+  @override
+  String get authErrorMissingCredentials =>
+      'أدخل اسم المستخدم أو البريد الإلكتروني وكلمة المرور للمتابعة';
+
+  @override
+  String get authErrorInvalidCredentials =>
+      'اسم المستخدم أو البريد الإلكتروني أو كلمة المرور غير صحيحة';
+
+  @override
+  String get authErrorEmployeeNotLinked =>
+      'هذا الحساب غير مرتبط بموظف نشط، يرجى مراجعة الإدارة';
+
+  @override
+  String get authErrorOfflineLoginNotAvailable =>
+      'يلزم تسجيل الدخول مع وجود إنترنت مرة واحدة على هذا الجهاز لتفعيل الدخول المحلي';
+
+  @override
+  String authErrorLocked(int seconds) {
+    return 'تم إيقاف المحاولة مؤقتًا بعد عدة محاولات خاطئة، حاول بعد $seconds ثانية';
+  }
+
+  @override
+  String get authErrorUsernameServiceUnavailable =>
+      'خدمة الدخول باسم المستخدم غير متاحة حاليًا، جرّب البريد الإلكتروني أو راجع الإدارة';
+
+  @override
+  String get authErrorServerEndpointInvalid =>
+      'رابط الخادم أو مسار خدمة تسجيل الدخول غير صحيح، يرجى مراجعة إعدادات الاتصال';
+
+  @override
+  String get authErrorAccessDenied =>
+      'هذا الحساب غير مصرح له بالدخول، يرجى مراجعة الإدارة';
+
+  @override
+  String get authErrorDeviceRevoked =>
+      'تم إيقاف هذا الجهاز عن الدخول والمزامنة، يرجى مراجعة الإدارة';
+
+  @override
+  String get authErrorServiceNotConfigured =>
+      'خدمة تسجيل الدخول السحابي غير مهيأة في هذا الإصدار';
+
+  @override
+  String get authErrorNoInternet =>
+      'لا يوجد اتصال بالإنترنت لإتمام تسجيل الدخول';
+
+  @override
+  String get authErrorTimeout =>
+      'انتهت مهلة الاتصال أثناء تسجيل الدخول، حاول مرة أخرى';
+
+  @override
+  String get authErrorServerUnavailable =>
+      'خدمة تسجيل الدخول غير متاحة مؤقتًا، حاول مرة أخرى لاحقًا';
+
+  @override
+  String get authErrorSignInFailed => 'تعذر إتمام تسجيل الدخول، حاول مرة أخرى';
+
+  @override
+  String get settingsSyncErrorNotConfigured =>
+      'المزامنة السحابية غير مهيأة في هذا الإصدار';
+
+  @override
+  String get settingsSyncErrorDeviceRevoked =>
+      'تم إيقاف هذا الجهاز عن المزامنة، يرجى مراجعة الإدارة';
+
+  @override
+  String get settingsSyncErrorDeviceNameRequired =>
+      'أدخل اسم الجهاز قبل التسجيل';
+
+  @override
+  String get settingsSyncErrorDeviceNotProvisioned =>
+      'يرجى تسجيل هذا الجهاز أولًا قبل بدء المزامنة';
+
+  @override
+  String get settingsSyncErrorNoInternet =>
+      'لا يوجد اتصال بالإنترنت لإتمام المزامنة';
+
+  @override
+  String get settingsSyncErrorTimeout =>
+      'انتهت مهلة الاتصال أثناء المزامنة، حاول مرة أخرى';
+
+  @override
+  String get settingsSyncErrorSessionExpired =>
+      'انتهت جلسة السحابة، أعد تسجيل الدخول للمزامنة';
+
+  @override
+  String get settingsSyncErrorForbidden =>
+      'ليست لديك صلاحية لتسجيل الجهاز أو تنفيذ هذه المزامنة';
+
+  @override
+  String get settingsSyncErrorEndpointInvalid =>
+      'رابط الخادم أو خدمة المزامنة غير صحيحة، يرجى مراجعة إعدادات الاتصال';
+
+  @override
+  String get settingsSyncErrorConflict =>
+      'تعذر إتمام المزامنة لوجود تعارض مع بيانات أخرى';
+
+  @override
+  String get settingsSyncErrorServerUnavailable =>
+      'خدمة المزامنة غير متاحة مؤقتًا، حاول مرة أخرى لاحقًا';
+
+  @override
+  String get settingsSyncErrorStorageFull =>
+      'مساحة التخزين ممتلئة ولا يمكن حفظ بيانات المزامنة';
+
+  @override
+  String get settingsSyncErrorLocalDbCorrupt =>
+      'تعذر قراءة قاعدة البيانات المحلية أثناء المزامنة';
+
+  @override
+  String get settingsSyncErrorLocalStorageIo =>
+      'حدث خطأ أثناء حفظ البيانات محليًا';
+
+  @override
+  String get settingsSyncErrorLocalConstraint =>
+      'تعذر حفظ البيانات محليًا بسبب تعارض في القيود';
+
+  @override
+  String get settingsSyncErrorFailed => 'تعذر إتمام المزامنة، حاول مرة أخرى';
+
+  @override
   String errorAuthLocked(int seconds) {
     return 'تم إيقاف المحاولة مؤقتًا، حاول بعد $seconds ثانية';
   }

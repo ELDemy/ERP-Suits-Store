@@ -8,7 +8,7 @@ These are target conventions. Check [pubspec.yaml](../../pubspec.yaml) for actua
 lib/
   app/                 bootstrap, routing, global theme and configuration
   core/                DI modules (`di/modules/`), database (`AppDatabase`, `TransactionRunner`, tables/), sync, domain/ rules, errors/ (`AppError`, `Result<T>`, `safeCall`)
-  shared/              reusable design system, layouts, localized error mapper (`AppErrorMessageX`), common value types
+  shared/              reusable design system, layouts, shared/fallback error mapper (`AppErrorMessageX`), common value types
   l10n/                Arabic and English ARB resources
   features/<name>/
     domain/
@@ -25,6 +25,7 @@ lib/
     presentation/      screens and shared layout wrappers (~100–150 line flexible guideline; see AGENTS.md)
       cubit/           `<name>_cubit.dart` and sealed `<name>_state.dart` hierarchy (single-value synchronous preference Cubits may emit an immutable typed value/enum directly)
       components/      separate files for shared feature UI components (see AGENTS.md)
+      errors/          feature-scoped localized `AppError` mappers (`<name>_error_mapper.dart`, e.g. `auth_error_mapper.dart`)
       compact/         only when compact layout (`< compactWidth`) differs substantially
       wide/            only when wide layout (`>= compactWidth`) differs substantially
 test/                  mirrors the behavior under test

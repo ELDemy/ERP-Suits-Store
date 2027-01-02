@@ -131,6 +131,10 @@ final class OfflineLoginNotAvailableError implements AppError {
   const OfflineLoginNotAvailableError();
 }
 
+final class UsernameLoginUnavailableError implements AppError {
+  const UsernameLoginUnavailableError();
+}
+
 final class AuthLockedError implements AppError {
   const AuthLockedError({required this.retryAfterSeconds});
 

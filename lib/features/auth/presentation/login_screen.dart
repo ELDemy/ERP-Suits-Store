@@ -5,10 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/config/app_config.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../../shared/errors/error_mapper.dart';
 import 'components/login_form_card.dart';
 import 'cubit/auth_cubit.dart';
 import 'cubit/auth_state.dart';
+import 'errors/auth_error_mapper.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({
@@ -54,7 +54,7 @@ class LoginScreen extends StatelessWidget {
                     brandName: config.brandName,
                     logoAsset: config.logoAsset,
                     isLoading: isLoading,
-                    errorMessage: error?.toMessage(l10n),
+                    errorMessage: error?.toAuthMessage(l10n),
                     onUsernameSubmit: (username, password) => context
                         .read<AuthCubit>()
                         .signInWithUsername(

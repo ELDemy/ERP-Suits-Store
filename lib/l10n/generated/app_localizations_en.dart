@@ -445,6 +445,129 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign in online once on this device to enable offline sign-in';
 
   @override
+  String get errorUsernameLoginUnavailable =>
+      'Username sign-in service is unavailable right now. Please use email sign-in or contact the administrator.';
+
+  @override
+  String get authErrorMissingCredentials =>
+      'Enter your username or email and password to continue.';
+
+  @override
+  String get authErrorInvalidCredentials =>
+      'Incorrect username, email, or password.';
+
+  @override
+  String get authErrorEmployeeNotLinked =>
+      'This account is not linked to an active employee. Please contact the administrator.';
+
+  @override
+  String get authErrorOfflineLoginNotAvailable =>
+      'Sign in online once on this device to enable offline sign-in.';
+
+  @override
+  String authErrorLocked(int seconds) {
+    return 'Too many failed attempts. Try again in ${seconds}s.';
+  }
+
+  @override
+  String get authErrorUsernameServiceUnavailable =>
+      'Username sign-in service is unavailable right now. Try email sign-in or contact the administrator.';
+
+  @override
+  String get authErrorServerEndpointInvalid =>
+      'The server URL or sign-in endpoint is invalid. Please check your connection settings.';
+
+  @override
+  String get authErrorAccessDenied =>
+      'This account is not authorized to sign in. Please contact the administrator.';
+
+  @override
+  String get authErrorDeviceRevoked =>
+      'This device has been revoked from signing in and syncing. Please contact the administrator.';
+
+  @override
+  String get authErrorServiceNotConfigured =>
+      'Cloud sign-in is not configured in this build.';
+
+  @override
+  String get authErrorNoInternet =>
+      'No internet connection to complete sign-in.';
+
+  @override
+  String get authErrorTimeout => 'Sign-in timed out. Please try again.';
+
+  @override
+  String get authErrorServerUnavailable =>
+      'The sign-in service is temporarily unavailable. Please try again later.';
+
+  @override
+  String get authErrorSignInFailed =>
+      'Could not complete sign-in. Please try again.';
+
+  @override
+  String get settingsSyncErrorNotConfigured =>
+      'Cloud sync is not configured in this build.';
+
+  @override
+  String get settingsSyncErrorDeviceRevoked =>
+      'This device has been revoked from syncing. Please contact the administrator.';
+
+  @override
+  String get settingsSyncErrorDeviceNameRequired =>
+      'Enter a device name before registering.';
+
+  @override
+  String get settingsSyncErrorDeviceNotProvisioned =>
+      'Register this device first before syncing.';
+
+  @override
+  String get settingsSyncErrorNoInternet =>
+      'No internet connection to complete sync.';
+
+  @override
+  String get settingsSyncErrorTimeout => 'Sync timed out. Please try again.';
+
+  @override
+  String get settingsSyncErrorSessionExpired =>
+      'Your cloud session expired. Sign in again to sync.';
+
+  @override
+  String get settingsSyncErrorForbidden =>
+      'You do not have permission to register this device or run this sync.';
+
+  @override
+  String get settingsSyncErrorEndpointInvalid =>
+      'The server URL or sync endpoint is invalid. Please check your connection settings.';
+
+  @override
+  String get settingsSyncErrorConflict =>
+      'Sync could not finish because of a conflict with existing data.';
+
+  @override
+  String get settingsSyncErrorServerUnavailable =>
+      'The sync service is temporarily unavailable. Please try again later.';
+
+  @override
+  String get settingsSyncErrorStorageFull =>
+      'Device storage is full and sync data cannot be saved.';
+
+  @override
+  String get settingsSyncErrorLocalDbCorrupt =>
+      'Could not read the local database during sync.';
+
+  @override
+  String get settingsSyncErrorLocalStorageIo =>
+      'Could not write sync data to local storage.';
+
+  @override
+  String get settingsSyncErrorLocalConstraint =>
+      'Could not save sync data locally due to a constraint conflict.';
+
+  @override
+  String get settingsSyncErrorFailed =>
+      'Could not complete sync. Please try again.';
+
+  @override
   String errorAuthLocked(int seconds) {
     return 'Too many attempts; try again in ${seconds}s';
   }

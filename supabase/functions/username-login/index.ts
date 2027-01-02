@@ -62,6 +62,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
   const username = (body.username ?? '').trim().toLowerCase();
   const password = body.password ?? '';
   if (!USERNAME_PATTERN.test(username) || password.length === 0) {
+    console.error('[username-login] rejected: invalid_input');
     return invalidCredentials();
   }
 
@@ -81,12 +82,23 @@ Deno.serve(async (req: Request): Promise<Response> => {
   }
 
   const { data: matches, error: lookupError } = await query.limit(2);
-  if (lookupError || !matches || matches.length !== 1) {
+  if (lookupError) {
+    console.error('[username-login] rejected: lookup_error', {
+      code: lookupError.code,
+      message: lookupError.message,
+    });
+    return invalidCredentials();
+  }
+  if (!matches || matches.length !== 1) {
+    console.error('[username-login] rejected: match_count', {
+      count: matches?.length ?? 0,
+    });
     return invalidCredentials();
   }
 
   const employee = matches[0];
   if (!employee.auth_user_id) {
+    console.error('[username-login] rejected: missing_auth_user_id');
     return invalidCredentials();
   }
 
@@ -95,6 +107,11 @@ Deno.serve(async (req: Request): Promise<Response> => {
   );
   const email = userResult?.user?.email;
   if (userError || !email) {
+    console.error('[username-login] rejected: get_user_failed', {
+      status: userError?.status,
+      message: userError?.message,
+      hasEmail: Boolean(email),
+    });
     return invalidCredentials();
   }
 
@@ -106,6 +123,11 @@ Deno.serve(async (req: Request): Promise<Response> => {
     password,
   });
   if (signInError || !authData.session || !authData.user) {
+    console.error('[username-login] rejected: sign_in_failed', {
+      status: signInError?.status,
+      code: signInError?.code,
+      message: signInError?.message,
+    });
     return invalidCredentials();
   }
 

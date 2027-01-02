@@ -34,6 +34,7 @@ extension AppErrorMessageX on AppError {
         InvalidCredentialsError() => l10n.errorInvalidCredentials,
         EmployeeNotLinkedError() => l10n.errorEmployeeNotLinked,
         OfflineLoginNotAvailableError() => l10n.errorOfflineLoginNotAvailable,
+        UsernameLoginUnavailableError() => l10n.errorUsernameLoginUnavailable,
         AuthLockedError(:final retryAfterSeconds) =>
           l10n.errorAuthLocked(retryAfterSeconds),
         SyncNotConfiguredError() => l10n.errorSyncNotConfigured,

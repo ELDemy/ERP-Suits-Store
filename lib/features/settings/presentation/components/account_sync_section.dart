@@ -13,14 +13,14 @@ import '../../../../shared/design_system/components/app_button.dart';
 import '../../../../shared/design_system/components/app_status_badge.dart';
 import '../../../../shared/design_system/components/app_text_field.dart';
 import '../../../../shared/design_system/theme_extensions.dart';
-import '../../../../shared/errors/error_mapper.dart';
 import '../../../auth/domain/entities/auth_entities.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../../auth/presentation/cubit/auth_state.dart';
 import '../../../sync/presentation/cubit/sync_status_cubit.dart';
 import '../../../sync/presentation/cubit/sync_status_state.dart';
+import '../errors/settings_error_mapper.dart';
 
-/// Account session, device registration, PIN, and full manual sync controls.
+/// Account session, device registration, and full manual sync controls.
 class AccountSyncSection extends StatefulWidget {
   const AccountSyncSection({super.key});
 
@@ -351,7 +351,7 @@ class _SignedInPanel extends StatelessWidget {
                     if (error != null) ...[
                       const SizedBox(height: 8),
                       Text(
-                        error.toMessage(l10n),
+                        error.toSettingsSyncMessage(l10n),
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: semantic.error,
                             ),

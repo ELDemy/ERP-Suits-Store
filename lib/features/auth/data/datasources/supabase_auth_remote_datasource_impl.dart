@@ -73,6 +73,20 @@ final class SupabaseAuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         }());
         throw const InvalidCredentialsError();
       }
+      if (response.status == 404) {
+        assert(() {
+          // ignore: avoid_print
+          print('[SupabaseAuth] username-login 404 data=${response.data}');
+          return true;
+        }());
+        if (_isInvalidPathError(response.data)) {
+          throw HttpStatusError(
+            statusCode: 404,
+            serverMessage: response.data?.toString(),
+          );
+        }
+        throw const UsernameLoginUnavailableError();
+      }
       if (response.status < 200 || response.status >= 300) {
         assert(() {
           // ignore: avoid_print
@@ -132,6 +146,16 @@ final class SupabaseAuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       }());
       if (error.status == 401) {
         throw const InvalidCredentialsError();
+      }
+      if (error.status == 404) {
+        final rawDetails = error.details ?? error.reasonPhrase;
+        if (_isInvalidPathError(rawDetails)) {
+          throw HttpStatusError(
+            statusCode: 404,
+            serverMessage: rawDetails?.toString(),
+          );
+        }
+        throw const UsernameLoginUnavailableError();
       }
       throw HttpStatusError(
         statusCode: error.status,
@@ -209,6 +233,12 @@ final class SupabaseAuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         phone: row['phone'] as String?,
         authUserId: row['auth_user_id'] as String?,
       );
+
+  bool _isInvalidPathError(Object? details) {
+    final text = details?.toString() ?? '';
+    return text.contains('PGRST125') ||
+        text.toLowerCase().contains('invalid path');
+  }
 
   AppError _mapPostgrestException(PostgrestException error) {
     assert(() {

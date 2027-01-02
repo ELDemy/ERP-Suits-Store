@@ -917,6 +917,192 @@ abstract class AppLocalizations {
   /// **'Sign in online once on this device to enable offline sign-in'**
   String get errorOfflineLoginNotAvailable;
 
+  /// No description provided for @errorUsernameLoginUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Username sign-in service is unavailable right now. Please use email sign-in or contact the administrator.'**
+  String get errorUsernameLoginUnavailable;
+
+  /// No description provided for @authErrorMissingCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your username or email and password to continue.'**
+  String get authErrorMissingCredentials;
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect username, email, or password.'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorEmployeeNotLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is not linked to an active employee. Please contact the administrator.'**
+  String get authErrorEmployeeNotLinked;
+
+  /// No description provided for @authErrorOfflineLoginNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in online once on this device to enable offline sign-in.'**
+  String get authErrorOfflineLoginNotAvailable;
+
+  /// No description provided for @authErrorLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many failed attempts. Try again in {seconds}s.'**
+  String authErrorLocked(int seconds);
+
+  /// No description provided for @authErrorUsernameServiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Username sign-in service is unavailable right now. Try email sign-in or contact the administrator.'**
+  String get authErrorUsernameServiceUnavailable;
+
+  /// No description provided for @authErrorServerEndpointInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The server URL or sign-in endpoint is invalid. Please check your connection settings.'**
+  String get authErrorServerEndpointInvalid;
+
+  /// No description provided for @authErrorAccessDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is not authorized to sign in. Please contact the administrator.'**
+  String get authErrorAccessDenied;
+
+  /// No description provided for @authErrorDeviceRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has been revoked from signing in and syncing. Please contact the administrator.'**
+  String get authErrorDeviceRevoked;
+
+  /// No description provided for @authErrorServiceNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sign-in is not configured in this build.'**
+  String get authErrorServiceNotConfigured;
+
+  /// No description provided for @authErrorNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection to complete sign-in.'**
+  String get authErrorNoInternet;
+
+  /// No description provided for @authErrorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in timed out. Please try again.'**
+  String get authErrorTimeout;
+
+  /// No description provided for @authErrorServerUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in service is temporarily unavailable. Please try again later.'**
+  String get authErrorServerUnavailable;
+
+  /// No description provided for @authErrorSignInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete sign-in. Please try again.'**
+  String get authErrorSignInFailed;
+
+  /// No description provided for @settingsSyncErrorNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync is not configured in this build.'**
+  String get settingsSyncErrorNotConfigured;
+
+  /// No description provided for @settingsSyncErrorDeviceRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has been revoked from syncing. Please contact the administrator.'**
+  String get settingsSyncErrorDeviceRevoked;
+
+  /// No description provided for @settingsSyncErrorDeviceNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a device name before registering.'**
+  String get settingsSyncErrorDeviceNameRequired;
+
+  /// No description provided for @settingsSyncErrorDeviceNotProvisioned.
+  ///
+  /// In en, this message translates to:
+  /// **'Register this device first before syncing.'**
+  String get settingsSyncErrorDeviceNotProvisioned;
+
+  /// No description provided for @settingsSyncErrorNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection to complete sync.'**
+  String get settingsSyncErrorNoInternet;
+
+  /// No description provided for @settingsSyncErrorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync timed out. Please try again.'**
+  String get settingsSyncErrorTimeout;
+
+  /// No description provided for @settingsSyncErrorSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cloud session expired. Sign in again to sync.'**
+  String get settingsSyncErrorSessionExpired;
+
+  /// No description provided for @settingsSyncErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to register this device or run this sync.'**
+  String get settingsSyncErrorForbidden;
+
+  /// No description provided for @settingsSyncErrorEndpointInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The server URL or sync endpoint is invalid. Please check your connection settings.'**
+  String get settingsSyncErrorEndpointInvalid;
+
+  /// No description provided for @settingsSyncErrorConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync could not finish because of a conflict with existing data.'**
+  String get settingsSyncErrorConflict;
+
+  /// No description provided for @settingsSyncErrorServerUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The sync service is temporarily unavailable. Please try again later.'**
+  String get settingsSyncErrorServerUnavailable;
+
+  /// No description provided for @settingsSyncErrorStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Device storage is full and sync data cannot be saved.'**
+  String get settingsSyncErrorStorageFull;
+
+  /// No description provided for @settingsSyncErrorLocalDbCorrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the local database during sync.'**
+  String get settingsSyncErrorLocalDbCorrupt;
+
+  /// No description provided for @settingsSyncErrorLocalStorageIo.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not write sync data to local storage.'**
+  String get settingsSyncErrorLocalStorageIo;
+
+  /// No description provided for @settingsSyncErrorLocalConstraint.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save sync data locally due to a constraint conflict.'**
+  String get settingsSyncErrorLocalConstraint;
+
+  /// No description provided for @settingsSyncErrorFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete sync. Please try again.'**
+  String get settingsSyncErrorFailed;
+
   /// No description provided for @errorAuthLocked.
   ///
   /// In en, this message translates to:

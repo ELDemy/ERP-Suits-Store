@@ -188,6 +188,44 @@
   "errorInvalidCredentials": "Invalid sign-in credentials",
   "errorEmployeeNotLinked": "This account is not linked to an active employee",
   "errorOfflineLoginNotAvailable": "Sign in online once on this device to enable offline sign-in",
+  "errorUsernameLoginUnavailable": "Username sign-in service is unavailable right now. Please use email sign-in or contact the administrator.",
+  "authErrorMissingCredentials": "Enter your username or email and password to continue.",
+  "authErrorInvalidCredentials": "Incorrect username, email, or password.",
+  "authErrorEmployeeNotLinked": "This account is not linked to an active employee. Please contact the administrator.",
+  "authErrorOfflineLoginNotAvailable": "Sign in online once on this device to enable offline sign-in.",
+  "authErrorLocked": "Too many failed attempts. Try again in {seconds}s.",
+  "@authErrorLocked": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "authErrorUsernameServiceUnavailable": "Username sign-in service is unavailable right now. Try email sign-in or contact the administrator.",
+  "authErrorServerEndpointInvalid": "The server URL or sign-in endpoint is invalid. Please check your connection settings.",
+  "authErrorAccessDenied": "This account is not authorized to sign in. Please contact the administrator.",
+  "authErrorDeviceRevoked": "This device has been revoked from signing in and syncing. Please contact the administrator.",
+  "authErrorServiceNotConfigured": "Cloud sign-in is not configured in this build.",
+  "authErrorNoInternet": "No internet connection to complete sign-in.",
+  "authErrorTimeout": "Sign-in timed out. Please try again.",
+  "authErrorServerUnavailable": "The sign-in service is temporarily unavailable. Please try again later.",
+  "authErrorSignInFailed": "Could not complete sign-in. Please try again.",
+  "settingsSyncErrorNotConfigured": "Cloud sync is not configured in this build.",
+  "settingsSyncErrorDeviceRevoked": "This device has been revoked from syncing. Please contact the administrator.",
+  "settingsSyncErrorDeviceNameRequired": "Enter a device name before registering.",
+  "settingsSyncErrorDeviceNotProvisioned": "Register this device first before syncing.",
+  "settingsSyncErrorNoInternet": "No internet connection to complete sync.",
+  "settingsSyncErrorTimeout": "Sync timed out. Please try again.",
+  "settingsSyncErrorSessionExpired": "Your cloud session expired. Sign in again to sync.",
+  "settingsSyncErrorForbidden": "You do not have permission to register this device or run this sync.",
+  "settingsSyncErrorEndpointInvalid": "The server URL or sync endpoint is invalid. Please check your connection settings.",
+  "settingsSyncErrorConflict": "Sync could not finish because of a conflict with existing data.",
+  "settingsSyncErrorServerUnavailable": "The sync service is temporarily unavailable. Please try again later.",
+  "settingsSyncErrorStorageFull": "Device storage is full and sync data cannot be saved.",
+  "settingsSyncErrorLocalDbCorrupt": "Could not read the local database during sync.",
+  "settingsSyncErrorLocalStorageIo": "Could not write sync data to local storage.",
+  "settingsSyncErrorLocalConstraint": "Could not save sync data locally due to a constraint conflict.",
+  "settingsSyncErrorFailed": "Could not complete sync. Please try again.",
   "errorAuthLocked": "Too many attempts; try again in {seconds}s",
   "@errorAuthLocked": {
     "placeholders": {

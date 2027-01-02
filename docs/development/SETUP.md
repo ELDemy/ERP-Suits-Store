@@ -48,7 +48,7 @@ flutter run -d linux
 ## Data and credentials
 
 - The Phase 1 preview starts offline with bundled fictional data. Debug and profile runs enable the demo by default. Set `FIVE_STAR_DEMO=false` in `.env` (or pass `--dart-define=FIVE_STAR_DEMO=false`) to open the branded landing. Release builds use the branded landing.
-- Runtime public config (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) is loaded automatically from `.env` via `flutter_dotenv` (bundled as an asset; keep it untracked and **never** put `service_role`, B2 keys, or other secrets in `.env`). Explicit `--dart-define` flags still override `.env`.
+- Runtime public config (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) is loaded automatically from `.env` via `flutter_dotenv` (bundled as an asset). Copy [.env.example](../../.env.example) to `.env` before running on a fresh checkout; keep `.env` untracked and **never** put `service_role`, B2 keys, or other secrets in it. Explicit `--dart-define` flags still override `.env`.
 - Keep development and production separate. Never put privileged credentials, real invoices, phone numbers, database dumps, private keys or unredacted logs in source, app assets, tests or reports.
 - Local `output/` and `tmp/` contain working materials and are ignored. Do not delete, publish or rely on them in code.
 - No automatic commit, push, release, deployment or production migration. See [agent rules](../../AGENTS.md).
